@@ -1,6 +1,8 @@
 # Portfolio — Ian Wood
 
-Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1146.github.io/portfolio/), showcasing website design, brand systems, and media across a unified multi-site ecosystem.
+Operations, communications, and technical builder based in Eden Prairie, MN. Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1146.github.io/portfolio/), showcasing website design, brand systems, and media across a unified multi-site ecosystem.
+
+- **Verified Credentials:** B.S., Earth & Planetary Sciences (distributed minor) and Graduate Certificate, Peace & Justice Studies (Economic, Social, and Cultural Rights), University of New Mexico.
 
 ## Featured Ecosystem & Galleries
 - **IW HomeSource** ([galleries/iw-homesource/index.html](galleries/iw-homesource/index.html)) — 15 curated assets (brand marks, QR collateral, web identity).
@@ -9,6 +11,11 @@ Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1
 - **St. André** ([galleries/st-andre/index.html](galleries/st-andre/index.html)) — 6 curated assets (standalone identity).
 - **Standalone Greetings** ([galleries/greeting-cards/index.html](galleries/greeting-cards/index.html)) — 39 independent holiday, birthday, and invitation assets kept separate from the web-ecosystem galleries.
 
+## Selected Research & Media
+- 44th LPSC presentation on *Exploring the crust of 4 Vesta: Examination of magmatic clasts in Howardite NWA6817* (2013).
+- *Savories & Sweets* anthology (ISBN 978-164316218-8), *D+E+I DISCOURSE*, and *André Bessette Chronicle*.
+- *Archbishop's Hour* (Catholic Radio, including 2017-12-11, 2018-02-06, and 2018-03-06 archive recordings) and *Good Day New Mexico* (KRQE) appearances.
+
 ## Quantified Site Value Over Time
 *Pending verified baseline metrics — add audited traffic, conversion, or valuation snapshots per property before publishing final figures:*
 - IW HomeSource: baseline pending
@@ -16,6 +23,6 @@ Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1
 - Dominican Ecclesial Institute (~10 unified sites): baseline pending
 
 ## Staging & Exclusions
-- Raw Canva exports, .pptx decks, font archives, 
-ameless-media, and unassigned stay outside Git under C:\Users\Ian W\Staging\.
+- Raw Canva exports, `.pptx` decks, font archives, zip bundles, credit/tax forms, and unassigned staging files stay outside Git under `C:\Users\Ian W\Staging\`.
+- IW HomeSource, Inc. Fall 2021 commercial/residential outreach stationery and *Maintenance on a Budget* notes are scrubbed of legacy street addresses and phone numbers.
 - Windows of Hope Services is intentionally omitted from this repository.
