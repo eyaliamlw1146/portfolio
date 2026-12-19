@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -34,18 +34,52 @@
   <main id="main-content" class="wrap">
     <h1>Magazines</h1>
     <p class="lead">Gallery template prepared for magazines.</p>
-    <p class="meta-note">Pending receipt of the Canva export. Place verified assets in <code>assets/media/</code> and add captions only after approval.</p>
-    <div class="grid">
-      <article class="card"><span class="badge">Archive Ready</span><h2>Slot 01</h2><p>Awaiting verified export and alt text.</p></article>
-      <article class="card"><span class="badge">Archive Ready</span><h2>Slot 02</h2><p>Awaiting verified export and alt text.</p></article>
-    </div>
+        <section id="mag-viewer" class="mag-viewer" aria-label="Magazine spread viewer">
+  <div class="viewer-controls">
+    <button type="button" id="mag-prev">Previous Spread</button>
+    <button type="button" id="mag-mode">Toggle 2-Page Spread</button>
+    <button type="button" id="mag-next">Next Spread</button>
+    <span id="mag-status" class="meta-note">No magazine pages loaded yet</span>
+  </div>
+  <div id="mag-stage" class="mag-stage spread-mode"></div>
+</section>
+<style>
+  .mag-viewer { margin: 1.5rem 0; }
+  .viewer-controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .mag-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .mag-stage.single-mode { grid-template-columns: minmax(280px, 640px); justify-content: center; }
+  .mag-stage img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+</style>
+<script>
+(() => {
+  const stage = document.getElementById('mag-stage');
+  const status = document.getElementById('mag-status');
+  const imgs = Array.from(document.querySelectorAll('.grid img'));
+  if (!imgs.length) return;
+  let idx = 0, spread = true;
+  const render = () => {
+    const pages = spread ? imgs.slice(idx, idx + 2) : imgs.slice(idx, idx + 1);
+    stage.className = 'mag-stage ' + (spread ? 'spread-mode' : 'single-mode');
+    stage.innerHTML = pages.map(i => `<img src="${i.getAttribute('src')}" alt="${i.alt || 'Magazine page'}">`).join('');
+    status.textContent = `Showing ${idx + 1}â€“${Math.min(idx + pages.length, imgs.length)} of ${imgs.length}`;
+  };
+  document.getElementById('mag-prev').onclick = () => { idx = Math.max(0, idx - (spread ? 2 : 1)); render(); };
+  document.getElementById('mag-next').onclick = () => { if (idx + (spread ? 2 : 1) < imgs.length) idx += (spread ? 2 : 1); render(); };
+  document.getElementById('mag-mode').onclick = () => { spread = !spread; render(); };
+  render();
+})();
+</script>
+<div class="grid">
+  <figure class="card"><img src="../assets/media/magazines/01-dominican-ecclesial-institute-dei-discourse-vol-.jpg" alt="dominican ecclesial institute dei discourse vol 1 issue 2 page 1" loading="lazy"><figcaption>dominican ecclesial institute dei discourse vol 1 issue 2 page 1</figcaption></figure>
+  <figure class="card"><img src="../assets/media/magazines/02-dominican-ecclesial-institute-dei-discourse-vol-.jpg" alt="dominican ecclesial institute dei discourse vol 1 issue 2 page 1 jpg" loading="lazy"><figcaption>dominican ecclesial institute dei discourse vol 1 issue 2 page 1 jpg</figcaption></figure>
+</div>
     <h2>All Galleries</h2>
-    <p><a href="annual-reports.html">Annual Reports</a> · <a href="brochures.html">Brochures</a> · <a href="cards.html">Cards</a> · <a href="commercials.html">Commercials</a> · <a href="magazines.html">Magazines</a> · <a href="posters.html">Posters</a> · <a href="promotional-campaigns.html">Promotional Campaigns</a></p>
+    <p><a href="annual-reports.html">Annual Reports</a> Â· <a href="brochures.html">Brochures</a> Â· <a href="cards.html">Cards</a> Â· <a href="commercials.html">Commercials</a> Â· <a href="magazines.html">Magazines</a> Â· <a href="posters.html">Posters</a> Â· <a href="promotional-campaigns.html">Promotional Campaigns</a></p>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p style="margin:0;">© 2026 Ian Wood. Static HTML, CSS, and minimal JavaScript.</p>
-      <p style="margin:0;"><a href="../contact.html">Contact</a> · <a href="../about.html">About</a> · <a href="../sitemap.xml">Sitemap</a></p>
+      <p style="margin:0;">Â© 2026 Ian Wood. Static HTML, CSS, and minimal JavaScript.</p>
+      <p style="margin:0;"><a href="../contact.html">Contact</a> Â· <a href="../about.html">About</a> Â· <a href="../sitemap.xml">Sitemap</a></p>
     </div>
   </footer>
 </body>
