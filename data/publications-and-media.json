@@ -1,0 +1,64 @@
+{
+  "credentials": {
+    "degree": "B.S., Earth & Planetary Sciences (distributed minor)",
+    "institution": "University of New Mexico",
+    "certificate": "Graduate Certificate, Peace & Justice Studies"
+  },
+  "publications": [
+    {
+      "title": "Exploring the crust of 4 Vesta: Examination of magmatic clasts in Howardite NWA6817",
+      "venue": "44th Lunar and Planetary Science Conference",
+      "year": 2013,
+      "type": "conference_abstract"
+    },
+    {
+      "title": "Savories & Sweets",
+      "role": "Editor & Foreword",
+      "publisher": "Primedia ELaunch",
+      "year": 2018,
+      "isbn": "978-164316218-8",
+      "type": "anthology"
+    }
+  ],
+  "media_appearances": [
+    {
+      "program": "Archbishop's Hour (Catholic Radio)",
+      "organization": "Dominican Ecclesial Institute",
+      "date": "2017-12-11",
+      "guests_or_topic": "Bridget O'Rourke; Scouts / Peace Light",
+      "audio_url": "https://github.com/eyaliamlw1146/portfolio/releases/download/radio-archive-v1/17.1211-ian-wood-dei-bridget-o-rourke-scouts-peace-light.mp3"
+    },
+    {
+      "program": "Archbishop's Hour (Catholic Radio)",
+      "organization": "Dominican Ecclesial Institute",
+      "date": "2018-02-06",
+      "audio_url": "https://github.com/eyaliamlw1146/portfolio/releases/download/radio-archive-v1/18.0206-ian-wood-dei.mp3"
+    },
+    {
+      "program": "Archbishop's Hour (Catholic Radio)",
+      "organization": "Dominican Ecclesial Institute",
+      "date": "2018-03-06",
+      "role_context": "Chief Administrator",
+      "audio_url": "https://github.com/eyaliamlw1146/portfolio/releases/download/radio-archive-v1/18.0306-ian-wood-chief-administrator.mp3"
+    },
+    {
+      "program": "Archbishop's Hour (Catholic Radio)",
+      "organization": "Dominican Ecclesial Institute",
+      "years": "2017-2019",
+      "notes": "16 total appearances logged in CV 2026"
+    },
+    {
+      "program": "Good Day New Mexico (KRQE)",
+      "organization": "Dominican Ecclesial Institute",
+      "date": "2017-08-23"
+    }
+  ],
+  "collateral_notes": [
+    {
+      "project": "IW HomeSource, Inc.",
+      "artifact": "IWHS Stationary Letter (Fall 2021) & Maintenance on a Budget collateral",
+      "summary": "Commercial/residential outreach letter referencing GAAR Benefit Member status, capabilities packet, and referral program",
+      "redaction": "Omit legacy Albuquerque street addresses, phone numbers, zip archives, and blank credit/tax forms from public display"
+    }
+  ]
+}
