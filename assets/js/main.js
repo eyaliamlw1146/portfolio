@@ -1,17 +1,21 @@
-﻿(function () {
-  var path = location.pathname.replace(/\/+$/, "");
-  document.querySelectorAll(".site-nav a").forEach(function (a) {
-    var target = new URL(a.href, location.href).pathname.replace(/\/+$/, "");
-    if (path === target || (target.endsWith("/index.html") && (path === "" || path.endsWith("/portfolio")))) {
-      a.setAttribute("aria-current", "page");
-    }
+﻿const navToggle = document.querySelector(".nav-toggle");
+const nav = document.querySelector("#primary-nav");
+if (navToggle && nav) {
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
   });
-  var btn = document.querySelector(".nav-toggle");
-  var nav = document.querySelector(".site-nav");
-  if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
+}
+
+const buttons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll("#portfolio-grid .card");
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+    cards.forEach((card) => {
+      const show = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !show);
     });
-  }
-})();
+  });
+});
