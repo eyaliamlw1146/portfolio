@@ -5,7 +5,8 @@ Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1
 ## Featured Ecosystem & Galleries
 - **IW HomeSource** ([galleries/iw-homesource/index.html](galleries/iw-homesource/index.html)) — 15 curated assets (brand marks, QR collateral, web identity).
 - **IW Home Community** ([galleries/iw-community/index.html](galleries/iw-community/index.html)) — 7 curated assets (community engagement graphics and logo variants).
-- **DEI Ecosystem** ([galleries/dei-ecosystem/index.html](galleries/dei-ecosystem/index.html)) — 180 curated assets spanning the ~10 uniformly branded Dominican Ecclesial Institute sites, logos, print collateral, and media.
+- **DEI Ecosystem** ([galleries/dei-ecosystem/index.html](galleries/dei-ecosystem/index.html)) — 198 curated assets spanning the ~10 uniformly branded Dominican Ecclesial Institute sites, logos, print collateral, and media.
+- **St. André** ([galleries/st-andre/index.html](galleries/st-andre/index.html)) — 6 curated assets (standalone identity).
 - **Standalone Greetings** ([galleries/greeting-cards/index.html](galleries/greeting-cards/index.html)) — 39 independent holiday, birthday, and invitation assets kept separate from the web-ecosystem galleries.
 
 ## Quantified Site Value Over Time
