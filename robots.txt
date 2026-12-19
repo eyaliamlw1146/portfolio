@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://eyaliamlw1146.github.io/portfolio/sitemap.xml
