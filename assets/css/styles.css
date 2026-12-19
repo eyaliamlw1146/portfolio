@@ -1,0 +1,5 @@
+:root { --bg:#f6f5f2; --surface:#fff; --text:#1b1d21; --muted:#555b64; --border:#dcdfe4; --accent:#1f4e5f; }
+body { margin:0; font-family:system-ui,sans-serif; color:var(--text); background:var(--bg); }
+.wrap { width:min(1040px,92vw); margin:0 auto; padding:2rem 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1rem; }
