@@ -37,10 +37,33 @@
   </header>
 
   <main id="main-content" class="wrap">
-    <section class="hero" aria-labelledby="hero-heading">
-      <p class="eyebrow">MINNEAPOLIS–ST. PAUL · OPERATIONS · MEDIA · SYSTEMS</p>
-      <h1 id="hero-heading">Turning complex operations into clear stories, durable systems, and real community impact.</h1>
-      <p class="lead">Twenty-plus years spanning commercial & nonprofit leadership, volunteer orchestration, editorial publishing, broadcast radio, and self-hosted AI infrastructure on Windows.</p>
+    <section class="hero home-hero" aria-labelledby="hero-heading">
+      <svg class="orbit" aria-hidden="true" viewBox="-240 -240 480 480" fill="none" stroke="currentColor">
+        <defs>
+          <g id="orbit-fan">
+            <ellipse id="orbit-line" rx="208" ry="84" />
+            <use href="#orbit-line" transform="rotate(4)" />
+            <use href="#orbit-line" transform="rotate(8)" />
+            <use href="#orbit-line" transform="rotate(12)" />
+            <use href="#orbit-line" transform="rotate(16)" />
+          </g>
+        </defs>
+        <circle r="226" stroke-dasharray="1 7" opacity=".5" />
+        <g stroke-width=".85" transform="rotate(-64)">
+          <use href="#orbit-fan" opacity=".25" />
+          <use href="#orbit-fan" transform="rotate(20)" opacity=".45" />
+          <use href="#orbit-fan" transform="rotate(40)" opacity=".7" />
+          <use href="#orbit-fan" transform="rotate(60)" />
+          <use href="#orbit-fan" transform="rotate(80)" opacity=".8" />
+          <use href="#orbit-fan" transform="rotate(100)" opacity=".5" />
+          <use href="#orbit-fan" transform="rotate(120)" opacity=".25" />
+        </g>
+        <circle cx="160" cy="-160" r="4" fill="currentColor" />
+        <path d="M-9 0H9M0 -9V9" />
+      </svg>
+      <p class="eyebrow">MINNEAPOLIS–ST. PAUL<span class="fields">Operations · Media · Systems</span></p>
+      <h1 id="hero-heading">Clear stories. <br>Durable systems. <br><em>Community impact.</em></h1>
+      <p class="lead">From annual reports to radio interviews, I tell the stories behind community work and build the systems that support it. My work spans more than 20 years in business and nonprofit leadership.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="galleries/annual-reports.html">Explore Portfolio</a>
         <a class="btn btn-secondary" href="about.html">Background & CV</a>
