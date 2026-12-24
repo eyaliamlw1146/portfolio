@@ -65,7 +65,7 @@ gl.attachShader(program,compile(gl.VERTEX_SHADER,`
 attribute vec3 pos;
 attribute vec4 ink;
 attribute float seed;
-uniform float yaw,tilt,t,phase,px;
+uniform float yaw,tilt,t,phase,px,full;
 varying vec4 tint;
 void main(){
  float y=pos.y;
@@ -91,7 +91,7 @@ void main(){
  col=mix(col,vec3(1.,.76,.39),haze*.8);
  float beam=exp(-abs(y-fract(t*.087)*1.65+.32)*46.);
  float lighting=.974+.038*sin(y*714.)+beam*.25;
- float fade=1.-smoothstep(.72,.93,y);
+ float fade=mix(1.-smoothstep(.72,.93,y),1.,full);
  float alpha=fade*(1.-a*.91)*mix(1.,.58,haze);
  tint=vec4(col*grain*lighting+vec3(.69,.43,.12)*a,alpha);
 }`))
@@ -144,18 +144,53 @@ if(root.querySelector('audio')){
 if(cpu)for(let i=faceStart;i<points.length;i++)points[i]=Math.fround(points[i])
 const speech=createSpeech(root,points,faceStart,inside)
 
-const count=points.length/8
+const standingView=document.getElementById('standingView')
+const buttons=standingView.querySelectorAll('button')
+let full=false,standing=null
+const portrait=new Float32Array(points)
+let cloud=portrait,count=portrait.length/8
+async function buildFigure(){
+ const body=new Image(),map=new Image()
+ body.src='media/ian-standing.webp';map.src='media/standing-depth.png'
+ await Promise.all([body.decode(),map.decode()])
+ tmp.width=540;tmp.height=1080
+ const read=im=>{ctx.clearRect(0,0,540,1080);ctx.drawImage(im,0,0,540,1080);return ctx.getImageData(0,0,540,1080).data}
+ const rgb=read(body),depths=read(map),data=[]
+ for(let j=0;j<1080;j++)for(let i=0;i<540;i++){
+  const n=(540*j+i)*4
+  if(rgb[n+3]<125)continue
+  const x=(i-270)/940,y=.018+j/1130
+  const z=(Math.max(65,Math.min(238,depths[n]))-161)/1850
+  const edge=rgb[n-8+3]<128||rgb[n+8+3]<128?1:0
+  const seed=Math.random()
+  data.push(x,y,z,rgb[n]/255,rgb[n+1]/255,rgb[n+2]/255,edge,edge||j>200?seed*.99:seed*.97)
+ }
+ standing=new Float32Array(data)
+ buttons[0].onclick=()=>switchView(true)
+ buttons[1].onclick=()=>switchView(false)
+ standingView.hidden=false
+ switchView(!speech.active())
+}
+function switchView(value){
+ full=value;cloud=full?standing:portrait;count=cloud.length/8
+ root.classList.toggle('full',full)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String((i===0)===full)))
+ if(gl)gl.bufferData(gl.ARRAY_BUFFER,cloud,gl.DYNAMIC_DRAW)
+ angle=0;pitch=0;draw()
+}
+
 let set
 if(gl){
-const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.STATIC_DRAW)
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,cloud,gl.DYNAMIC_DRAW)
 points.length=0
 for(const [name,size,offset] of [['pos',3,0],['ink',4,3],['seed',1,7]]){
  const id=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,size,gl.FLOAT,false,32,offset*4)
 }
-set=Object.fromEntries(['yaw','tilt','t','phase','px'].map(k=>[k,gl.getUniformLocation(program,k)]))
+set=Object.fromEntries(['yaw','tilt','t','phase','px','full'].map(k=>[k,gl.getUniformLocation(program,k)]))
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
 }
 function softwareDraw(){
+ const points=cloud
  const w=canvas.width,h=canvas.height,data=cpu.createImageData(w,h),pixels=data.data
  const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(pitch),st=Math.sin(pitch)
  for(let i=0;i<points.length;i+=8){
@@ -170,20 +205,21 @@ function softwareDraw(){
   pixels[n]=f*(.046+l*.35+points[i+3]*.73+edge)
   pixels[n+1]=f*(.03+l*.32+points[i+4]*.73+edge*.8)
   pixels[n+2]=f*(.015+l*.27+points[i+5]*.73+edge*.4)
-  pixels[n+3]=255*Math.min(1,(.93-y)/.21)*(1-a*.9)
+  pixels[n+3]=255*(full?1:Math.min(1,(.93-y)/.21))*(1-a*.9)
   if(y<.7){for(let b=0;b<4;b++){pixels[n+4+b]=pixels[n+b];pixels[n+w*4+b]=pixels[n+b]}}
  }
  cpu.putImageData(data,0,0)
 }
 let running=!reduced.matches,phase=running?0:1,angle=0,pitch=0,clock=0,drag,raf,last=0,visible=true
 function draw(){
- if(speech.update()){
+ if(!full&&speech.update()){
+  portrait.set(speech.live,faceStart)
   if(gl)gl.bufferSubData(gl.ARRAY_BUFFER,faceStart*4,speech.live)
-  else for(let i=0;i<speech.live.length;i++)points[faceStart+i]=speech.live[i]
+  
  }
  if(cpu)return softwareDraw()
  gl.clear(gl.COLOR_BUFFER_BIT)
- for(const [key,v] of Object.entries({yaw:angle,tilt:pitch,t:clock,phase,px:canvas.width/365}))gl.uniform1f(set[key],v)
+ for(const [key,v] of Object.entries({yaw:angle,tilt:pitch,t:clock,phase,full:full?1:0,px:canvas.width/(full?540:365)}))gl.uniform1f(set[key],v)
  gl.drawArrays(gl.POINTS,0,count)
 }
 function resize(){
@@ -223,10 +259,10 @@ document.addEventListener('visibilitychange',start)
 reduced.addEventListener('change',()=>play(!reduced.matches))
 canvas.addEventListener('webglcontextlost',()=>{visible=false;photo.hidden=false;caption.hidden=canvas.hidden=true})
 if(speech.voice){
- speech.voice.onplay=()=>{phase=1;start()}
+ speech.voice.onplay=()=>{if(full)switchView(false);phase=1;start()}
  speech.voice.onended=speech.voice.onpause=()=>{draw()}
  speech.voice.onseeked=start
 }
-resize();photo.hidden=true;caption.hidden=false;play(running)
+resize();photo.hidden=true;caption.hidden=false;play(running);buildFigure().catch(e=>console.warn(e))
 })().catch(e=>{console.warn('Portrait fallback',e);document.querySelector('#hologram canvas').hidden=true})
 

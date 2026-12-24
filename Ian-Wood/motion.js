@@ -42,7 +42,7 @@ function setup(){
 function draw(now){
  if(scene!=='sphere')return;
  const dt=Math.min(.05,(now-last)/1000);last=now;
- if(!paused&&!drag&&!reduce.matches)angle+=dt*.16;
+ if(!paused&&!drag)angle+=dt*.16;
  const elapsed=reduce.matches?9:(now-started)/1000;
  const breakTime=split?(now-split)/1000:0;
  const cols=innerWidth<=700?2:3;
@@ -60,7 +60,7 @@ function draw(now){
  img.style.opacity=clamp(t*4)*(.19+.81*clamp((z+.15)*2))*(1-u*.93);
  }
  if(breakTime>1.11){collections();return}
- if(elapsed<2.9||split||(!paused&&!drag&&!reduce.matches))raf=requestAnimationFrame(draw);
+ if(elapsed<2.9||split||(!paused&&!drag))raf=requestAnimationFrame(draw);
 }
 function redraw(){cancelAnimationFrame(raf);draw(performance.now())}
 function stage(name){
@@ -71,8 +71,8 @@ function stage(name){
  mode.textContent=name==='sphere'?'Collections':'Sphere';
 }
 function sphere(){
- stage('sphere');split=0;paused=reduce.matches;spin.hidden=reduce.matches;
- spin.textContent='Pause rotation';started=last=performance.now();setup();redraw();
+ stage('sphere');split=0;paused=reduce.matches;spin.hidden=false;
+ spin.textContent=paused?'Start rotation':'Pause rotation';started=last=performance.now();setup();redraw();
 }
 function collections(){
  cancelAnimationFrame(raf);stage('collections');if(document.activeElement===mode||document.activeElement===spin)chapters.firstElementChild.focus({preventScroll:true});split=0;drag=null;
@@ -86,7 +86,11 @@ function reset(){
  window.resetWelcome?.();scrollTo(0,0);
 }
 function navigate(name){history.replaceState(null,'','#'+name)}
-$('#explore').onclick=()=>{choose();if(reduce.matches)collections();else{sphere();auto=true}navigate('collections');title.focus({preventScroll:true})};
+function enterCircle(e){
+ e?.preventDefault();choose();scrollTo({top:0,behavior:'instant'});sphere();auto=!reduce.matches;navigate('circle');title.focus({preventScroll:true})
+}
+$('#explore').onclick=enterCircle;
+document.querySelectorAll('a[href="#circle"]').forEach(a=>a.onclick=enterCircle);
 mode.onclick=()=>{choose();if(scene==='sphere')divide();else sphere();navigate('collections')};
 spin.onclick=()=>{choose();paused=!paused;spin.textContent=paused?'Resume rotation':'Pause rotation';redraw()};
 sky.onpointerdown=e=>{choose();drag=[e.clientX,angle];sky.setPointerCapture(e.pointerId)};
@@ -105,8 +109,9 @@ audio.addEventListener('timeupdate',()=>{
 });
 setInterval(()=>{if(scene==='sphere'&&auto&&performance.now()-started>7100){auto=false;divide()}},160);
 addEventListener('resize',()=>{if(scene==='sphere'){setup();redraw()}});
-reduce.onchange=()=>{if(reduce.matches&&scene==='sphere')collections()};
-if(location.hash==='#collections'){choose();collections()}
+reduce.onchange=()=>{if(reduce.matches&&scene==='sphere'){auto=false;sphere()}};
+function route(){if(['#selected-work','#circle'].includes(location.hash))enterCircle();else if(location.hash==='#collections'){choose();collections()}}
+addEventListener('hashchange',route);route();
 })();
 
 

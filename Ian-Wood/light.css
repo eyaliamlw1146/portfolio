@@ -33,3 +33,9 @@
 .meet-links{order:3;justify-content:center;margin-top:5px;gap:4px 14px}
 .meet-links a{font-size:13px;gap:4px}
 }
+
+#standingView{display:flex;gap:1.2rem;justify-content:center;margin:0 auto .5rem}
+#hologram #standingView button{width:auto;height:36px;font:13px system-ui;border:0;border-radius:0;color:#c8bfae;padding:0 5px}
+#hologram #standingView [aria-pressed=true]{border-bottom:1px solid #ebbd75;color:#ffddac}
+#hologram.full .emitter{width:45%;left:27.5%;bottom:3%;height:4%}
+#hologram.full .projection{background:radial-gradient(ellipse 31% 53%,#73411768,transparent)}
