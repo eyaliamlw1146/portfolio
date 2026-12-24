@@ -1,0 +1,16 @@
+figure.unm-grad{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,76px);margin:clamp(38px,6vw,86px) auto;width:min(92%,900px);scroll-margin-top:100px}
+figure.unm-grad>a{display:block;position:relative;width:min(43%,350px);padding:5px;border:1px solid #ccac7966;cursor:zoom-in}
+figure.unm-grad img{display:block;width:100%;height:auto;max-height:none;filter:saturate(.85);transition:filter .3s}
+figure.unm-grad a:hover img{filter:none}
+figure.unm-grad span{position:absolute;bottom:12px;right:12px;border-radius:50%;background:#17120de6;color:#f6dbb1;font:24px/36px Georgia;text-align:center;width:36px}
+figure.unm-grad figcaption{display:block;max-width:360px;text-align:left;color:#dacbb6;font:17px/1.55 Georgia,serif}
+figure.unm-grad small{color:#d6b886;font:11px Arial,sans-serif;letter-spacing:.2em}
+figure.unm-grad strong{display:block;color:#fff2dc;font:italic clamp(26px,3vw,40px)/1.12 Georgia,serif;margin:14px 0}
+dialog#unm-photo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:auto;background:#0c0906f7;border:0;padding:0;color:#fce5be}
+#unm-photo[open]{display:grid;place-items:center;grid-template-rows:1fr auto auto;gap:12px;padding:16px;box-sizing:border-box}
+#unm-photo img{height:auto;width:auto;max-height:calc(100dvh - 150px);max-width:94vw;object-fit:contain}
+#unm-photo div{display:flex;align-items:center;gap:20px}
+#unm-photo button{background:none;border:1px solid #bda37b80;padding:12px;color:inherit;cursor:pointer;min-width:45px;font:16px Georgia}
+#unm-photo output{font:16px Georgia;text-align:center}
+body:has(#unm-photo[open]){overflow:hidden}
+@media(max-width:680px){figure.unm-grad{flex-direction:column;gap:16px}figure.unm-grad>a{width:min(90%,290px)}figure.unm-grad figcaption{text-align:center}}
