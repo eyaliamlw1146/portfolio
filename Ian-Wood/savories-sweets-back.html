@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow">
+<title>Savories &amp; Sweets · Back cover | Ian Wood</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse,#493020,#120e0b 72%);color:#faead7;text-align:center;font:16px Georgia}
+nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,50px);padding:16px 6px}a,button{color:#eac18c;font:14px Arial;text-decoration:none;border:none;background:none;cursor:pointer;padding:8px 2px;border-bottom:1px solid #eac18c55}h1{font:italic clamp(24px,4vw,36px) Georgia;margin:0 0 15px}img{display:block;margin:auto;max-width:94vw;height:auto;max-height:calc(100svh - 185px);box-shadow:5px 4px 0 #8f7c67,0 15px 40px #0007;cursor:zoom-in}img.big{max-width:none;max-height:none;width:max(800px,68vw);cursor:zoom-out}p{margin:16px 10px;font-size:15px}nav{position:sticky;top:0;background:#150f0ced;z-index:1}
+</style><link rel="canonical" href="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/savories-sweets-back.html"><link rel="icon" href="data:,"></head><body><nav><a href="editorial.html#cookbook">Editorial</a><button id="turn">Front cover ↶</button><button id="zoom">Zoom +</button></nav>
+<h1>Savories &amp; Sweets</h1>
+<img id="cover" src="media/savories-back.png" alt="Savories and Sweets back cover, edited and designed by Ian A. Wood">
+<p aria-live="polite"><span id="side">Back cover</span> · Cover design by Ian A. Wood</p>
+<script>
+const image=document.querySelector('#cover'),turn=document.querySelector('#turn'),zoom=document.querySelector('#zoom'),side=document.querySelector('#side');
+let back=true;
+function size(big){image.classList.toggle('big',big);zoom.textContent=big?'Fit cover':'Zoom +';window.scrollTo(0,0)}
+function show(b){back=b;size(false);image.src=b?'media/savories-back.png':'media/savories-sweets.png';side.textContent=b?'Back cover':'Front cover';image.alt='Savories and Sweets '+side.textContent;turn.textContent=b?'Front cover ↶':'Back cover ↷';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{transform:'perspective(1600px) rotateY(85deg)'},{transform:'none'}],{duration:420})}
+turn.onclick=()=>show(!back);image.onclick=zoom.onclick=()=>size(!image.classList.contains('big'));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')show(e.key==='ArrowRight')});
+</script></body></html>
