@@ -4,12 +4,12 @@ const portrait=document.getElementById('portrait'),sphere=document.getElementByI
 if(!portrait||!sphere||!subject||!orbit||tiles.length!==48)return;
 const overlay=document.createElement('div');overlay.id='portrait-transfer';overlay.setAttribute('aria-hidden','true');document.body.append(overlay);
 const pieces=tiles.map((tile,i)=>{const el=document.createElement('div'),img=new Image();el.className='arrival-shard';img.alt='';img.src=tile.querySelector('img').currentSrc||tile.querySelector('img').src;el.append(img);overlay.append(el);return {el,tile,col:i%8,row:Math.floor(i/8)}});
-let frame=0,active=false;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
+let flight=0,progress=null,frame=0,active=false;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
 function clear(){overlay.classList.remove('active');orbit.classList.remove('assembling');active=false}
 function paint(){frame=0;if(motion.matches||document.documentElement.classList.contains('still')||!subject.complete||!subject.naturalWidth){clear();return}
  const h=portrait.getBoundingClientRect().height,view=innerHeight,scroll=window.scrollY,box=orbit.getBoundingClientRect(),origin=portrait.getBoundingClientRect(),sphereBox=sphere.getBoundingClientRect(),start=scroll+origin.top+h*.12,end=Math.min(scroll+box.top-view*.20,scroll+sphereBox.top);
- if(sphereBox.top<=2||orbit.matches(':hover')||orbit.contains(document.activeElement)){clear();return;}
- const t=clamp((scroll-start)/Math.max(view*.45,end-start),0,1);
+ if(progress===null&&(sphereBox.top<=2||orbit.contains(document.activeElement))){clear();return;}
+ const t=progress??clamp((scroll-start)/Math.max(view*.45,end-start),0,1);
  if(t<=0||t>=.998){clear();return}
  if(!active){active=true;overlay.classList.add('active');orbit.classList.add('assembling')}
  const r=subject.getBoundingClientRect(),ratio=Math.max(r.width/subject.naturalWidth,r.height/subject.naturalHeight),imageW=subject.naturalWidth*ratio,imageH=subject.naturalHeight*ratio,position=getComputedStyle(subject).objectPosition.split(' '),percent=(x,d)=>x?.endsWith('%')?parseFloat(x)/100:d,offX=(r.width-imageW)*percent(position[0],.5),offY=(r.height-imageH)*percent(position[1],.5);
@@ -23,7 +23,36 @@ function paint(){frame=0;if(motion.matches||document.documentElement.classList.c
  }
 }
 function request(){if(!frame)frame=requestAnimationFrame(paint)}
- orbit.addEventListener('pointerenter',clear);orbit.addEventListener('focusin',clear);
+ const reduced=()=>motion.matches||document.documentElement.classList.contains('still');
+function cancel(){
+ if(!flight)return;
+ cancelAnimationFrame(flight); flight=0; progress=null; clear();
+}
+function assemble(clicked=false){
+ if(flight||reduced()||document.hidden||(!clicked&&(scrollY>innerHeight*.10||!['','#top'].includes(location.hash))))return;
+ const from=scrollY, to=from+sphere.getBoundingClientRect().top, begin=performance.now();
+ if(to-from<innerHeight*.35)return;
+ const duration=clicked?1550:2600;
+ function step(now){
+  if(reduced()||document.hidden){cancel();return}
+  const u=clamp((now-begin)/duration,0,1);
+  progress=u;
+  window.scrollTo({top:lerp(from,to,smooth(u)),behavior:'instant'});
+  paint();
+  if(u<1)flight=requestAnimationFrame(step);
+  else {cancel(); if(clicked)history.pushState(null,'','#sphere')}
+ }
+ flight=requestAnimationFrame(step);
+}
+document.getElementById('voice')?.addEventListener('ended',()=>assemble());
+for(const link of document.querySelectorAll('a[href="#sphere"]')){
+ link.addEventListener('click',e=>{
+  if(e.defaultPrevented||!e.detail||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||reduced()||sphere.getBoundingClientRect().top<innerHeight*.35)return;
+  e.preventDefault();assemble(true);
+ });
+}
+for(const type of ['wheel','pointerdown','touchstart','keydown','pagehide','hashchange'])addEventListener(type,cancel,{passive:true,capture:true});
+orbit.addEventListener('focusin',()=>{cancel();clear()});
  addEventListener('hashchange',()=>{if(location.hash==='#sphere')clear();request()});
 addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});motion.addEventListener('change',request);new MutationObserver(request).observe(document.documentElement,{attributes:true,attributeFilter:['class']});subject.addEventListener('load',request);request();
 })();
