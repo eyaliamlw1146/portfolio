@@ -45,6 +45,14 @@ body:has(#paper[open]){overflow:hidden}
 @media(max-width:700px){#paper .paperfoot{flex-direction:column;gap:3px;padding:8px 4px 18px}#paper button{font-size:13px}#paper #paper-next{min-width:90px}.printed>div{grid-template-columns:1fr}.printed button{text-align:center}.printed .paper-cover{max-width:145px}.artifact .paper-cover{max-width:150px}}
 @media(prefers-reduced-motion:reduce){#paper *, .paper-cover{transition:none!important}}
 .artifact .paper-cover.pc54c4,.printed .paper-cover.pc191d,.printed .paper-cover.pce2e8{max-width:145px}
-.printed .paper-cover.pc4ec0{max-width:224px;aspect-ratio:.667}
+.printed .paper-cover.pc4ec0{max-width:224px;aspect-ratio:1237/1800}
 #paper-stage .print-leaf .print-side{box-shadow:0 2px 4px #0002}
 #paper button:focus-visible,button[data-paper]:focus-visible{outline:2px solid #ffc579;outline-offset:3px}
+
+.artifact .pc9fc6{aspect-ratio:1237/1800}
+.paper-cover:is(:hover,:focus-visible),.printed button:is(:hover,:focus-visible) .paper-cover{
+ box-shadow:5px 4px 0 #e8dcca99,8px 14px 30px #0006,0 0 28px #f5b66540
+}
+@media(prefers-reduced-motion:reduce){
+ .paper-cover,.artifact .paper-cover,.printed button:hover .paper-cover{transform:none!important}
+}

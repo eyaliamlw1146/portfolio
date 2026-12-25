@@ -217,6 +217,8 @@ const IanDialogue = (() => {
       if(!subject&&(/^(there|then|more|what else|go on|tell me more|continue|give me an example|can you elaborate|when|where|how long|what years|who with)$/.test(q)||/\b(before|after) (that|it|then)\b/.test(q)))return no('Which part of my work would you like to explore?');
       IanSearch.reset?.();
       const res=IanSearch.compose(q);
+      if(!res.items.length && /^(what (did|do|have) you publish(ed)?|your publications|publications)$/.test(q))return say('mag write',F.mag.body);
+      if(!res.items.length && /^(tell me about |what is |describe )?(your )?(community )?outreach( work)?$/.test(q))return pick('portland');
       if(!res.items.length)return res;
       if(/^(hi|hello|hey|thanks|thank you)( ian)?$/.test(q))return res;
       return answer(res.items,res.text,res.items[0].id,res.free);

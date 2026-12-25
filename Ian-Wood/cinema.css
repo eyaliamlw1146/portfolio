@@ -1,0 +1,47 @@
+#sphere,#meet{min-height:100svh;display:grid;align-items:center;border-top:1px solid var(--line);overflow:hidden;padding:6vh 6vw;grid-template-columns:34% 66%;background:radial-gradient(ellipse at 67% 50%,#432a1b,transparent 50%),#0e0c0b}
+.workCopy,.talk{position:relative;z-index:1}
+#sphere h2,#meet h2{font-size:clamp(62px,7.6vw,158px);margin:28px 0}
+.hint{color:#d0c1ae;max-width:235px;font:17px/1.5 Georgia}
+.pager,#quick,#ideas{display:flex;align-items:center;gap:12px}
+.pager .library{font-size:10px;letter-spacing:.08em;white-space:nowrap}.pager{margin:26px 0 14px}
+#serial,#meet label{font:11px Arial;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+#freeze{width:40px;height:44px;font-size:15px}
+#pick{font:italic clamp(18px,1.6vw,28px)/1.25 Georgia;display:block;min-height:3.8em;max-width:95%;text-wrap:balance}
+#pick:after{content:' ↗';color:var(--gold)}
+#orbit{width:min(100%,86svh);aspect-ratio:1;position:relative;justify-self:center;isolation:isolate;touch-action:pan-y;user-select:none;cursor:grab;border-radius:50%;background:radial-gradient(circle,#110e0b70 44%,#f3ba6612 62%,transparent 69%)}
+#orbit:active{cursor:grabbing}
+.halo,.halo:before,.halo:after{position:absolute;inset:3%;border:1px solid #ffcf8345;border-radius:50%;pointer-events:none}
+.halo:before,.halo:after{content:"";inset:26% -12%;transform:rotate(-29deg);box-shadow:0 0 16px #e18e3410}
+.halo:after{transform:rotate(37deg);border-style:dotted;inset:20% -7%}
+.tile{position:absolute;top:50%;left:50%;width:18%;height:15%;display:grid;place-items:center;touch-action:pan-y;cursor:pointer;will-change:transform;outline-offset:0}
+.tile img{position:absolute;max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 6px 16px #000a,0 0 0 1px #ffdfa43b;pointer-events:none;transition:.24s}
+.tile.hot img,.tile:focus-visible img{transform:scale(1.24);box-shadow:0 0 0 1px #ffe0ac,0 0 25px #ffae536e,0 15px 32px #000}
+.tile.hot:after{content:'✦';position:absolute;top:-17%;right:-3%;color:#fff4da;font-size:24px;text-shadow:0 0 12px #ffb332;pointer-events:none}
+.onward{margin:0 auto 6vh}
+#meet{grid-template-columns:46% 54%;background:radial-gradient(ellipse at 26% 48%,#583d29,transparent 43%),#100e0d}
+.figure{text-align:center}.figure img{height:80svh;max-width:95%;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 18px 14px #0009)}
+.talk{max-width:610px}#original{display:block;margin:12px 0 24px;width:min(100%,360px);height:40px}
+#quick{border-bottom:1px solid var(--line);padding-bottom:10px}#quick input{flex:1;min-width:0;background:none;color:inherit;font:20px Georgia;border:none;padding:8px 0}
+#ideas{flex-wrap:wrap;margin-top:16px}#ideas button{letter-spacing:.02em;text-transform:none;color:var(--gold);font-size:14px;padding:7px 0}
+#response{font:18px/1.5 Georgia;margin-top:18px;white-space:pre-line}
+#response a{display:flex;gap:14px;align-items:center;font:14px/1.45 Arial;margin-top:12px;color:var(--gold)}
+#response img{width:64px;height:50px;object-fit:contain}
+.still .tile img{transition:none}
+@media(max-width:760px){
+#sphere,#meet{grid-template-columns:100%;background:radial-gradient(ellipse at 50% 39%,#3b281a,transparent 54%),#100e0d;padding:6vh 6vw}
+#sphere{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.workCopy{display:contents}#sphere h2,#meet h2{font-size:clamp(41px,12vw,72px);margin:15px 0}
+#sphere br{display:none}.hint{max-width:none;font-size:14px}#orbit{order:1;width:min(97%,50svh);margin:21px auto 10px}.pager{order:2;margin:12px 0}#pick{order:3;min-height:2.6em}#sphere .cta{order:4}
+.figure img{height:40svh}.talk{margin:20px auto;width:100%}#quick input{font-size:17px}#meet .cta{letter-spacing:.07em}
+header nav a:first-child{display:inline}header nav{gap:10px}header nav button b{display:none}
+}
+@media(max-width:370px){header nav a:first-child{display:none}}
+
+.tile.lit img{box-shadow:0 0 0 1px #ffda93,0 0 24px #ffb45866}
+.tile.lit:after{content:' ';position:absolute;width:20px;height:20px;right:4%;top:1%;background:#fff8d9;clip-path:polygon(50% 0,55% 44%,100% 50%,55% 56%,50% 100%,45% 56%,0 50%,45% 44%);pointer-events:none}
+html:not(.still) .tile.lit:after{animation:shine 2.4s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:.18;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
+@media(max-width:760px){#sphere h2 em{margin-left:.13em}}
+
+@media(max-width:550px){header .tools a{display:none}header nav{white-space:nowrap;gap:clamp(8px,3vw,16px)}}
+@media(max-width:1000px){.pager{gap:7px}.pager .arrow{width:38px;height:38px}#freeze{width:30px}}

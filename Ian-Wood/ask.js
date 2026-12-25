@@ -1,19 +1,6 @@
 (() => {
  const get=id=>document.getElementById(id), query=get('query'),answer=get('answer'),reply=get('reply'),intro=get('ian-speech'),mic=get('mic'),status=get('heard'),stage=get('hologram');
  const clipLabel=get('clipLabel'),origin=get('origin');
- const voiced=new Map(Object.entries({
-  "I use artificial intelligence to help with research, software development and organizing information. I design prompts, compare models and choose local or cloud tools with cost, privacy and human review in mind.": "ai",
-  "From 2015 to 2019, I served as Chief Administrator at the Dominican Ecclesial Institute. I coordinated board work, annual appeals, donor relations and daily operations. I managed KDEI Radio, edited DISCOURSE and organized educational programs for audiences ranging from young adults to business leaders.": "dei",
-  "For the Catholic Business Forum, I brought professionals together to discuss faith and work. Theology on Tap reached younger adults in Albuquerque. I booked speakers and opened both gatherings, but the audiences were different.": "example",
-  "I designed and taught a six-hour course on poverty and homelessness as part of our Urban Immersion program.": "hours",
-  "I’m Ian Alen Wood, a nonprofit coordinator, communicator and researcher based in the Minneapolis area. I bring a background in Earth and planetary sciences to community service, education and creative work.": "intro",
-  "At the institute I worked with business professionals and younger adults. One practical lesson from those programs is that an invitation needs to make sense to the people you’re asking to come.": "lesson",
-  "I used optical microscopy and electron imaging to examine textures in the rock, then X-ray mapping and electron probe microanalysis to study the minerals.": "methods",
-  "I’d bring nonprofit operations experience and volunteer leadership. I coordinated board work, donor relations and annual appeals at the Dominican Ecclesial Institute. I recruited and trained volunteers at St. André Bessette and used Volgistics to organize their shifts.": "nonprofit",
-  "I consider what information a tool needs and whether it can stay on the device. I check the output before I rely on it.": "privacy",
-  "I find fulfillment in discerning what could exist and working toward it. That’s why I’m drawn to projects where research, communication and service come together.": "values",
-  "I studied the minerals and textures of rock fragments in a meteorite called NWA 6817. They offered clues to how the crust of asteroid 4 Vesta formed and cooled. I used optical microscopy, electron imaging, X-ray mapping and electron probe microanalysis.": "vesta"
-}));
  const clips=[
   ['intro career style skills','How I describe myself'],
   ['purpose','What gives me fulfillment'],
@@ -29,14 +16,6 @@
  const pause=()=>{reply.pause();intro.pause()};
  function clearClip(){
    reply.pause();reply.hidden=true;clipLabel.hidden=true;
- }
- const demo=get('hearIan');
- function playReply(file,force){
-   reply.src='voice/replies/'+file+'.mp3';
-   reply.hidden=false;clipLabel.hidden=false;
-   reply.setAttribute('aria-label','Synthetic answer in Ian’s voice');
-   clipLabel.textContent='AI voice · Generated from my own recordings';
-   if(force||get('aloud').checked)reply.play().catch(()=>{});
  }
  function playClip(id){
    reply.setAttribute('aria-label','Related original excerpt');
@@ -188,20 +167,7 @@ modelButton.onclick=startWriter;
  get('reset').onclick=()=>{reset();query.focus()};
  suggest(starters);
  window.addEventListener('pagehide',reset);
- function demoState(){
-   const active=!reply.paused&&reply.src.includes('/replies/values.mp3');
-   demo.textContent=active?'Ⅱ  Pause my AI voice':'▶  Hear my AI voice';
-   demo.setAttribute('aria-pressed',String(active));
- }
- reply.addEventListener('play',demoState);
- reply.addEventListener('pause',demoState);
- reply.addEventListener('ended',demoState);
- demo.onclick=()=>{
-   if(!reply.paused&&reply.src.includes('/replies/values.mp3')){reply.pause();return}
-   if(!reply.hidden&&reply.src.includes('/replies/values.mp3')){reply.play().catch(()=>{});return}
-   ask('What motivates you?',true);
- };
- function ask(q,force=false){
+ function ask(q){
    q=q.trim().slice(0,240);if(!q)return;
    if(/^(reset|start over|forget that|clear conversation)$/.test(IanSearch.clean(q))){reset();query.focus();return}
    archive();lastQuestion.textContent=q;lastQuestion.hidden=get('reset').hidden=false;
@@ -214,15 +180,10 @@ modelButton.onclick=startWriter;
    const p=document.createElement('p');p.textContent=result.text;
    answer.replaceChildren(p);renderLinks(result.items);
    origin.textContent=result.items.length?'From my portfolio':'';
-   const file=voiced.get(result.text);
-   if(file)playReply(file,force);
-   else{
-     if(result.items.length)playClip(result.items[0].id);
-     phrase(q,result,p,n);
-   }
-   if(force){stage.scrollIntoView({block:'nearest',behavior:'instant'});return}
+   if(result.items.length)playClip(result.items[0].id);
+   phrase(q,result,p,n);
    if(matchMedia('(max-width:740px)').matches)query.blur();else query.focus({preventScroll:true});
-   (file&&get('aloud').checked?stage:get('faq')).scrollIntoView({block:'nearest',behavior:'instant'});
+   get('faq').scrollIntoView({block:'nearest',behavior:'instant'});
  }
  get('ask').onsubmit=e=>{e.preventDefault();if(query.value.trim())ask(query.value)};
  function micState(on){mic.textContent=on?'Cancel listening':'Use microphone';mic.setAttribute('aria-pressed',String(on))}

@@ -110,7 +110,7 @@ let origin;
 area.onpointerdown=e=>{if(!zoom){origin=[e.clientX,e.clientY];area.setPointerCapture(e.pointerId)}};
 area.onpointercancel=()=>origin=null;
 area.onpointerup=e=>{if(!origin||zoom)return;const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;if(Math.abs(dy)>Math.abs(dx)+10)return;if(Math.abs(dx)>40)move(pos+(dx<0?1:-1));else if(e.clientX<innerWidth*.29&&pos)move(pos-1);else move(pos===end?0:pos+1)};
-dialog.onclose=()=>{serial++;stage.replaceChildren();area.classList.remove('magnified');origin=null};
+dialog.onclose=()=>{if(dialog.open)return;serial++;stage.replaceChildren();area.classList.remove('magnified');origin=null};
 window.addEventListener('resize',()=>{if(dialog.open&&!area.inert)fit()});
 
 function linkedPrint(){
@@ -118,7 +118,7 @@ function linkedPrint(){
  if(k&&document.querySelector('[data-paper="'+k+'"]'))window.paperOpen(k);
 }
 addEventListener('hashchange',linkedPrint);
-dialog.addEventListener('close',()=>{if(location.hash.startsWith('#publication-'))history.replaceState(null,'',location.pathname+location.search)});
+dialog.addEventListener('close',()=>{if(!dialog.open&&location.hash.startsWith('#publication-'))history.replaceState(null,'',location.pathname+location.search)});
 linkedPrint();
 
 })();
