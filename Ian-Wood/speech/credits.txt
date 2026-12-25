@@ -1,0 +1,8 @@
+Vosk Browser 0.0.8 by Ciaran O'Reilly and contributors
+https://github.com/ccoreilly/vosk-browser
+Vosk English model vosk-model-small-en-us-0.15
+Copyright 2020 Alpha Cephei Inc
+https://alphacephei.com/vosk/models
+Model repackaged as a compressed archive in nine parts for download.
+Apache License 2.0, see LICENSE.txt
+

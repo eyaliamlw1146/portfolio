@@ -58,31 +58,73 @@
  for(const [id] of ianKnowledge)if(id!=='unknown')option(get('directory'),id);
  choices();
  function micState(on){mic.textContent=on?'Cancel listening':'Use microphone';mic.setAttribute('aria-pressed',String(on))}
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition||!window.isSecureContext){get('notice').textContent+=' Voice input unavailable here. Type or choose a question.';return}
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!navigator.mediaDevices?.getUserMedia||!AudioEngine||!window.WebAssembly){
+   get('notice').textContent+=' Microphone unavailable in this browser. Type or choose a question.';return
+ }
  mic.hidden=false;
- get('notice').textContent+=' Your browser may send speech to its transcription service.';
- mic.onclick=()=>{
+ get('notice').textContent+=' Speech is transcribed on this device. First use downloads about 47 MB.';
+ let modelPromise;
+ async function loadModel(){
+   if(!window.Vosk)await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src='speech/vosk.js';script.onload=resolve;script.onerror=reject;document.head.append(script);
+   });
+   const parts=await Promise.all(Array.from({length:9},async(_,i)=>{
+     const response=await fetch('speech/en'+i+'.bin',{cache:'force-cache'});
+     if(!response.ok)throw Error('Speech files unavailable');
+     return response.blob()
+   }));
+   const url=URL.createObjectURL(new Blob(parts,{type:'application/gzip'}));
+   try{return await Vosk.createModel(url,-1)}finally{URL.revokeObjectURL(url)}
+ }
+ mic.onclick=async()=>{
    if(active){cancel();status.textContent='Listening canceled.';return}
    intro.pause();reply.pause();
-   const fallback='I couldn’t hear a question. Try again or type it here.';
+   let ctx,stream,processor,source,recognizer,timer;
+   const job=active={abort(){
+     clearTimeout(timer);
+     stream?.getTracks().forEach(t=>t.stop());
+     if(processor){processor.onaudioprocess=null;processor.disconnect()}
+     source?.disconnect();ctx?.close().catch(()=>{});recognizer?.remove();
+   }};
+   function fail(message){if(active===job){cancel();status.textContent=message}}
+   micState(true);
+   status.textContent='Preparing on-device speech recognition…';
+   let loading=true;
    try{
-     const r=active=new Recognition();r.lang='en-US';r.interimResults=false;r.continuous=false;
-     micState(true);status.textContent='Waiting for microphone…';
-     r.onstart=()=>{if(active===r)status.textContent='Listening…'};
-     r.onresult=e=>{
-       if(active!==r)return;
-       const t=e.results[0][0].transcript.trim();
-       if(!t)return;
-       query.value=t;respond(match(t));position();
-     };
-     r.onerror=e=>{
-       if(active!==r)return;
-       active=null;micState(false);status.textContent=e.error==='not-allowed'?'Microphone access is off. Type or choose a question.':e.error==='network'?'Speech recognition is offline. Type or choose a question.':fallback;
-     };
-     r.onend=()=>{if(active===r){active=null;micState(false);status.textContent=fallback}};
-     r.start();
-   }catch{active=null;micState(false);status.textContent=fallback}
+     ctx=new AudioEngine();
+     await ctx.resume();
+     if(active!==job)return;
+     timer=setTimeout(()=>{if(active===job){modelPromise=null;fail('Speech files took too long to load. Retry or type your question.')}},90000);
+     const model=await (modelPromise??=loadModel().catch(e=>{modelPromise=null;throw e}));
+     if(active!==job)return;
+     clearTimeout(timer);loading=false;
+     status.textContent='Waiting for microphone permission…';
+     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+     if(active!==job){stream.getTracks().forEach(t=>t.stop());return}
+     recognizer=new model.KaldiRecognizer(ctx.sampleRate);
+     const noSpeech='I didn’t catch that. Try speaking again or type a question.';
+     recognizer.on('result',({result})=>{
+       if(active!==job||!result.text.trim())return;
+       query.value=result.text.trim();respond(match(query.value));position();
+     });
+     recognizer.on('partialresult',({result})=>{
+       if(active===job&&result.partial)status.textContent='Hearing “'+result.partial+'”';
+     });
+     source=ctx.createMediaStreamSource(stream);
+     processor=ctx.createScriptProcessor(4096,1,1);
+     processor.onaudioprocess=e=>{if(active===job)recognizer.acceptWaveform(e.inputBuffer)};
+     source.connect(processor);processor.connect(ctx.destination);
+     status.textContent='Listening… Ask one question, then pause.';
+     timer=setTimeout(()=>{
+       if(active!==job)return;
+       processor.onaudioprocess=null;stream.getTracks().forEach(t=>t.stop());
+       recognizer.retrieveFinalResult();timer=setTimeout(()=>fail(noSpeech),2000);
+     },15000);
+   }catch(e){
+     fail(e.name==='NotAllowedError'?'Microphone access is off. Allow it in your browser or type a question.':loading?'Speech files could not load. Try again or type a question.':'Microphone unavailable. Check your input device or type a question.');
+   }
  };
  window.addEventListener('pagehide',cancel);
 })();
