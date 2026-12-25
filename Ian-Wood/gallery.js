@@ -1,5 +1,5 @@
 (()=>{
-if(location.search!=='?gallery=1')return;
+if(new URLSearchParams(location.search).get('gallery')!=='1')return;
 const header=document.querySelector('.iw-return');
 const items=[...document.querySelectorAll('main .printed button,main article,main .research-paper,main .greeting-card-feature,main .showcase-section')].filter(a=>a.matches('[data-paper]')||a.querySelector('h2,h3'));
 if(!items.length)return;

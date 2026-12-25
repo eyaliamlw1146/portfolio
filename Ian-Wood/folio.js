@@ -1,1 +1,34 @@
-if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from('.hero .eyebrow,.hero h1,.hero p',{y:18,opacity:0,duration:.85,stagger:.13,ease:'power3.out',clearProps:'all'});const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){gsap.from(e.target,{y:12,opacity:.65,duration:.65,ease:'power2.out',clearProps:'all'});if(e.target.matches('.endorsement,.plate'))gsap.fromTo(e.target,{'--rule-scale':0},{'--rule-scale':1,duration:.65,ease:'none'});io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.plate,.endorsement,.edition').forEach(el=>io.observe(el));}
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !Element.prototype.animate) return;
+  const running = new Set();
+  function play(node, frames, options) {
+    const effect = node.animate(frames, options);
+    running.add(effect);
+    effect.onfinish = effect.oncancel = () => running.delete(effect);
+  }
+  document.querySelectorAll('.hero .eyebrow,.hero h1,.hero p').forEach((node, i) => {
+    play(node, [{translate:'0 18px',opacity:0},{translate:'0 0',opacity:1}],
+      {duration:850,delay:130*i,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+  });
+  if (!window.IntersectionObserver) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting || reduced.matches) continue;
+      observer.unobserve(target);
+      play(target,[{translate:'0 12px',opacity:.65},{translate:'0 0',opacity:1}],
+        {duration:650,easing:'cubic-bezier(.22,.61,.36,1)'});
+      if (target.matches('.plate,.endorsement') && 'pseudoElement' in KeyframeEffect.prototype) {
+        play(target,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+          {duration:650,pseudoElement:'::before'});
+      }
+    }
+  },{threshold:.15});
+  document.querySelectorAll('.plate,.endorsement,.edition').forEach(el=>observer.observe(el));
+  reduced.addEventListener?.('change', () => {
+    if (reduced.matches) {
+      observer.disconnect();
+      running.forEach(effect => effect.cancel());
+    }
+  });
+})();
