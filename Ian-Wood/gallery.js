@@ -10,6 +10,12 @@ panel.innerHTML='<div id="backdrop"></div><div id="ex-label"></div><div id="ex-t
 header.after(panel);
 const q=s=>panel.querySelector(s), slug=location.pathname.split('/').pop().split('.')[0];
 let i=0;
+const hub={broadcast:['films','Watch 18 films'],design:['homesource','Browse print & identity'],community:['community','See outreach designs'],editorial:['films/453485398329009','Watch Discourse']}[slug];
+if(hub){
+ const jump=document.createElement('a');jump.href='collection.html#'+hub[0];jump.textContent=hub[1]+' ↗';
+ jump.style.cssText='display:inline-block;padding:11px 16px;color:#21170f;background:#efce9e;border-radius:30px;text-decoration:none;font:600 14px system-ui;z-index:2';
+ q('#ex-label').after(jump);
+}
 if(slug==='design')items.unshift(document.querySelector('.iw-feature'));
 const featured=document.querySelector('.iw-cover')?.cloneNode(true);
 if(featured){featured.hidden=true;panel.append(featured)}
