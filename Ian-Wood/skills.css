@@ -1,0 +1,56 @@
+:root{color-scheme:dark;--bg:#14110e;--panel:#1c1813;--text:#f5ead9;--muted:#d0c2af;--gold:#edc588;--line:#8b6a3d66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#432c1d,transparent 580px),var(--bg);color:var(--text);font:17px/1.6 Georgia,serif}
+a{color:var(--gold);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-100vw;top:1em;padding:12px;background:var(--bg);z-index:2}
+.skip:focus{left:1em}
+header{border-bottom:1px solid var(--line);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font:italic 30px Georgia;text-decoration:none;letter-spacing:-.12em;color:var(--text)}
+.brand span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+nav a{font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--text);text-decoration:none;display:flex;align-items:center;min-height:44px}
+nav a:hover{text-decoration:underline}
+main{width:min(1120px,90%);margin:auto;padding:clamp(36px,7vw,90px) 0 72px}
+.intro{margin-bottom:36px}
+.eyebrow,label,#result-count,.status{font:600 11px/1.6 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(50px,8.5vw,122px);line-height:.93;letter-spacing:-.055em;margin:16px 0 24px}
+em{color:var(--gold);font-weight:400}
+.lede{font-size:clamp(19px,2.5vw,26px);max-width:66ch;margin:0 0 20px}
+.qualification{font:14px/1.6 Arial,sans-serif;color:var(--muted);max-width:78ch}
+.controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end;gap:16px;border-top:1px solid var(--line);padding-top:22px}
+label{display:block;margin-bottom:6px}
+input,select,button{font:15px/1.4 Arial,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;min-height:46px;padding:10px 12px}
+input,select{width:100%;min-width:0}
+input::placeholder{color:var(--muted);opacity:.8}
+button{color:var(--gold);cursor:pointer}
+button:hover{border-color:var(--gold)}
+.results-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 12px}
+#result-count{margin:0}
+#expand{border:0;background:transparent;padding-inline:0;text-align:right;font-size:13px}
+#groups{border-top:1px solid var(--line)}
+summary{cursor:pointer}
+.group{border-bottom:1px solid var(--line)}
+.group>summary{padding:19px 8px;display:flex;align-items:center;gap:12px;min-height:64px;font-size:clamp(20px,3vw,29px);line-height:1.2;list-style:none}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary:before{content:"+";color:var(--gold);font:25px/1 Georgia;min-width:20px}
+.group[open]>summary:before{content:"−"}
+.count{margin-left:auto;font:600 12px/1.4 Arial;color:var(--gold);font-variant-numeric:tabular-nums}
+.group-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;padding:0 8px 24px}
+.skill{min-width:0;border-top:1px solid #ffffff19}
+.skill>summary{padding:12px 5px;min-height:44px;color:var(--text);line-height:1.35;overflow-wrap:anywhere}
+.skill>summary::marker{color:var(--gold)}
+.skill[open]>summary,.skill>summary:hover{color:var(--gold)}
+.evidence{padding:2px 8px 16px 20px;font-size:14px;color:var(--muted)}
+.evidence p{margin:0 0 7px}
+.status{font-size:10px;letter-spacing:.05em;text-transform:none}
+.evidence ul{margin:0;padding:0;list-style:none}
+.evidence a{display:inline-block;padding:4px 0}
+.skill:target{outline:1px solid var(--gold);outline-offset:3px}
+footer{border-top:1px solid var(--line);padding:24px 5%;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;font:13px/1.5 Arial,sans-serif}
+footer p{color:var(--muted);margin-left:auto}
+@media(max-width:680px){.controls{grid-template-columns:minmax(0,1fr) auto;gap:12px}.controls>div:first-child{grid-column:1/-1}.group-body{grid-template-columns:1fr}.group>summary{padding:16px 2px}header{gap:8px}nav{gap:4px 13px}nav a{font-size:10px;letter-spacing:.05em}footer p{margin-left:0}.results-row{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:681px){main{padding-top:clamp(32px,4vw,60px)}h1{font-size:clamp(54px,7vw,94px)}.intro{margin-bottom:25px}.lede{margin-bottom:12px}}

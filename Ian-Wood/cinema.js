@@ -89,6 +89,7 @@ $('sphere').onkeydown=e=>{
 };
 function sync(){pause(still());speed=0;wake()}
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+select(13);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(orb);
 addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});sync();
 const dialog=IanDialogue.create(),form=$('quick'),input=form.querySelector('input');

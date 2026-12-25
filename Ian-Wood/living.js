@@ -91,6 +91,8 @@ let kind='all';
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filter(){
  const words=normalize(search.value.trim()).split(/\s+/);
+ const skillLink=document.querySelector('#skills-match a');
+ if(skillLink){const query=search.value.trim();skillLink.href='skills.html'+(query?'?q='+encodeURIComponent(query):'');skillLink.textContent=query?'Search skills for “'+query+'” ↗':'Search all 291 skills & competencies ↗';}
  const hits=records.filter(r=>(kind==='all'||kind===r.kind)&&words.every(w=>normalize([r.title,r.terms,r.body].join(' ')).includes(w)));
  $('results').textContent=hits.length+' of '+records.length+' records';$('entries').replaceChildren();
  for(const r of hits){
@@ -108,7 +110,8 @@ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();di
 for(const b of document.querySelectorAll('.library'))b.onclick=()=>{filter();dialog.showModal();dialog.scrollTop=0;search.focus()};
 $('close').onclick=()=>dialog.close();
 function route(){
- if(['#circle','#work','#selected-work'].includes(location.hash))$('map').scrollIntoView({behavior:'instant'});
+ if(location.hash==='#top')$('portrait').scrollIntoView({behavior:'instant'});
+ if(['#circle','#work','#folio','#selected-work'].includes(location.hash))$('sphere').scrollIntoView({behavior:'instant'});
  if(location.hash==='#meet-ian')location.replace('conversation.html');
  if(location.hash==='#map')$('heading').focus({preventScroll:true});
 }
