@@ -1,115 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow,noarchive">
-<title>Ian Alen Wood | Nonprofit Leadership, Communications, Design &amp; Technology</title>
-<link rel="preload" as="image" href="media/portrait-wide.webp" media="(min-width: 701px)">
-<link rel="preload" as="image" href="media/portrait-mobile.webp" media="(max-width: 700px)">
-<style>
-:root{color-scheme:dark;--ink:#100e0c;--paper:#f4eadb;--muted:#c9bbae;--amber:#e5b67f;--line:#bfa17b42;--serif:Georgia,'Times New Roman',serif;--inset:clamp(22px,6vw,96px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Arial,sans-serif}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;cursor:pointer;border:0}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ffd49f;outline-offset:5px}button:disabled{cursor:not-allowed}::selection{background:var(--amber);color:var(--ink)}
-.skip{position:fixed;z-index:20;top:8px;left:8px;padding:12px 18px;background:var(--paper);color:var(--ink);transform:translateY(-150%)}.skip:focus{transform:none}
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#14100d}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 45%;z-index:-3;transform:translateX(var(--shift,0px)) scale(1.018);transition:transform .42s cubic-bezier(.2,.65,.3,1)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#090807e8 0,#0c0a0972 36%,transparent 66%),linear-gradient(0deg,#0c0909bb 0,transparent 30%)}
-.hero::after{content:"";position:absolute;inset:-8% -9% -8% 88%;z-index:-1;transform:skew(-9deg) translateX(var(--glass-shift,0px));background:linear-gradient(90deg,#ffd29d1c,transparent 33%,#f9bd7b38);border-left:1px solid #e8c8a34d;transition:transform .42s ease;pointer-events:none}
-.header{position:absolute;top:0;left:0;right:0;z-index:5;padding:clamp(19px,4vh,36px) var(--inset);display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font:italic 29px/1 var(--serif);letter-spacing:-.12em}.logo span{font-style:normal}.location,.menu summary,.kicker,.button,.quiet-link,.chapter-link{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
-.location{letter-spacing:.2em}.location span{color:var(--amber);margin:0 .5em}.menu{position:relative}.menu summary{display:flex;gap:14px;align-items:center;list-style:none;cursor:pointer;padding:8px 0;min-height:44px}.menu summary::-webkit-details-marker{display:none}.menu summary:after{content:"";display:inline-block;width:27px;height:7px;border-block:1px solid currentColor}.menu-panel{position:absolute;top:100%;right:0;width:min(260px,80vw);background:#171310f5;border:1px solid var(--line);box-shadow:0 20px 50px #0008;padding:10px 18px}.menu-panel a{display:block;padding:13px 3px;border-bottom:1px solid #d1ab7e20}.menu-panel a:last-child{border:0}.menu-panel a:hover{color:var(--amber)}
-.hero-copy{margin:clamp(85px,14vh,145px) var(--inset) clamp(98px,15vh,155px);max-width:48%;transform:translateY(-5%)}h1{font:400 clamp(80px,12vw,181px)/.79 'Times New Roman',serif;letter-spacing:-.075em;margin:0 0 30px -.04em}h1 sup{font:italic .23em Georgia;letter-spacing:-.04em;vertical-align:top;display:inline-block;margin:.39em 0 0 .62em;color:var(--amber)}h1 span{display:block;padding-left:.24em;font-style:italic}.hero-copy p{font:clamp(18px,1.5vw,24px)/1.5 var(--serif);margin:0;color:#f1e5d6}
-.hero-actions{position:absolute;bottom:clamp(26px,5vh,55px);left:var(--inset);right:var(--inset);display:flex;align-items:center;gap:clamp(18px,3vw,52px);flex-wrap:wrap}
-.button{display:inline-flex;gap:13px;align-items:center;min-height:48px}.cta-circle{display:grid;place-items:center;border:1px solid #f5dab380;border-radius:50%;width:51px;height:51px;letter-spacing:normal;font-size:21px;transition:background .2s,color .2s}.button:hover .cta-circle{background:var(--paper);color:var(--ink)}.quiet-link{color:var(--paper);border-bottom:1px solid #cda97a8e;min-height:44px;display:inline-flex;align-items:center;gap:8px}.quiet-link:hover,.chapter-link:hover{color:var(--amber)}
-.section{max-width:1440px;margin:0 auto;padding:clamp(64px,10vw,130px) var(--inset);scroll-margin-top:16px}.section-title{font:400 clamp(45px,7vw,104px)/.93 var(--serif);letter-spacing:-.055em;margin:0 0 22px}.section-title em{color:var(--amber);font-weight:400}.lead{color:var(--muted);font:clamp(17px,1.7vw,21px)/1.65 var(--serif);max-width:42ch}.kicker{color:var(--amber);margin:0 0 18px}
-.work{display:grid;grid-template-columns:minmax(230px,.76fr) minmax(0,1.24fr);gap:clamp(35px,7vw,105px);align-items:start}.work-intro{padding-top:10px}.work-index{border-top:1px solid var(--line)}.work-link{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:23px 0;border-bottom:1px solid var(--line);transition:padding-left .2s,color .2s}.work-link strong{display:block;font:400 clamp(22px,3vw,33px)/1.15 var(--serif)}.work-link small{display:block;font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}.arrow{font-size:22px;color:var(--amber);padding:0 4px}.work-link:hover{color:var(--amber);padding-left:8px}
-.discourse-wrap{background:radial-gradient(ellipse at center,#463224 0,#1e1712 52%,#100e0c 87%);border-block:1px solid #bfa17b22}.discourse{text-align:center;padding-bottom:clamp(70px,9vw,105px)}.discourse .section-title{font-style:italic}.discourse .lead{margin:0 auto 27px;max-width:46ch}
-.carousel{max-width:990px;margin:auto}.rack{height:clamp(260px,35vw,440px);position:relative;perspective:1200px;overflow:hidden;touch-action:pan-y}.book{position:absolute;left:50%;top:8px;width:clamp(143px,27vw,292px);height:calc(100% - 26px);padding:0;background:none;transition:transform .5s cubic-bezier(.2,.7,.25,1),opacity .35s,visibility .35s;transform-style:preserve-3d;outline-offset:2px}.book img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 18px #0008)}.book[aria-pressed="true"] img{filter:drop-shadow(0 18px 20px #000b)}.book[hidden]{display:none}.book:focus-visible{outline-offset:-4px}.carousel-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:12px}.carousel-controls button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;font-size:21px}.carousel-controls button:hover{color:var(--amber);border-color:var(--amber)}.issue-date{min-width:120px;font-size:15px}.chapter-link{display:inline-flex;gap:10px;align-items:center;margin:18px auto 0;padding:10px;border-bottom:1px solid #c8a378;min-height:44px;letter-spacing:.09em}.chapter-link:hover{border-color:var(--amber)}
-.meet{display:block}.meet>div{max-width:780px;margin:auto}.meet .lead{max-width:48ch;margin-top:10px}.voice-text{padding-left:17px;border-left:1px solid var(--line);color:var(--paper);font:clamp(17px,1.5vw,19px)/1.65 var(--serif);margin:25px 0 10px}.voice-note{font-size:12px;color:var(--muted);margin:0 0 20px}.meet-links{display:flex;gap:24px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);padding:23px var(--inset);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted);font-size:12px}.footer a:hover{color:var(--amber)}
-@media(prefers-reduced-motion:no-preference){.hero-copy{animation:arrival 1s ease-out both}.arrive{animation:chapter .7s ease-out both}@keyframes arrival{from{opacity:.7;translate:0 12px}to{opacity:1;translate:0 0}}@keyframes chapter{from{opacity:.8;translate:0 14px}to{opacity:1;translate:0 0}}}
-@media(max-width:900px){.hero-copy{max-width:57%}.hero::before{background:linear-gradient(90deg,#090807dc 0,#09080766 42%,transparent 80%),linear-gradient(0deg,#0c0909cc 0,transparent 32%)}.work,.meet{gap:35px}.work-link{padding:19px 0}.location{font-size:10px}}
-@media(max-width:700px){.hero{min-height:max(690px,100svh);justify-content:flex-end}.hero-photo{width:100%;height:62%;object-position:70% 28%;transform:none}.hero::before{background:linear-gradient(0deg,#100e0c 0%,#100e0c 37%,#100e0c00 72%),linear-gradient(90deg,#07060555,transparent 50%)}.hero::after{display:none}.header{padding-top:18px}.location{display:none}.hero-copy{max-width:none;margin:0 var(--inset) 112px;transform:none}.hero-copy h1{font-size:clamp(73px,23vw,120px);margin-bottom:19px}.hero-copy p{font-size:18px;line-height:1.4}.hero-actions{bottom:25px;gap:22px}.button{font-size:10px;gap:9px}.cta-circle{width:40px;height:40px}.quiet-link{font-size:10px}.work,.meet{grid-template-columns:1fr;gap:27px}.work-intro{padding-top:0}.section{padding-block:60px}.section-title{font-size:clamp(47px,14vw,75px)}.discourse .section-title{font-size:clamp(49px,15vw,80px)}.rack{height:clamp(235px,75vw,340px);margin-inline:calc(var(--inset)*-1)}.book{width:clamp(140px,55vw,220px)}.meet{align-items:start}.meet-links{gap:18px}.footer{padding-block:20px}}
-@media(max-width:350px){.hero{min-height:670px}.hero-copy h1{font-size:71px}.hero-actions{gap:15px}.button,.quiet-link{letter-spacing:.08em}.hero-copy{margin-bottom:107px}.carousel-controls{gap:12px}.section-title{font-size:46px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.hero-photo{transform:none!important}}
-.welcome-sound-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;margin-top:12px;border-bottom:1px solid var(--line);color:var(--amber);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.welcome-sound-toggle:hover{color:var(--paper)}.welcome-sound-toggle:before{content:"";width:11px;height:11px;border:1px solid currentColor;border-radius:50%;display:inline-block}.welcome-sound-toggle[aria-pressed="true"]:before{background:currentColor}.welcome-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:700px){.welcome-sound-toggle{margin-top:5px}}.welcome-sr.show-prompt{position:static;display:block;width:auto;height:auto;clip:auto;white-space:normal;max-width:30ch;margin:6px 0;color:var(--paper);font:14px/1.35 system-ui}.welcome-sound-toggle.needs-play{padding:4px 14px;color:var(--ink);background:var(--amber);border-radius:22px}</style>
-<link rel="icon" href="data:,"><meta name="description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><meta property="og:type" content="website"><meta property="og:title" content="Ian Alen Wood | Nonprofit Leadership, Communications, Design &amp; Technology"><meta property="og:description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><meta property="og:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/portrait-wide.webp"><meta property="og:url" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ian Alen Wood | Nonprofit Leadership, Communications, Design &amp; Technology"><meta name="twitter:description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><link rel="stylesheet" href="launch.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ian Alen Wood", "description": "Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology.", "url": "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/", "image": "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/portrait-wide.webp", "knowsAbout": ["Nonprofit leadership", "Communications", "Editorial publishing", "Visual design", "Earth and planetary sciences", "Technology"]}</script><link rel="stylesheet" href="motion.css"><script defer src="motion.js?v=circle2"></script><link rel="stylesheet" href="features.css"><link rel="canonical" href="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"><style>@media(max-width:680px){#world #switches{flex-wrap:wrap;gap:5px 14px;bottom:2%;font-size:9px;letter-spacing:.07em}#world #hint{display:none}#world #switches>*{padding:10px 0}}</style><meta name="portfolio" data-career content="Ian Wood"></head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ian Alen Wood · A life in six fields</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><meta property="og:type" content="website"><meta property="og:title" content="Ian Alen Wood | Nonprofit Leadership, Communications, Design &amp; Technology"><meta property="og:description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><meta property="og:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/portrait-wide.webp"><meta property="og:url" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ian Alen Wood | Nonprofit Leadership, Communications, Design &amp; Technology"><meta name="twitter:description" content="Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ian Alen Wood", "description": "Ian Alen Wood: professional portfolio bringing together nonprofit leadership, editorial publishing, visual design, research, media and applied technology.", "url": "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/", "image": "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/portrait-wide.webp", "knowsAbout": ["Nonprofit leadership", "Communications", "Editorial publishing", "Visual design", "Earth and planetary sciences", "Technology"]}</script><link rel="canonical" href="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/">
+
+<link rel="icon" href="data:,"><link rel="stylesheet" href="living.css?v=1"></head>
 <body>
-<a class="skip" href="#circle">Skip to selected work</a>
-<header class="header"><a class="logo" href="#top" aria-label="Return to portrait">I<span>W</span></a><a class="quiet-link" href="conversation.html">Meet Ian</a><a class="quiet-link" href="contact.html">Contact</a><button type="button" id="welcome-sound-toggle" aria-describedby="welcome-sound-status" class="welcome-sound-toggle" aria-pressed="false"><span id="welcome-sound-label">Play welcome</span></button></header>
+<a href="#map" class="skip">Skip to the connections</a>
+<header><a class="brand" href="#portrait" aria-label="Ian Wood, portrait">I<span>W</span></a>
+<nav aria-label="Portfolio"><a href="experience.html">Experience</a><a href="#map">Connections</a><button class="library">Work index <b>↗</b></button></nav>
+<div class="tools"><a href="contact.html">Contact</a><button id="motion" aria-pressed="true" aria-label="Motion"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/><path id="symbol" d="M8 6v8m4-8v8" stroke-width="1.7" stroke="currentColor"/></svg><span>Motion on</span></button></div></header>
 <main>
-<section id="top" class="hero" aria-labelledby="name">
-<picture><source media="(max-width:700px)" srcset="media/portrait-mobile.webp"><img class="hero-photo" src="media/portrait-wide.webp" alt="Ian Alen Wood in warm cinematic lighting" width="1672" height="941" fetchpriority="high"></picture>
-<div class="hero-copy"><h1 id="name">Ian<sup>Alen</sup><span>Wood</span></h1><p>Clear stories. Durable systems.<br>Community impact.</p><span id="welcome-sound-status" class="welcome-sr" role="status" aria-live="polite"></span><audio id="landing-welcome" data-metric-media="welcome" preload="metadata" src="media/Ian-Wood-Welcome.mp3"></audio><audio id="landing-background" preload="none" loop src="media/keys-soft24.mp3"></audio></div>
-<div class="hero-actions"><button class="button" id="explore"><span class="cta-circle" aria-hidden="true">↗</span>Explore the work</button><a class="quiet-link" href="#circle">View all work</a></div>
-<div id="world" hidden>
-<div id="sky" aria-hidden="true"></div>
-<div id="caption"><p>Ian Alen Wood</p><h2 tabindex="-1">The pieces that make me tick</h2></div>
-<div id="chapters" aria-label="Collections"></div>
-<div id="switches"><span id="hint">Drag to rotate</span><button id="spin">Pause rotation</button><button id="mode">Collections</button><a href="experience.html">Experience &amp; skills</a></div>
+<section id="portrait" aria-labelledby="name">
+<div id="scene" role="img" aria-label="Ian Wood in a dark jacket against warm amber light">
+<picture class="layer room"><source media="(max-aspect-ratio: 4/5)" srcset="living-mobile-bg.webp"><img src="living-wide-bg.webp" alt=""></picture>
+<div class="light"></div>
+<svg class="engraving" viewBox="0 0 1000 1000" fill="none" stroke="currentColor">
+<circle cx="500" cy="500" r="426" opacity=".6"/><circle cx="500" cy="500" r="412" stroke-dasharray="1 10" stroke-width="5" opacity=".64"/>
+<ellipse cx="500" cy="500" rx="534" ry="300" transform="rotate(-38 500 500)"/>
+<path d="M500 62v24M63 500h24M915 500h24M495 500h10m-5 -5v10"/>
+<circle cx="158" cy="246" r="5" fill="currentColor"/><circle cx="818" cy="216" r="4" fill="currentColor"/>
+</svg>
+<picture class="layer subject"><source media="(max-aspect-ratio: 4/5)" srcset="living-mobile.webp"><img src="living-wide.webp" alt=""></picture>
+<div class="shade"></div><div class="glint"></div>
 </div>
+<div class="identity"><div class="eyebrow"><i></i> Personal portfolio</div>
+<h1 id="name">Ian <small>Alen</small><br><em>Wood</em></h1>
+<p>What connects a meteorite, a magazine<br>and a community kitchen?</p>
+<a class="cta" href="#map"><span>↓</span> Explore the connections</a></div>
+<div class="bottom"><button id="listen"><span id="play">▶</span><span id="caption">Hear my welcome</span><span class="bars" aria-hidden="true"></span><time></time></button>
+<div class="count">01 <i></i> 02</div></div>
+<audio id="voice" preload="metadata" src="media/Ian-Wood-Welcome.mp3"></audio>
 </section>
-<section class="section work" id="selected-work" tabindex="-1" aria-labelledby="work-title" data-reveal>
-<div class="work-intro"><h2 class="section-title" id="work-title">Selected<br><em>work.</em></h2><p class="lead">Across disciplines, the same commitment: clarity of thought, thoughtful design, and work that serves a purpose.</p><div style="display:grid;gap:12px;margin-top:24px"><a class="quiet-link" href="experience.html">Work history ↗</a><a class="quiet-link" href="experience.html#skills">Skills ↗</a><a class="quiet-link" href="experience.html#dei">DEI programs &amp; events ↗</a></div></div>
-<nav class="work-index" aria-label="Portfolio disciplines">
-<a class="work-link" href="editorial.html"><span><strong>Editorial &amp; publishing</strong><small>Publications · Writing · Annual reports</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="work-link" href="design.html"><span><strong>Identity &amp; visual design</strong><small>Brand systems · Collateral · Campaigns</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="work-link" href="community.html"><span><strong>Leadership &amp; community</strong><small>Nonprofit administration · Outreach · Media</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="work-link" href="research.html"><span><strong>Research &amp; scholarship</strong><small>Planetary science · Education · Academic evidence</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="work-link" href="technology.html"><span><strong>Technology &amp; systems</strong><small>Applied AI · Workflow architecture · Hardware</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="work-link" href="broadcast.html"><span><strong>Film &amp; broadcast</strong><small>Motion logos · Films · Radio interviews</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-</nav>
-</section>
-
-<section id="meet-ian" class="section meet" aria-labelledby="meet-title" data-reveal>
-
-<div><h2 id="meet-title" class="section-title">Meet <em>Ian.</em></h2><p class="lead">Science, service, faith and technology offer different lenses through which I understand the world and the responsibilities we share.</p><blockquote class="voice-text">Welcome. I’m Ian Wood, and this is my portfolio. My body of work, my knowledge, my professional history, and the pieces that make me tick.<br><br>I’m honored that you are here, and I invite you to get to know me, my work, my skills, and the passion that has inspired my choices in life.<br><br>See what I have done… what I can do… and what, perhaps, we can do together.</blockquote><p class="voice-note">Music &middot; The Road to Your Inspiration by <a href="https://soundcloud.com/keysofmoon" rel="noreferrer">Keys of Moon</a>. Mixed with narration and softened for background playback. <a href="https://www.free-stock-music.com/keys-of-moon-the-road-to-your-inspiration.html" rel="noreferrer">Track and license</a></p><div class="meet-links"><a class="quiet-link" href="endorsements.html">Academic endorsements ↗</a><a class="quiet-link" href="experience.html">Experience &amp; skills ↗</a><a class="quiet-link" href="about.html">Read my story ↗</a><a class="quiet-link" href="conversation.html#faq">Frequently asked questions ↗</a></div></div>
+<section id="map" aria-labelledby="heading">
+<div class="chart">
+<div class="eyebrow"><i></i> Six fields &nbsp; / &nbsp; Ten connections</div>
+<h2 id="heading" tabindex="-1">How it <em>connects.</em></h2>
+<div id="constellation" aria-label="Fields of work" role="group">
+<svg id="paths" viewBox="0 0 680 500" aria-hidden="true"><defs><radialGradient id="sun"><stop stop-color="#ffde9a" stop-opacity=".14"/><stop offset="1" stop-color="#ce994e" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="#ba9e794a" stroke-width=".8"><circle cx="340" cy="250" r="216" stroke-dasharray="1 7" stroke-width="2"/><circle cx="340" cy="250" r="204"/><ellipse cx="340" cy="250" rx="295" ry="150" transform="rotate(-24 340 250)"/><ellipse cx="340" cy="250" rx="295" ry="150" transform="rotate(24 340 250)"/></g>
+<g id="edges"></g><circle cx="340" cy="250" r="84" fill="url(#sun)"/></svg>
+<button id="hub" aria-label="Show all ten connections"><i>IW</i></button>
+</div>
+<div class="instructions">Select a field to trace its connections</div>
+</div>
+<div class="panel"><div class="row"><span class="eyebrow" id="field"></span><button id="all">All connections</button></div>
+<div id="choices" role="group" aria-label="Choose a connection"></div>
+<article aria-live="polite"><div id="pair"></div><h3 id="title"></h3><p id="note"></p><div id="sources"></div></article>
+<div class="row lower"><div><button class="arrow" id="back" aria-label="Previous connection">←</button> <button class="arrow" id="next" aria-label="Next connection">→</button></div><span id="counter"></span><button class="library">Work index ↗</button></div></div>
 </section>
 </main>
-<footer class="site-footer footer"><span>Ian Alen Wood</span><a href="#top">Return to portrait ↑</a><span class="copyright-notice">&copy; 2026 Ian Alen Wood &middot; Original work where owned</span><div class="site-legal-links"><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies &amp; preferences</a><a href="terms.html">Terms &amp; disclaimers</a><a href="rights.html">Copyright</a></div></footer>
-<script>
-(()=>{
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)'),hero=document.querySelector('.hero'); 
-hero.addEventListener('pointermove',e=>{if(reduced.matches||!fine.matches)return;const r=hero.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));hero.style.setProperty('--shift',x*10+'px');hero.style.setProperty('--glass-shift',x*20+'px')});
-hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--shift','0px');hero.style.setProperty('--glass-shift','0px')});
-if(!reduced.matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('[data-reveal]').forEach(x=>io.observe(x))}
-
-})();
-</script>
-<script>
-(()=>{'use strict';const welcome=document.querySelector('#landing-welcome'),bed=document.querySelector('#landing-background'),button=document.querySelector('#welcome-sound-toggle'),label=document.querySelector('#welcome-sound-label'),status=document.querySelector('#welcome-sound-status');
-let phase='welcome',attempted=false,userStopped=false;
-function current(){return phase==='welcome'?welcome:bed}
-function sync(){let playing=!current().paused&&!current().ended;button.setAttribute('aria-pressed',String(playing));label.textContent=phase==='welcome'?(playing?'Pause welcome':welcome.currentTime>0?'Resume welcome':'Play welcome'):(playing?'Mute music':'Play music')}
-async function start(auto=false){attempted=true;if(auto&&userStopped)return;try{await current().play();status.textContent='';status.classList.remove('show-prompt');button.classList.remove('needs-play');}catch(error){if(auto&&error.name==='NotAllowedError'){status.textContent='Your browser needs a tap or click to start sound.';status.classList.add('show-prompt');button.classList.add('needs-play');sync();return}status.textContent=phase==='music'?'Select Play music to continue.':auto?'Autoplay was blocked by your browser. Select Play welcome to hear the introduction.':'Audio playback is not available right now.';}sync()}
-button.addEventListener('click',()=>{if(!current().paused){userStopped=true;current().pause();sync()}else{userStopped=false;start(false)}});
-for(const a of [welcome,bed]){a.addEventListener('play',sync);a.addEventListener('pause',sync)}
-let joined=false;
-welcome.addEventListener('playing',()=>{if(bed.preload==='none'){bed.preload='auto';bed.load()}});
-welcome.addEventListener('timeupdate',()=>{
-  if(!joined && !userStopped && !welcome.paused && welcome.currentTime>=44 && bed.readyState>=1){
-    joined=true;
-    bed.currentTime=welcome.currentTime;
-    bed.play().catch(()=>{joined=false});
-  }
-});
-welcome.addEventListener('pause',()=>{if(!welcome.ended && phase==='welcome'){bed.pause();joined=false}});
-welcome.addEventListener('ended',()=>{
-  phase='music';
-  if(!joined)bed.currentTime=45.75;
-  sync();
-  if(!userStopped && bed.paused) start(false)
-});
-
-if(!location.hash || location.hash==='#top'){
-  const firstClick=e=>{
-    if(userStopped || !welcome.paused || phase!=='welcome' || button.contains(e.target))return;
-    if(e.target.closest('a') || e.target.closest('button:not(#explore)'))return;
-    start(false);
-  };
-  document.addEventListener('click',firstClick,{capture:true,once:true});
-  welcome.addEventListener('playing',()=>document.removeEventListener('click',firstClick,true),{once:true});
-  start(true);
-}
-window.resetWelcome=()=>{userStopped=true;bed.pause();welcome.pause();welcome.currentTime=0;phase='welcome';joined=false;sync()};
-sync()})();
-</script></body></html>
+<dialog id="archive" aria-labelledby="archiveTitle"><div class="row"><h2 id="archiveTitle">Work <em>index.</em></h2><button id="close" aria-label="Close index">×</button></div>
+<div class="directory"><a href="editorial.html">Editorial</a><a href="design.html">Design</a><a href="community.html">Community</a><a href="research.html">Research</a><a href="technology.html">Technology</a><a href="broadcast.html">Film &amp; broadcast</a></div>
+<input type="search" id="search" placeholder="Search by project, skill or subject" aria-label="Search portfolio records">
+<div id="filters" role="group" aria-label="Record type"></div>
+<p id="results" role="status"></p><div id="entries"></div></dialog>
+<footer><a href="classic.html#selected-work">Original directory</a><a href="classic.html#meet-ian">Welcome transcript &amp; music credits</a><a href="experience.html">Experience</a><a href="endorsements.html">Endorsements</a><a href="conversation.html">Meet Ian</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="rights.html">Copyright</a></footer>
+<script src="knowledge.js?v=presence13"></script><script src="connections.js?v=1"></script><script src="living.js?v=1"></script></body></html>
