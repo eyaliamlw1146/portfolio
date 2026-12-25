@@ -1441,15 +1441,6 @@ const portfolioFacts = [
   "group": "homesource"
  },
  {
-  "id": "work167",
-  "title": "Business card",
-  "url": "collection.html#homesource/53",
-  "terms": "Print & outreach,homesource",
-  "body": "Business card · Print & outreach",
-  "kind": "project",
-  "group": "homesource"
- },
- {
   "id": "work168",
   "title": "Service promotion",
   "url": "collection.html#homesource/54",
@@ -1705,5 +1696,189 @@ const portfolioFacts = [
   "terms": "ten websites,10 websites,how many websites,sites at dei,websites at dei,web ecosystem,how many sites",
   "body": "I brought about ten Dominican Ecclesial Institute websites under consistent branding. The challenge was to make each program recognizable while showing visitors how it fit into the institute.",
   "kind": "topic"
+ },
+ {
+  "id": "sab-news-2025-08",
+  "title": "Andre Bessette Chronicle August 2025",
+  "url": "confirmed-evidence.html#sab-news-2025-08",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-08",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2025-06",
+  "title": "Ambassador News June 2025",
+  "url": "confirmed-evidence.html#sab-news-2025-06",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-06",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2025-05",
+  "title": "Ambassador News May 2025",
+  "url": "confirmed-evidence.html#sab-news-2025-05",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-05",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2025-03",
+  "title": "Ambassador News March 2025",
+  "url": "confirmed-evidence.html#sab-news-2025-03",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-03",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2025-02",
+  "title": "Ambassador News February 2025",
+  "url": "confirmed-evidence.html#sab-news-2025-02",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-02",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-12",
+  "title": "Ambassador News December 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-12",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-12",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-11",
+  "title": "Ambassador News November 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-11",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-11",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-08",
+  "title": "Ambassador News August 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-08",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-08",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-07",
+  "title": "Ambassador News July 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-07",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-07",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-06",
+  "title": "Ambassador News June 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-06",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-06",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-05",
+  "title": "Ambassador News May 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-05",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-05",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-03",
+  "title": "Ambassador News March 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-03",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-03",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "sab-news-2024-02",
+  "title": "Ambassador News February 2024",
+  "url": "confirmed-evidence.html#sab-news-2024-02",
+  "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2024-02",
+  "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
+  "kind": "writing"
+ },
+ {
+  "id": "dei-post-31",
+  "title": "Giving Tuesday campaign coordination",
+  "url": "confirmed-evidence.html#dei-post-31",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Giving Tuesday campaign coordination",
+  "body": "The November 28 Facebook post relayed national Giving Tuesday campaign information. It supports channel coordination, not authorship of the national campaign.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-post-29",
+  "title": "Giving Tuesday outreach",
+  "url": "confirmed-evidence.html#dei-post-29",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Giving Tuesday outreach",
+  "body": "The November 29 post encouraged support for DEI and local charities.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-post-27",
+  "title": "Whatever Happened to Sin?",
+  "url": "confirmed-evidence.html#dei-post-27",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Whatever Happened to Sin?",
+  "body": "A dated announcement for the DEI programme.",
+  "kind": "program"
+ },
+ {
+  "id": "dei-post-50",
+  "title": "Facebook channel performance",
+  "url": "confirmed-evidence.html#dei-post-50",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Facebook channel performance",
+  "body": "The February 26 record reports 410 post impressions, 3 video views and 425 page impressions; figures refer to the recorded report, not unique people.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-post-26",
+  "title": "23rd Annual Lumen Awards reminder",
+  "url": "confirmed-evidence.html#dei-post-26",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, 23rd Annual Lumen Awards reminder",
+  "body": "A dated reminder promoting the annual awards.",
+  "kind": "program"
+ },
+ {
+  "id": "dei-post-23",
+  "title": "DEI Marketplace — $50 donation",
+  "url": "confirmed-evidence.html#dei-post-23",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI Marketplace — $50 donation",
+  "body": "A dated donation option promoted on the DEI page.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-post-24",
+  "title": "DEI Marketplace — $25 donation",
+  "url": "confirmed-evidence.html#dei-post-24",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI Marketplace — $25 donation",
+  "body": "A separate dated donation option promoted on the DEI page.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-post-17",
+  "title": "DEI programme planning — healing theme",
+  "url": "confirmed-evidence.html#dei-post-17",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI programme planning — healing theme",
+  "body": "A June 4 draft programme schedule announced prospective presenters and topics. It is a planning record, not proof Ian delivered events after his departure.",
+  "kind": "program"
+ },
+ {
+  "id": "bulletin-prototype",
+  "title": "Parish bulletin prototype",
+  "url": "confirmed-evidence.html#bulletin-prototype",
+  "terms": "St André Bessette, graphic design, publication, editorial layout, Fr Randy, 2024",
+  "body": "Original three-page bulletin design prototype created for Fr. Randy in August 2024; cover shown. Not a claim of authorship of other bulletins.",
+  "kind": "project"
+ },
+ {
+  "id": "advent-scripture-reflections",
+  "title": "Advent Scripture Reflections",
+  "url": "confirmed-evidence.html#advent-scripture-reflections",
+  "terms": "DEI, promotional graphic, event promotion, religious education, typography, 2017",
+  "body": "2017 programme promotional design with Dr. Megan McKenna; original Canva design created November 7, 2017 and visually corroborated by recovered Facebook graphic. Facebook posting date unknown.",
+  "kind": "project"
  }
 ];
