@@ -1880,5 +1880,141 @@ const portfolioFacts = [
   "terms": "DEI, promotional graphic, event promotion, religious education, typography, 2017",
   "body": "2017 programme promotional design with Dr. Megan McKenna; original Canva design created November 7, 2017 and visually corroborated by recovered Facebook graphic. Facebook posting date unknown.",
   "kind": "project"
+ },
+ {
+  "id": "dei-archive-lumen-2019",
+  "title": "23rd Annual Lumen Awards — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-lumen-2019",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 23rd Annual Lumen Awards",
+  "body": "Campaign period: 2019-03-24. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-aquinas-2019",
+  "title": "23rd Annual Aquinas Lecture — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-aquinas-2019",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 23rd Annual Aquinas Lecture",
+  "body": "Campaign period: 2019-02-10. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-seeing-jesus",
+  "title": "Seeing Jesus: An Advent Story in Icons — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-seeing-jesus",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Seeing Jesus: An Advent Story in Icons",
+  "body": "Campaign period: 2018-12-17. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-camino",
+  "title": "Walking the Camino — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-camino",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Walking the Camino",
+  "body": "Campaign period: 2018-11-04. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-fall-mission-2018",
+  "title": "Praise in the Plaza: 2018 Fall Mission — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-fall-mission-2018",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Praise in the Plaza: 2018 Fall Mission",
+  "body": "Campaign period: 2018-10-21 to 2018-10-24. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-pursuit-justice",
+  "title": "The Pursuit of Justice: summer retreat — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-pursuit-justice",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, The Pursuit of Justice: summer retreat",
+  "body": "Campaign period: 2018-08-17 to 2018-08-18. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-lumen-2018",
+  "title": "22nd Annual Lumen Awards — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-lumen-2018",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 22nd Annual Lumen Awards",
+  "body": "Campaign period: 2018-04-29. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-lenten-2018",
+  "title": "Be Mercy: 2018 Lenten Mission — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-lenten-2018",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Be Mercy: 2018 Lenten Mission",
+  "body": "Campaign period: 2018-03-04 to 2018-03-06. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-finding-christ",
+  "title": "Finding Christ — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-finding-christ",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Finding Christ",
+  "body": "Campaign period: 2017-10. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-gospel-justice",
+  "title": "Gospel Justice in Action — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-gospel-justice",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Gospel Justice in Action",
+  "body": "Campaign period: 2017-09-22 to 2017-09-23. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-membership-2017",
+  "title": "DEI membership season 2017–18 — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-membership-2017",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, DEI membership season 2017–18",
+  "body": "Campaign period: 2017–18. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-holy-week-2017",
+  "title": "Holy Week and Holy Triduum 2017 — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-holy-week-2017",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Holy Week and Holy Triduum 2017",
+  "body": "Campaign period: 2017. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-lumen-2017",
+  "title": "21st Annual Lumen Awards — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-lumen-2017",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 21st Annual Lumen Awards",
+  "body": "Campaign period: 2017-03-26. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-membership-2018",
+  "title": "DEI membership season 2018–19 — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-membership-2018",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, DEI membership season 2018–19",
+  "body": "Campaign period: 2018–19. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-giving-2017",
+  "title": "Giving Tuesday 2017 — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-giving-2017",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Giving Tuesday 2017",
+  "body": "Campaign period: 2017-11-28. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-women-deacons",
+  "title": "Women Deacons — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-women-deacons",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Women Deacons",
+  "body": "Campaign period: 2017-02-26. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
+ },
+ {
+  "id": "dei-archive-aquinas-2017",
+  "title": "2017 Annual Aquinas Lecture — archived visual evidence",
+  "url": "confirmed-evidence.html#dei-archive-aquinas-2017",
+  "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 2017 Annual Aquinas Lecture",
+  "body": "Campaign period: 2017. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
+  "kind": "project"
  }
 ];
