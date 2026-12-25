@@ -27,4 +27,14 @@
  .encounter .meet-links{order:4}
  #faq{margin-top:1rem}
  #faq #answer{font-size:16px}
-}
+}
+
+#directory{display:block}
+#directory details{margin:0;border-bottom:1px solid #dcad7052;padding:0}
+#directory summary{color:#f4ce97;cursor:pointer;font:clamp(19px,2vw,25px) Georgia;padding:1rem 0}
+#directory details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:2rem;padding-bottom:1.1rem}
+#directory button{color:#f8ebda;font-size:16px;padding:.8rem 0}
+#directory [hidden]{display:none}
+#filterQuestions{width:min(100%,34rem);font:16px Georgia;padding:.9rem;color:#fff6e8;background:#170f0bad;border:1px solid #d3ac746b;border-radius:.5rem}
+#filterQuestions::placeholder{color:#d6c4ad}
+#matches,#answer small{display:block;color:#f4ce97;font:14px/1.6 system-ui;margin:.5rem 0}
