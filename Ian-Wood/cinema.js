@@ -46,14 +46,14 @@ function draw(now){
   angle+=dt*(speed+(paused?0:.00013));speed*=Math.exp(-dt/320);
  }
  const box=orb.getBoundingClientRect(),R=box.width*.43;
- const scatter=still()?0:Math.max(0,Math.abs(box.top+box.height/2-innerHeight/2)/innerHeight-.34);
+
  let best=-2,front=0;
  tiles.forEach(({el,a,y,r},i)=>{
   const x=Math.sin(a+angle)*r,z=Math.cos(a+angle)*r;
   const u=x*.983+y*.18,v=y*.983-x*.18;
   if(z>best){front=i;best=z}
   const hot=hover===i||(paused&&selected===i&&!drag&&goal===null);
-  const size=.81+z*.34,space=R*(1+scatter*(1.8-z));
+  const size=.81+z*.34,space=R;
   el.classList.toggle('hot',hot);
   el.classList.toggle('lit',i===selected&&!hot&&!drag&&hover<0);
   el.style.transform='translate(-50%,-50%) translate3d('+u*space+'px,'+v*space+'px,0) perspective(550px) rotateY('+(-x*46)+'deg) rotateX('+(y*32)+'deg) scale('+size+')';
