@@ -160,5 +160,5 @@ const IanSearch=(()=>{
    if(employers.length&&employers[0]!==f&&f.kind!=='program'&&score<15)return pick(employers[0].id);
    return result([f])
  }
- return {compose,byId,clean}
+ return {compose,byId,clean,reset(){last=[];used.clear()}}
 })();

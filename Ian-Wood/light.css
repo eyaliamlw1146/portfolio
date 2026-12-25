@@ -39,3 +39,8 @@
 
 #hologram.full .emitter{width:45%;left:27.5%;bottom:3%;height:4%}
 #hologram.full .projection{background:radial-gradient(ellipse 31% 53%,#73411768,transparent)}
+#hologram.full .projection{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 43% 54% at var(--feet,50%) 54%,#88552952,transparent)}
+#hologram.full .projection .emitter{bottom:var(--floor,6%);left:var(--feet,50%);transform:translate(-50%,50%);height:3.8%;width:34%;opacity:var(--presence,.45);transition:none;z-index:-1;pointer-events:none}
+#hologram.full .projection canvas{z-index:1}
+#hologram.full figcaption button:focus-visible{outline:2px solid #ffda9f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#hologram.full .projection *{animation:none!important;transition:none!important}}

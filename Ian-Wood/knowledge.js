@@ -1673,5 +1673,37 @@ const portfolioFacts = [
   "body": "Color splatter thank-you · Transparent Expressions",
   "kind": "project",
   "group": "cards"
+ },
+ {
+  "id": "television",
+  "title": "Good Day New Mexico",
+  "url": "media/kob-interview.webp",
+  "terms": "television,tv,kob,kob tv,good day new mexico,krqe",
+  "body": "I appeared on Good Day New Mexico on KOB-TV. The January 2018 issue of DISCOURSE documents my appearance. That’s the publication date. I don’t have a confirmed airdate.",
+  "kind": "topic"
+ },
+ {
+  "id": "honorsList",
+  "title": "Scholarships and research awards",
+  "url": "research.html#awards",
+  "terms": "which awards,which scholarships,list your awards,list your scholarships,what awards,what scholarships,sasi,roundtable scholarship,pfeiffer,forsythe,leonard,thomas campbell",
+  "body": "My CV lists seven distinctions. In 2012, I received an Earth & Planetary Sciences Department Research Grant and a Leonard Undergraduate Research Fellowship Award. My 2013 honors were the James Pfeiffer, General Thomas Campbell A&S and Ashley Forsythe Memorial scholarships and the Harry & Mable Leonard Research Fellowship Award. In 2014, the Roundtable awarded me a Social Action Summer Institute scholarship.",
+  "kind": "topic"
+ },
+ {
+  "id": "workflow",
+  "title": "My AI workflow",
+  "url": "technology.html",
+  "terms": "local inference,local ai,qwen,llama cpp,llama server,sqlite vec,fts5,whisper,piper,workflow automation,notion,trello",
+  "body": "I use Qwen with llama.cpp for local inference and SQLite FTS5 and sqlite-vec to search records. I use faster-whisper for transcription and piper-tts for speech synthesis. I’ve connected Notion, Trello, GitHub and SQLite in workflows that require approval for paid or external actions.",
+  "kind": "topic"
+ },
+ {
+  "id": "sites",
+  "title": "DEI websites",
+  "url": "experience.html",
+  "terms": "ten websites,10 websites,how many websites,sites at dei,websites at dei,web ecosystem,how many sites",
+  "body": "I brought about ten Dominican Ecclesial Institute websites under consistent branding. The challenge was to make each program recognizable while showing visitors how it fit into the institute.",
+  "kind": "topic"
  }
 ];

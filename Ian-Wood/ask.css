@@ -29,3 +29,21 @@
 @media(max-width:740px){#hologram.full{width:min(100%,32vh,285px);scroll-margin-top:6px}.encounter .meet-links{order:4}#faq{margin-top:1rem}#faq #answer{font-size:16px}}
 
 #writingMode{order:3;width:100%;font:13px/1.55 system-ui;color:#d4c4ae;margin:.8rem 0;border:0;padding:0}#writingMode summary{color:#f4ce97;font:14px Georgia;cursor:pointer}#writingMode button{background:#f4ce97;color:#231911;cursor:pointer;padding:.6rem 1rem;border:0;border-radius:2rem}#modelStatus{display:block;margin-top:.35rem}
+#faq #prompts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 .2rem}
+#faq #prompts button,#faq #reset{font:14px/1.4 system-ui;padding:.46rem .75rem;text-align:left}
+#faq #reset{border:0;text-decoration:underline;text-underline-offset:.24em;padding-left:0}
+#faq #asked,#previous>div>p:first-child{color:#f4ca89;font:600 15px/1.5 system-ui;overflow-wrap:anywhere;margin:.8rem 0 0}
+#faq #history{font:15px/1.55 system-ui;color:#e4d8c6;max-width:100%;margin-bottom:.8rem}
+#faq #history summary{cursor:pointer;color:#edcb9e}
+#previous{max-height:17rem;overflow:auto;overscroll-behavior:contain}
+#previous>div{padding-bottom:.65rem;border-bottom:1px solid #f4ce973d}
+#previous p{margin:.3rem 0;font:16px/1.45 Georgia;color:#fff5ea}
+#previous a{color:#f4ce97}#faq :focus-visible{outline:2px solid #ffe4b8;outline-offset:3px}
+#faq #origin:empty{display:none}#faq #answer{overflow-wrap:anywhere}
+
+#hologram #hearIan{display:block;width:fit-content;height:auto;min-height:44px;padding:.65rem 1.25rem;margin:.85rem auto .25rem;background:#f4ce97;color:#22150e;border:1px solid #efc589;border-radius:2rem;cursor:pointer;font:600 15px/1.4 system-ui}
+#hologram #hearIan:hover{background:#ffe2af}
+#hologram #hearIan:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#voiceHint{display:block;color:#edcc9b;text-align:center;font:13px/1.4 system-ui}
+@media(min-width:741px){#hologram.full{width:min(100%,51vh,465px);position:sticky;top:6px;align-self:start}}
+@media(max-width:740px){#hologram.full{width:min(100%,37vh,305px)}.encounter .words #faq{margin-top:1rem}}
