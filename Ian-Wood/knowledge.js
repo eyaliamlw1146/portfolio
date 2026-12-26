@@ -1189,15 +1189,6 @@ const portfolioFacts = [
   "group": "dei"
  },
  {
-  "id": "work139",
-  "title": "Discourse · coming soon",
-  "url": "collection.html#dei/276",
-  "terms": "Editorial & radio,dei",
-  "body": "Discourse · coming soon · Editorial & radio",
-  "kind": "project",
-  "group": "dei"
- },
- {
   "id": "work140",
   "title": "KDEI Radio",
   "url": "collection.html#dei/342",
