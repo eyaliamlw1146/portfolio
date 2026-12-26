@@ -6,7 +6,7 @@ const overlay=document.createElement('div');overlay.id='portrait-transfer';overl
 const pieces=tiles.map((tile,i)=>{const el=document.createElement('div'),img=new Image();el.className='arrival-shard';img.alt='';img.src=tile.querySelector('img').currentSrc||tile.querySelector('img').src;el.append(img);overlay.append(el);return {el,tile,col:i%8,row:Math.floor(i/8)}});
 let flight=0,progress=null,frame=0,active=false;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t);
 function clear(){subject.parentElement.style.removeProperty('mask-image');overlay.classList.remove('active');orbit.classList.remove('assembling');active=false}
-function paint(){frame=0;if(sphere.classList.contains('divided')||document.documentElement.classList.contains('still')||!subject.complete||!subject.naturalWidth){clear();return}
+function paint(){frame=0;if(document.documentElement.classList.contains('still')||!subject.complete||!subject.naturalWidth){clear();return}
  const h=portrait.getBoundingClientRect().height,view=innerHeight,scroll=window.scrollY,box=orbit.getBoundingClientRect(),origin=portrait.getBoundingClientRect(),sphereBox=sphere.getBoundingClientRect(),start=scroll+origin.top+h*.12,end=Math.min(scroll+box.top-view*.20,scroll+sphereBox.top);
  if(progress===null&&(sphereBox.top<=2||orbit.contains(document.activeElement))){clear();return;}
  const t=progress??clamp((scroll-start)/Math.max(view*.45,end-start),0,1);
