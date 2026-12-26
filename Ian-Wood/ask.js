@@ -24,7 +24,7 @@
    const [topics,title]=clip;
    clipLabel.textContent='Ian’s recording · '+title;
 
-   reply.src='voice/'+topics.split(' ')[0]+'.mp3';
+   reply.src='voice/'+topics.split(' ')[0]+'.mp3?v=voice2-40a89fd7';
 
    reply.hidden=false;clipLabel.hidden=false;
    if(get('aloud').checked)reply.play().catch(()=>{});
