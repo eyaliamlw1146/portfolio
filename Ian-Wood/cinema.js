@@ -43,7 +43,7 @@ function draw(now){
   angle+=(goal-angle)*(1-Math.exp(-dt/95));
   if(still()||Math.abs(goal-angle)<.001){angle=goal;goal=null}
  }else if(!drag&&hover<0&&!still()){
-  angle+=dt*(speed+(paused?0:.00013));speed*=Math.exp(-dt/320);
+  angle+=dt*(speed+(paused?0:.000085));speed*=Math.exp(-dt/320);
  }
  const box=orb.getBoundingClientRect(),R=box.width*.43;
 

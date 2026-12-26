@@ -32,7 +32,7 @@ function change(open){
  grid.hidden=!open;
  tiles.forEach(t=>t.inert=open);
  orb.classList.toggle('resting',open&&quiet());
- if(!open){if(!quiet())orb.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:540});return}
+ if(!open){if(!quiet())orb.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:900});return}
  if(quiet())return;
  const b=orb.getBoundingClientRect(),size=b.width;
  const centers=targets.map(({field,fan})=>{
@@ -47,10 +47,10 @@ function change(open){
     {transform:t.style.transform,opacity:Number(t.style.opacity)},
     {transform:pose(r*Math.cos(theta),r*Math.sin(theta),35*Math.sin(theta),.85),opacity:.98,offset:.4},
     {transform:pose(x,y,(i%3-1)*11,.68),opacity:0}
-  ],{duration:1150+(i%6)*40,fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)'}))
+  ],{duration:2100+(i%6)*65,fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)'}))
  });
  Promise.all(animations.map(a=>a.finished)).then(()=>{if(expanded)orb.classList.add('resting')},()=>{});
- animations.push(grid.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{delay:760,duration:620,fill:'backwards'}));
+ animations.push(grid.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{delay:1350,duration:1100,fill:'backwards'}));
 }
 toggle.onclick=()=>change(false);
 section.addEventListener('keydown',e=>{cancel();if(expanded&&e.key==='Escape')change(false)},true);
@@ -62,7 +62,7 @@ new IntersectionObserver(([e])=>{
  clearTimeout(timer);
  if(!done&&e.intersectionRatio>=.65&&!quiet())timer=setTimeout(()=>{
   if(!done&&!quiet()&&!document.hidden&&!orb.classList.contains('assembling')&&!section.contains(document.activeElement))change(true)
- },7100)
+ },15000)
 },{threshold:[0,.65]}).observe(orb);
 new MutationObserver(()=>{if(quiet()){cancel();if(expanded)orb.classList.add("resting");animations.forEach(a=>a.cancel())}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();

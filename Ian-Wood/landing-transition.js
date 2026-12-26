@@ -34,7 +34,7 @@ function assemble(clicked=false){
  if(flight||reduced()||document.hidden||(!clicked&&(scrollY>innerHeight*.10||!['','#top','#portrait'].includes(location.hash))))return;
  const from=scrollY, to=from+sphere.getBoundingClientRect().top, begin=performance.now();
  if(to-from<innerHeight*.35)return;
- const duration=clicked?2700:3600;
+ const duration=clicked?4200:6000;
  function step(now){
   if(reduced()||document.hidden){cancel();return}
   const u=clamp((now-begin)/duration,0,1);
@@ -55,7 +55,7 @@ function arm(){
  timer=setTimeout(()=>{
   if(arrived||document.hidden||reduced()||document.querySelector('dialog[open]')||scrollY>innerHeight*.10)return;
   disarm();assemble();
- },8500);
+ },12000);
 }
 subject.addEventListener('load',arm);
 document.addEventListener('visibilitychange',arm);
