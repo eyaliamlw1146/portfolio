@@ -8,14 +8,15 @@ const groups={
  cards:['Transparent Expressions','Open each card to turn through its cover, inside panels and back. Designed for IW Oblique Media.']
 };
 let list=[],current,page=0,group;
-const imgPath=k=>'collection/'+k+'.webp';
+const imgPath=k=>k.startsWith('../galleries/')?k:'collection/'+k+'.webp';
 function el(parent,tag,text,cls){const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
 function render(){
  const [key,id]=location.hash.slice(1).split('/');
  group=Object.hasOwn(groups,key)?key:'films';
  $('h1').textContent=groups[group][0];document.title=groups[group][0]+' | Ian Wood';$('#intro').textContent=groups[group][1];
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- list=works.filter(w=>w.group===group);grid.replaceChildren();
+ const omit=group==='dei'?['141','145','147','165']:group==='homesource'?['17','19','33','34','35','41','82']:[];
+ list=works.filter(w=>w.group===group&&(!omit.includes(w.id)||id===w.id));grid.replaceChildren();
  for(const cat of new Set(list.map(x=>x.cat))){
  const section=el(grid,'section'),heading=el(section,'h2',cat),rows=list.filter(x=>x.cat===cat),tiles=el(section,'div','','grid');
  el(heading,'small',String(rows.length).padStart(2,'0'));

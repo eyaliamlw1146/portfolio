@@ -37,7 +37,7 @@ for(const [row,count] of [5,8,11,11,8,5].entries()){
  }
 }
 function draw(now){
- frame=0;if(!visible)return;
+ frame=0;if(!visible||$('sphere').classList.contains('divided'))return;
  const dt=Math.min(45,now-last);last=now;
  if(goal!==null){
   angle+=(goal-angle)*(1-Math.exp(-dt/95));
@@ -91,7 +91,7 @@ function sync(){pause(still());speed=0;wake()}
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 select(13);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(orb);
-addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});sync();
+addEventListener('fieldchange',()=>{hover=-1;speed=0;wake()});addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});sync();
 const dialog=IanDialogue.create(),form=$('quick'),input=form.querySelector('input');
 function ask(q){
  if(!q.trim())return;
