@@ -22,11 +22,12 @@ function cancel(){done=true;clearTimeout(timer)}
 function change(open){
  cancel();expanded=open;
  animations.forEach(a=>a.cancel());animations=[];
- if(!open&&grid.contains(document.activeElement))toggle.focus({preventScroll:true});
- toggle.textContent=open?'Reassemble sphere':'Open six collections';
- toggle.setAttribute('aria-expanded',String(open));
+ const restoreFocus=!open&&(grid.contains(document.activeElement)||document.activeElement===toggle);
+ toggle.hidden=!open;
+
  hint.textContent=open?'Choose a collection or return to the sphere.':defaultHint;
  section.classList.toggle('divided',open);
+ if(restoreFocus)document.getElementById('prevWork').focus({preventScroll:true});
  window.dispatchEvent(new Event('fieldchange'));
  grid.hidden=!open;
  tiles.forEach(t=>t.inert=open);
@@ -51,7 +52,7 @@ function change(open){
  Promise.all(animations.map(a=>a.finished)).then(()=>{if(expanded)orb.classList.add('resting')},()=>{});
  animations.push(grid.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{delay:760,duration:620,fill:'backwards'}));
 }
-toggle.hidden=false;toggle.onclick=()=>change(!expanded);
+toggle.onclick=()=>change(false);
 section.addEventListener('keydown',e=>{cancel();if(expanded&&e.key==='Escape')change(false)},true);
 section.addEventListener('pointerdown',cancel,true);
 section.addEventListener('focusin',cancel);
