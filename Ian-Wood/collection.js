@@ -36,6 +36,7 @@ function open(w){
  if(w.kind==='film'){
  const video=el(stage,'video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=imgPath(w.id);video.setAttribute('aria-label',w.title);
  video.src=w.id==='1500'?'../galleries/dei-ecosystem/open-door-rosary-mission.mp4':'collection/'+w.id+'.mp4';
+ if(w.visualSummary){const description=el(extra,'p','Visual summary: '+w.visualSummary,'film-summary');description.id='film-visual-summary';video.setAttribute('aria-describedby',description.id);}
  video.play().catch(()=>{});
  }else{
  const img=el(stage,'img'),many=w.pages.length>1;

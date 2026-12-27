@@ -19,3 +19,5 @@ dialog{background:#15110e;color:var(--ink);border:1px solid var(--line);padding:
  }
  @keyframes gallery-light{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 }
+
+#extras .film-summary{flex:0 0 100%;max-width:75ch;margin:8px auto;line-height:1.55;font:16px/1.55 system-ui;color:var(--ink)}

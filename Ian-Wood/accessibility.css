@@ -10,3 +10,5 @@ figure>a{min-height:24px;min-width:24px;display:block;width:100%}
 .iw-audio-dock[hidden]{display:none!important}.iw-audio-dock button,.iw-motion-control{color:inherit;background:transparent;border:1px solid currentColor;border-radius:.25rem;padding:.35rem .55rem;min-height:36px;cursor:pointer;font:inherit}.iw-audio-dock input{width:6rem;min-height:24px}.iw-audio-dock label{display:flex;gap:.35rem;align-items:center}
 .iw-motion-paused *, .iw-motion-paused *::before,.iw-motion-paused *::after{animation-play-state:paused!important;transition-duration:0s!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+.spoken-transcript{margin:12px 0;text-align:left;max-width:70ch;line-height:1.6;font:16px/1.6 system-ui}.spoken-transcript summary{cursor:pointer;min-height:32px;text-decoration:underline;text-underline-offset:4px}.spoken-transcript p{font:inherit;margin:10px 0;color:inherit}.spoken-transcript .transcript-note{font-size:13px;line-height:1.45}
