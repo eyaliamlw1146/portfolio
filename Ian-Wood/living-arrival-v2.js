@@ -102,23 +102,25 @@ choose('science');
 const dialog=$('archive'),search=$('search'),kinds={all:'All',topic:'Overview',job:'Experience',program:'Programs',reference:'Endorsements',writing:'Writing',broadcast:'Broadcasts',project:'Projects'};
 let kind='all';
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let searchable=null,filterTimer;
 function filter(){
- const words=normalize(search.value.trim()).split(/\s+/);
+ const words=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+ searchable??=records.map(record=>({record,text:normalize([record.title,record.terms,record.body].join(' '))}));
  const skillLink=document.querySelector('#skills-match a');
  if(skillLink){const query=search.value.trim();skillLink.href='skills.html'+(query?'?q='+encodeURIComponent(query):'');skillLink.textContent=query?'Search skills for “'+query+'” ↗':'Search all 291 skills & competencies ↗';}
- const hits=records.filter(r=>(kind==='all'||kind===r.kind)&&words.every(w=>normalize([r.title,r.terms,r.body].join(' ')).includes(w)));
- $('results').textContent=hits.length+' of '+records.length+' records';$('entries').replaceChildren();
+ const hits=searchable.filter(({record,text})=>(kind==='all'||kind===record.kind)&&words.every(w=>text.includes(w))).map(({record})=>record);
+ $('results').textContent=hits.length+' of '+records.length+' records';const fragment=document.createDocumentFragment();
  for(const r of hits){
   const row=make('details'),link=make('a','Explore the source');link.href=r.url;
-  row.append(make('summary',r.title),make('p',r.body),link);$('entries').append(row)
+  row.append(make('summary',r.title),make('p',r.body),link);fragment.append(row)
  }
- if(!hits.length)$('entries').append(make('p','Try another word or select All.'));
+ if(!hits.length)fragment.append(make('p','Try another word or select All.'));$('entries').replaceChildren(fragment);
  for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.kind===kind)
 }
 for(const [key,label] of Object.entries(kinds)){
  const b=make('button',label);b.dataset.kind=key;b.onclick=()=>{kind=key;filter()};$('filters').append(b)
 }
-search.oninput=filter;
+search.oninput=()=>{clearTimeout(filterTimer);filterTimer=setTimeout(filter,90)};
 dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dialog.close()}});
 for(const b of document.querySelectorAll('.library'))b.onclick=()=>{filter();dialog.showModal();dialog.scrollTop=0;search.focus()};
 $('close').onclick=()=>dialog.close();

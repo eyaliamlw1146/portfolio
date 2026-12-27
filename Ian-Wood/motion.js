@@ -63,16 +63,19 @@ function draw(now){
  if(elapsed<2.9||split||(!paused&&!drag))raf=requestAnimationFrame(draw);
 }
 function redraw(){cancelAnimationFrame(raf);draw(performance.now())}
+const outside=new Map();let returnFocus;
+function isolate(){if(outside.size)return;returnFocus=document.activeElement;let el=world;while(el&&el!==document.body){for(const sibling of el.parentElement.children){if(sibling===el||['SCRIPT','STYLE','LINK'].includes(sibling.tagName))continue;outside.set(sibling,sibling.inert);sibling.inert=true}el=el.parentElement}}
+function restoreOutside(){for(const [el,value] of outside)el.inert=value;outside.clear()}
 function stage(name){
- scene=name;world.hidden=false;document.body.classList.add('inside');
+ scene=name;world.hidden=false;isolate();document.body.classList.add('inside');
  $('.hero-copy').inert=$('.hero-actions').inert=true;
- sky.hidden=spin.hidden=hint.hidden=name!=='sphere';chapters.hidden=name!=='collections';
+ sky.hidden=spin.hidden=hint.hidden=$('#rotate-left').hidden=$('#rotate-right').hidden=name!=='sphere';chapters.hidden=name!=='collections';
  title.textContent=name==='sphere'?'The pieces that make me tick':'Six collections';
  mode.textContent=name==='sphere'?'Collections':'Sphere';
 }
 function sphere(){
  stage('sphere');split=0;paused=reduce.matches;spin.hidden=false;
- spin.textContent=paused?'Start rotation':'Pause rotation';started=last=performance.now();setup();redraw();
+ spin.textContent=paused?'Start rotation':'Pause rotation';spin.setAttribute('aria-pressed',String(paused));started=last=performance.now();setup();redraw();
 }
 function collections(){
  cancelAnimationFrame(raf);stage('collections');if(document.activeElement===mode||document.activeElement===spin)chapters.firstElementChild.focus({preventScroll:true});split=0;drag=null;
@@ -82,32 +85,30 @@ function divide(){if(reduce.matches)return collections();if(!split){split=perfor
 function choose(){manual=true;auto=false}
 function reset(){
  cancelAnimationFrame(raf);scene='portrait';auto=manual=false;split=0;drag=null;
- world.hidden=true;document.body.classList.remove('inside');$('.hero-copy').inert=$('.hero-actions').inert=false;
+ world.hidden=true;restoreOutside();document.body.classList.remove('inside');$('.hero-copy').inert=$('.hero-actions').inert=false;
  window.resetWelcome?.();scrollTo(0,0);
 }
 function navigate(name){history.replaceState(null,'','#'+name)}
 function enterCircle(e){
- e?.preventDefault();choose();scrollTo({top:0,behavior:'instant'});sphere();auto=!reduce.matches;navigate('circle');title.focus({preventScroll:true})
+ e?.preventDefault();choose();scrollTo({top:0,behavior:'instant'});sphere();auto=false;navigate('circle');title.focus({preventScroll:true})
 }
 $('#explore').onclick=enterCircle;
 document.querySelectorAll('a[href="#circle"]').forEach(a=>a.onclick=enterCircle);
 mode.onclick=()=>{choose();if(scene==='sphere')divide();else sphere();navigate('collections')};
-spin.onclick=()=>{choose();paused=!paused;spin.textContent=paused?'Resume rotation':'Pause rotation';redraw()};
+spin.onclick=()=>{choose();paused=!paused;spin.textContent=paused?'Resume rotation':'Pause rotation';spin.setAttribute('aria-pressed',String(paused));redraw()};
+$('#world-close').onclick=()=>{navigate('top');reset();returnFocus?.focus({preventScroll:true})};
+for(const [id,delta] of [['#rotate-left',-.3],['#rotate-right',.3]])$(id).onclick=()=>{choose();angle+=delta;redraw()};
 sky.onpointerdown=e=>{choose();drag=[e.clientX,angle];sky.setPointerCapture(e.pointerId)};
 sky.onpointermove=e=>{if(drag){angle=drag[1]+(e.clientX-drag[0])*.009;redraw()}};
 sky.onlostpointercapture=()=>{drag=null;redraw()};
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&scene!=='portrait'){navigate('top');reset();$('#explore').focus({preventScroll:true})}
- if(scene==='sphere'&&['ArrowRight','ArrowLeft'].includes(e.key)){choose();angle+=e.key==='ArrowRight'?.3:-.3;redraw()}
+ if(scene==='sphere'&&world.contains(e.target)&&!e.target.closest('input,textarea,select,[contenteditable]')&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();choose();angle+=e.key==='ArrowRight'?.3:-.3;redraw()}
+ if(scene!=='portrait'&&e.key==='Tab'){const items=[...world.querySelectorAll('a[href],button:not([disabled]),input,[tabindex="0"]')].filter(el=>!el.hidden&&el.getClientRects().length);if(items.length&&((e.shiftKey&&document.activeElement===items[0])||(!e.shiftKey&&document.activeElement===items.at(-1)))){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus()}}
 });
 document.querySelectorAll('a[href="#top"]').forEach(a=>a.onclick=()=>{reset()});
 document.querySelectorAll('a[href="#selected-work"]').forEach(a=>a.onclick=choose);
-audio.addEventListener('timeupdate',()=>{
- if(manual||audio.paused||scrollY>80||reduce.matches)return;
- if(audio.currentTime>=15.03&&scene==='portrait'){sphere();navigate('collections')}
- if(audio.currentTime>=28.4&&scene==='sphere')divide();
-});
-setInterval(()=>{if(scene==='sphere'&&auto&&performance.now()-started>7100){auto=false;divide()}},160);
+// The visitor explicitly changes views; audio and a timer never take over the page.
 addEventListener('resize',()=>{if(scene==='sphere'){setup();redraw()}});
 reduce.onchange=()=>{if(reduce.matches&&scene==='sphere'){auto=false;sphere()}};
 function route(){if(['#selected-work','#circle'].includes(location.hash))enterCircle();else if(location.hash==='#collections'){choose();collections()}}

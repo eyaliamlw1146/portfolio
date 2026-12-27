@@ -4,7 +4,7 @@ const IanSearch=(()=>{
  const stop=new Set('a an the or in of you your yours yourself our to for have been can with it all i me my us some to does is had at did what how when why where do on about that this an these those they which as would and are were who was will be could should tell say more give please there he his him from by any has like much many out help make made their also up into through during before after do work worked working experience role project projects talk know want show most now then here compare between both take get name'.split(' '));
  function tokens(t){return [...new Set(clean(t).split(' ').filter(w=>w&&!stop.has(w)).map(w=>w.length>4?w.replace(/ies$/,'y').replace(/s$/,''):w))]}
  const has=(text,tag)=>(' '+text+' ').includes(' '+tag+' ');
- const index=facts.map(f=>({f,tags:f.terms.split(',').concat(f.title).map(clean).filter(Boolean),title:tokens(f.title+' '+(f.role||'')),words:tokens(f.body+' '+(f.date||''))}));
+ let index;const buildIndex=()=>facts.map(f=>({f,cleanTitle:clean(f.title),tags:f.terms.split(',').concat(f.title).map(clean).filter(Boolean),title:new Set(tokens(f.title+' '+(f.role||''))),words:new Set(tokens(f.body+' '+(f.date||'')))}));
  const jobs=['portland','amazon','homes','dei','intern','mars','traders','community'].map(k=>byId[k]);
  const named={dei:/\b(dei|dominican|ecclesial|chief administrator)\b/,portland:/\b(portland|andre|bessette|besset|parish|oregon)\b/,amazon:/\bamazon\b/,traders:/\btraders? joes?\b/,homes:/\bhomesource\b/,community:/\bhomecommunity\b/,intern:/\b(cchd|archdiocese|internship|santa fe)\b/,mars:/\b(mars|meteoritics|gale crater)\b/};
  const parent={urban:'portland',scheduling:'portland',meals:'portland',safety:'portland',communications:'portland',clients:'homes',breadth:'dei',mag:'dei',annual:'dei',science:'mars',lab:'mars',poster:'mars'};
@@ -27,13 +27,13 @@ const IanSearch=(()=>{
  }
  function rank(q){
    const words=tokens(q);
-   return index.map(({f,title,tags,words:body})=>{
+   return (index??=buildIndex()).map(({f,cleanTitle,title,tags,words:body})=>{
      let hit=0;
      for(const tag of tags)if(!(words.length&&['work','experience','career','background','employment','know','roles','jobs','about you'].includes(tag))&&tag.length>1&&has(q,tag))hit=Math.max(hit,10+Math.min(10,tag.length*.32)+tag.split(' ').length);
-     let score=hit+words.reduce((n,w)=>n+(title.includes(w)?4:body.includes(w)?1.65:0),0);
+     let score=hit+words.reduce((n,w)=>n+(title.has(w)?4:body.has(w)?1.65:0),0);
      if(['project','broadcast','writing'].includes(f.kind)){
-       const overlap=words.filter(w=>title.includes(w)).length;
-       score=has(q,clean(f.title))?(f.kind==='project'&&!/film|design|video|logo|watch|view|show me|cards/.test(q)?9:39):overlap>=2?overlap*6:0;
+       const overlap=words.filter(w=>title.has(w)).length;
+       score=has(q,cleanTitle)?(f.kind==='project'&&!/film|design|video|logo|watch|view|show me|cards/.test(q)?9:39):overlap>=2?overlap*6:0;
      }
      if(f.kind==='program'&&q==='dei')score=0;
      return {f,score}
@@ -41,7 +41,7 @@ const IanSearch=(()=>{
  }
  let last=[],used=new Set();
  function compose(raw){
-   const q=clean(raw),prev=last[0],focus=owner(prev),ranked=rank(q);
+   const q=clean(raw),prev=last[0],focus=owner(prev);let cachedRank;const getRanked=()=>cachedRank??=rank(q);
    const employers=Object.entries(named).filter(([,re])=>re.test(q)).map(([id])=>byId[id]);
    const follow=/\b(there|that|then|those|it|them|this|he|she|more|else|same)\b/.test(q)||/^(when|where|why|how long|what years|who with)$/.test(q);
    const time=/\b(when|duration|how long|years|dates|timeline|what year)\b/.test(q);
@@ -74,7 +74,7 @@ const IanSearch=(()=>{
      return result([byId.lumen,byId.cbf,byId.tap],'At the annual Lumen Awards, I gave the opening address, introduced special guests and presented awards as the official MC. For CBF Network and Theology on Tap, I scheduled each event, recruited speakers and opened the conversation.');
    if(/\b(new mexico|albuquerque)\b/.test(q)&&!/(university|unm|research|degree|college|school|study|education|graduate|role at|dei)/.test(q))return pick('dei','intern','mars');
    if(/\b(schooling|educated|academic training)\b/.test(q))return pick('school','faith');
-   if(/\b(what do you know about|do you know|experience with)\b/.test(q)&&ranked[0].score<8)return unsure();
+   if(/\b(what do you know about|do you know|experience with)\b/.test(q)&&getRanked()[0].score<8)return unsure();
    if(/^(hi|hello|hey|hi ian|hello ian|hey ian|how are you( today)?|how are you doing( today)?|good morning|good afternoon|good evening)$/.test(q))return result([byId.intro],'Hello, I’m Ian Wood. I’m glad you’re here. What would you like to know about my work?',false);
    if(/^(hi|hello|hey|hi ian|hello ian|hey ian|ian|ian wood|who are you|whats your name|what is your name|what do you do|what do you do for a living|who is ian wood|tell me about yourself|tell me about ian|tell me about ian wood|tell me about you|how are you|introduce yourself)$/.test(q))return pick('intro');
    if(/^(thanks|thank you|thanks ian|thank you ian)$/.test(q))return result([],'You’re welcome. I’m glad you stopped by.',false);
@@ -100,7 +100,7 @@ const IanSearch=(()=>{
      if(/theology|norbert|masters/.test(q))return pick('faith');
      return time?pick('school'):result([byId.school,byId.faith],byId.school.body+' '+sentence(byId.faith));
    }
-   if(/\b(what about|how about|tell me about)\b/.test(q)&&employers.length===1&&tokens(q).length<3&&ranked[0].f.kind!=='program')return pick(employers[0].id);
+   if(/\b(what about|how about|tell me about)\b/.test(q)&&employers.length===1&&tokens(q).length<3&&getRanked()[0].f.kind!=='program')return pick(employers[0].id);
    if(/\b(what did you do there|what was your role there|what was your title|what did you do there exactly|what was your job there)\b/.test(q)&&focus?.kind==='job')return pick(focus.id);
    if(time&&!employers.length&&follow&&focus?.id==='school')return pick('school');
    if(time&&!/conference|graduate|present|course|class|teach|paper/.test(q)){
@@ -131,7 +131,7 @@ const IanSearch=(()=>{
      if(/hours/.test(q)&&/class|course|immersion/.test(q))return pick('urban');
      return unsure()
    }
-   if(/\b(writing|articles|manuscripts|what have you written|what did you write|writing samples)\b/.test(q)&&ranked[0].f.kind!=='writing'){
+   if(/\b(writing|articles|manuscripts|what have you written|what did you write|writing samples)\b/.test(q)&&getRanked()[0].f.kind!=='writing'){
      const works=facts.filter(f=>f.kind==='writing');
      return result([byId.write,...works],byId.write.body+' Titles include '+works.slice(0,3).map(f=>'“'+f.title+'”').join(', ')+'.',false)
    }
@@ -141,15 +141,15 @@ const IanSearch=(()=>{
    if(/\b(what did you do|what was your job|responsibilities|your role|job title|what skills|did you work)\b/.test(q)&&employers.length&&!/lumen|network|tap|market|mission|dialogue|radio|cbf|book club/.test(q))return pick(employers[0].id);
    if(/\b(leadership style|type of leader|kind of leader|manage people|lead a team)\b/.test(q))return pick('style');
    if(/\b(impact|outcomes|results|achievement|achievements|accomplishment|accomplishments|proud of)\b/.test(q)&&!q.includes('scholarship'))return result([byId.meals,byId.urban],byId.meals.body+' '+sentence(byId.urban));
-   if(/\b(portfolio|your work|work samples|examples of your work)\b/.test(q)&&ranked[0].score<7)return result([byId.design,byId.write,byId.science],'You can explore my visual design, read my published writing, or look at my research on asteroid 4 Vesta.',false);
-   if(/\b(say|references|professors|endorsements|recommendations)\b/.test(q)&&/professor|endorsement|reference|recommendation|others/.test(q)&&ranked[0].f.kind!=='reference'){
+   if(/\b(portfolio|your work|work samples|examples of your work)\b/.test(q)&&getRanked()[0].score<7)return result([byId.design,byId.write,byId.science],'You can explore my visual design, read my published writing, or look at my research on asteroid 4 Vesta.',false);
+   if(/\b(say|references|professors|endorsements|recommendations)\b/.test(q)&&/professor|endorsement|reference|recommendation|others/.test(q)&&getRanked()[0].f.kind!=='reference'){
      const refs=facts.filter(f=>f.kind==='reference');
      return result([byId.recommend,...refs],byId.recommend.body+' '+describe(refs[0]),false)
    }
    const clauses=q.split(/\b(?:and|versus|vs|compared to)\b/).filter(Boolean);
    const singles=clauses.map(s=>rank(s.trim())[0]).filter(o=>o.score>9).map(o=>o.f);
    if(clauses.length>1&&new Set(singles).size>1&&!/peace and justice|earth and planetary|savories and sweets|science and (faith|theology)|faith and science|theology and science/.test(q))return result([...new Set(singles)].slice(0,3));
-   let {score,f}=ranked[0];
+   let {score,f}=getRanked()[0];
    if(score<4||(!tokens(q).length&&score<10))return unsure();
    if(/\b(what can you tell me about|tell me about|who is)\b/.test(q)&&score<8&&!employers.length)return unsure();
    if(f.kind==='project'||f.kind==='reference'||f.kind==='writing'||f.kind==='broadcast')return result([f],describe(f),false);

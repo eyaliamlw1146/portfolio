@@ -4,13 +4,13 @@ dialog.id='paper';dialog.setAttribute('aria-labelledby','paper-title');
 dialog.innerHTML='<div class="paperbar"><div><small id="paper-type"></small><h2 id="paper-title"></h2></div><button id="paper-close" aria-label="Close publication">×</button></div><div id="paper-window"><div id="paper-space"><div id="paper-stage"></div></div></div><div class="paperfoot"><div id="paper-label" aria-live="polite"></div><div class="paper-actions"><button id="paper-back">← Back</button><button id="paper-next">Open →</button><button id="paper-zoom">Zoom +</button></div></div>';
 document.body.append(dialog);
 const el=id=>dialog.querySelector('#paper-'+id),stage=el('stage'),area=el('window'),space=el('space');
-let key,kind,pos,end,ratio,zoom,parts,main,flap,other,opening,serial=0,lock=0;
+let key,kind,pos,end,ratio,zoom,parts,main,flap,other,opening,serial=0,lock=0;area.tabIndex=0;area.setAttribute('role','region');area.setAttribute('aria-label','Publication pages. When zoomed, use arrow keys to pan.');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function url(k,n){if(k==='54c4'&&n===1)return 'media/dei-2018-outside.png';return '../media/collections/'+catalog[k][0]+'/'+String(n).padStart(3,'0')+'.jpg'}
 function node(parent,cls){const n=document.createElement('div');n.className=cls;parent.append(n);return n}
 function face(parent,rev,k,n,col=0,count=1){
  const side=node(parent,'print-side'+(rev?' reverse':''));
- side.style.backgroundImage='url("'+url(k,n)+'")';side.style.backgroundSize=(100*count)+'% 100%';side.style.backgroundPosition=(count===1?0:col/(count-1)*100)+'% center';
+ side.dataset.pageSrc=url(k,n);side.setAttribute('role','img');side.setAttribute('aria-label',catalog[k][1]+', page '+n+(count>1?', panel '+(col+1):''));side.style.backgroundSize=(100*count)+'% 100%';side.style.backgroundPosition=(count===1?0:col/(count-1)*100)+'% center';
 }
 function makeBook(){
  parts=[];
@@ -40,8 +40,10 @@ function fit(){
  stage.style.transform='translate('+(-50+100*shift)+'%,-50%) rotateY('+(kind==='fold'&&pos===3?180:0)+'deg)';
  area.scrollTo(0,0);
 }
+function loadFace(side){if(!side.style.backgroundImage)side.style.backgroundImage='url("'+side.dataset.pageSrc+'")'}
 function paint(prev){
  fit();
+ if(kind==='book'){parts.forEach((part,i)=>{[...part.querySelectorAll('.print-side')].forEach((side,f)=>{const visible=(i===pos&&f===0)||(i===pos-1&&f===1);side.setAttribute('aria-hidden',String(!visible));if(Math.abs(i-pos)<=1)loadFace(side)})})}else stage.querySelectorAll('.print-side').forEach(loadFace);
  let label,next;
  if(kind==='book'){
   parts.forEach((part,i)=>{
@@ -63,7 +65,7 @@ function paint(prev){
  el('label').textContent=label;
  el('back').disabled=!pos;
  el('next').textContent=pos===end?'Start over ↺':next+' →';
- el('zoom').textContent=zoom?'Fit page':'Zoom +';
+ el('zoom').textContent=zoom?'Fit page':'Zoom +';el('zoom').setAttribute('aria-pressed',String(zoom));
 }
 function move(n){
  if(Date.now()<lock||n<0||n>end)return;
@@ -99,7 +101,8 @@ window.paperOpen=function(k){
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-paper]');if(b){e.preventDefault();window.paperOpen(b.dataset.paper)}});
 dialog.addEventListener('keydown',e=>{
- e.stopPropagation();if(area.inert)return;
+ e.stopPropagation();if(area.inert||e.target.closest('input,select,textarea,[contenteditable]'))return;
+ if(zoom&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();area.scrollBy(e.key==='ArrowRight'?100:e.key==='ArrowLeft'?-100:0,e.key==='ArrowDown'?100:e.key==='ArrowUp'?-100:0);return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(pos+(e.key==='ArrowRight'?1:-1))}
 });
 el('close').onclick=()=>dialog.close();

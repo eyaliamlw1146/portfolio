@@ -10,11 +10,12 @@ function select(i){
  $('pick').href=items[i].url;
  $('serial').textContent=String(i+1).padStart(2,'0')+' / '+items.length;
 }
-function wake(){if(visible&&!frame)frame=requestAnimationFrame(draw)}
+function wake(){if(visible&&!frame&&!orb.classList.contains('assembling'))frame=requestAnimationFrame(draw)}
+function loadTiles(){for(const {el} of tiles){const img=el.querySelector('img');if(!img.getAttribute('src'))img.src=img.dataset.src}}
 function pause(value){
  paused=value;
  $('freeze').textContent=value?'▶':'Ⅱ';
- $('freeze').setAttribute('aria-label',value?'Resume rotation':'Pause rotation');
+ $('freeze').setAttribute('aria-label',value?'Resume rotation':'Pause rotation');$('freeze').setAttribute('aria-pressed',String(value));
  wake()
 }
 function choose(i){
@@ -27,7 +28,7 @@ for(const [row,count] of [5,8,11,11,8,5].entries()){
  const lat=(row-2.5)*.433;
  for(let k=0;k<count;k++){
   const i=tiles.length,item=items[i],el=document.createElement('a'),img=new Image();
-  img.src=item.src;img.alt=item.title;el.href=item.url;el.className='tile';el.draggable=false;el.tabIndex=-1;
+  img.dataset.src=item.src;img.loading='lazy';img.decoding='async';img.alt=item.title;el.href=item.url;el.className='tile';el.draggable=false;el.tabIndex=-1;
   el.append(img);orb.append(el);
   tiles.push({el,a:tau*(k+(row%2)*.45)/count,y:Math.sin(lat),r:Math.cos(lat)});
   el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag&&goal===null){hover=i;speed=0;select(i);wake()}};
@@ -37,7 +38,7 @@ for(const [row,count] of [5,8,11,11,8,5].entries()){
  }
 }
 function draw(now){
- frame=0;if(!visible)return;
+ frame=0;if(!visible||orb.classList.contains('assembling'))return;
  const dt=Math.min(45,now-last);last=now;
  if(goal!==null){
   angle+=(goal-angle)*(1-Math.exp(-dt/95));
@@ -90,7 +91,8 @@ $('sphere').onkeydown=e=>{
 function sync(){pause(still());speed=0;wake()}
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 select(13);
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(orb);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){loadTiles();wake()}}).observe(orb);
+new MutationObserver(()=>{if(!orb.classList.contains('assembling'))wake()}).observe(orb,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});sync();
 const dialog=IanDialogue.create(),form=$('quick'),input=form.querySelector('input');
 function ask(q){

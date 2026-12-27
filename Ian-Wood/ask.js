@@ -186,15 +186,16 @@ modelButton.onclick=startWriter;
  get('notice').textContent+=' Speech is transcribed on this device. First use downloads about 47 MB.';
  let modelPromise;
  async function loadModel(){
-   if(!window.Vosk)await new Promise((resolve,reject)=>{
+   const runtime=window.Vosk?Promise.resolve():new Promise((resolve,reject)=>{
      const script=document.createElement('script');
      script.src='speech/vosk.js';script.onload=resolve;script.onerror=reject;document.head.append(script);
    });
-   const parts=await Promise.all(Array.from({length:9},async(_,i)=>{
+   const partDownloads=Promise.all(Array.from({length:9},async(_,i)=>{
      const response=await fetch('speech/en'+i+'.bin',{cache:'force-cache'});
      if(!response.ok)throw Error('Speech files unavailable');
      return response.blob()
    }));
+   const [,parts]=await Promise.all([runtime,partDownloads]);
    const url=URL.createObjectURL(new Blob(parts,{type:'application/gzip'}));
    try{return await Vosk.createModel(url,-1)}finally{URL.revokeObjectURL(url)}
  }
@@ -216,13 +217,14 @@ modelButton.onclick=startWriter;
      ctx=new AudioEngine();
      await ctx.resume();
      if(active!==job)return;
-     timer=setTimeout(()=>{if(active===job){modelPromise=null;fail('Speech files took too long to load. Retry or type your question.')}},90000);
+     status.textContent='Waiting for microphone permission.';
+     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+     if(active!==job){stream.getTracks().forEach(t=>t.stop());return}
+     status.textContent='Preparing on-device speech recognition.';
+     timer=setTimeout(()=>{if(active===job){modelPromise=null;fail('Speech files took too long to load. Type your question.')}},90000);
      const model=await (modelPromise??=loadModel().catch(e=>{modelPromise=null;throw e}));
      if(active!==job)return;
      clearTimeout(timer);loading=false;
-     status.textContent='Waiting for microphone permission…';
-     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
-     if(active!==job){stream.getTracks().forEach(t=>t.stop());return}
      recognizer=new model.KaldiRecognizer(ctx.sampleRate);
      const noSpeech='I didn’t catch that. Try speaking again or type a question.';
      recognizer.on('result',({result})=>{
