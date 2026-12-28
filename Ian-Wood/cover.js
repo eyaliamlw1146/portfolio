@@ -19,7 +19,11 @@
  zoom.onclick=()=>size(!view.classList.contains('iw-large'));
  flip.onclick=()=>turn(!binding.classList.contains('reverse-book'));
  binding.onclick=zoom.onclick;
- book.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowRight')}});
+ window.iwViewerKeyboard?.bindZoomPan(book,view,{label:'Savories & Sweets cover preview. When zoomed, use arrow keys to pan.',isZoomed:()=>view.classList.contains('iw-large')});
+ book.addEventListener('keydown',e=>{
+  if(window.iwViewerKeyboard?.isInputOrModifier(e)||view.classList.contains('iw-large'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();turn(e.key==='ArrowRight')}
+ });
  let start;
  view.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});
  view.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(!view.classList.contains('iw-large')&&Math.abs(d)>50)turn(d<0)});

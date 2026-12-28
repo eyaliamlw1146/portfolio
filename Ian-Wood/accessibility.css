@@ -8,7 +8,13 @@ main[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
 :where(.site-legal-links a,.iw-confirmed-evidence main a,footer :is(a,button)){min-height:24px;min-width:24px;display:inline-flex;align-items:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 figure>a{min-height:24px;min-width:24px;display:block;width:100%}
 .iw-audio-dock{position:fixed;bottom:.8rem;right:.8rem;z-index:1100;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 1.6rem);padding:.45rem .65rem;background:#171412;color:#fff;border:1px solid #e4d4bb;border-radius:.45rem;font:var(--iw-type-base)/1.3 system-ui;box-shadow:0 2px 12px #0008}
+.iw-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .iw-audio-dock[hidden]{display:none!important}.iw-audio-dock button,.iw-motion-control{color:inherit;background:transparent;border:1px solid currentColor;border-radius:.25rem;padding:.35rem .55rem;min-height:36px;cursor:pointer;font:inherit}.iw-audio-dock input{width:6rem;min-height:24px}.iw-audio-dock label{display:flex;gap:.35rem;align-items:center}
+#world .iw-motion-control,#switches .iw-motion-control{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.35rem .65rem;border:1px solid currentColor;border-radius:.25rem;color:var(--paper,#f4eadb);background:#171412cc;white-space:nowrap}
+#world:has(.iw-audio-dock:not([hidden])) #switches{bottom:4.75rem}
+#world:has(.iw-audio-dock:not([hidden])) #sky{bottom:calc(13% + 3.5rem)}
+#world:has(.iw-audio-dock:not([hidden])) #chapters{bottom:calc(15% + 3.5rem)}
+@media(max-width:700px){#world #switches{flex-wrap:wrap}#world #switches .iw-motion-control{min-height:36px;padding:.35rem .6rem}#world:has(.iw-audio-dock:not([hidden])) #switches{bottom:7rem}#world:has(.iw-audio-dock:not([hidden])) #sky{bottom:calc(13% + 6rem)}#world:has(.iw-audio-dock:not([hidden])) #chapters{bottom:calc(14% + 6.5rem)}}
 .iw-motion-paused *, .iw-motion-paused *::before,.iw-motion-paused *::after{animation-play-state:paused!important;transition-duration:0s!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
