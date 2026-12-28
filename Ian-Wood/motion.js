@@ -111,7 +111,7 @@ document.querySelectorAll('a[href="#selected-work"]').forEach(a=>a.onclick=choos
 // The visitor explicitly changes views; audio and a timer never take over the page.
 addEventListener('resize',()=>{if(scene==='sphere'){setup();redraw()}});
 reduce.onchange=()=>{if(reduce.matches&&scene==='sphere'){auto=false;sphere()}};
-function route(){if(['#selected-work','#circle'].includes(location.hash))enterCircle();else if(location.hash==='#collections'){choose();collections()}}
+function route(){if(location.hash==='#circle')enterCircle();else if(location.hash==='#collections'){choose();collections()}}
 addEventListener('hashchange',route);route();
 })();
 
