@@ -1,0 +1,1867 @@
+{
+  "galleries": [
+    {
+      "slug": "dei-ecosystem",
+      "title": "Dominican Ecclesial Institute — Portfolio Gallery",
+      "description": "Unified branding, logos, print collateral, and media archive for the Dominican Ecclesial Institute created by Ian Alen Wood.",
+      "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/dei-ecosystem/index.html",
+      "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/dei-ecosystem/dei-logo-standard-turquoise-theme.jpg",
+      "heading_html": "Dominican Ecclesial Institute <span style=\"display:block;white-space:nowrap;font:500 .65em Georgia,serif;letter-spacing:.12em;color:#d99b52;margin-top:.35em\">D✝E✝I</span>",
+      "intro_text": "Unified branding, logos, print collateral, and media for the Dominican Ecclesial Institute.",
+      "items": [
+        {
+          "type": "image",
+          "src": "2000px-dominican_cross_basic.svg.png",
+          "title": "Dominican Cross Basic Emblem",
+          "thumb": "thumbs/aed63d3b001577b0.png",
+          "alt": "Classic black-and-white flory cross emblem of the Dominican Order"
+        },
+        {
+          "type": "image",
+          "src": "2000px-shield_of_dominican_order_-simple-.svg--1-.png",
+          "title": "Shield of the Dominican Order — Simple Crest",
+          "thumb": "thumbs/f28868ef2a79ef43.png",
+          "alt": "Simplified heraldic shield crest of the Dominican Order in black and white"
+        },
+        {
+          "type": "image",
+          "src": "2017-aae-handouts-backside-image-transparent.png",
+          "title": "2017 Annual Aquinas Event Handout Backside Graphic",
+          "thumb": "thumbs/0785249bbb41108f.png",
+          "alt": "Transparent decorative emblem designed for the reverse side of 2017 Annual Aquinas Event handouts"
+        },
+        {
+          "type": "image",
+          "src": "2017-aae-registration-button-banner.jpg",
+          "title": "2017 Annual Aquinas Event Registration Banner",
+          "thumb": "thumbs/5caa1d4808f37272.jpg",
+          "alt": "Web call-to-action banner promoting registration for the 2017 Annual Aquinas Event"
+        },
+        {
+          "type": "image",
+          "src": "2017-banner-2.png",
+          "title": "DEI 2017 Institutional Banner — Variant 2",
+          "thumb": "thumbs/d851f49ec71bbb91.png",
+          "alt": "Horizontal web header banner created for 2017 Dominican Ecclesial Institute promotions"
+        },
+        {
+          "type": "image",
+          "src": "2017-banner-3.png",
+          "title": "DEI 2017 Institutional Banner — Variant 3",
+          "thumb": "thumbs/981e3e937c5ecd98.png",
+          "alt": "Third horizontal web banner variation for 2017 DEI communications"
+        },
+        {
+          "type": "image",
+          "src": "2017-d-e-i--1-.png",
+          "title": "DEI 2017 Primary Emblem",
+          "thumb": "thumbs/6e0befc4abc5aa37.png",
+          "alt": "2017 Dominican Ecclesial Institute emblem featuring cross iconography"
+        },
+        {
+          "type": "image",
+          "src": "2017-d-e-i-cross-frame.png",
+          "title": "DEI 2017 Cross Frame Graphic",
+          "thumb": "thumbs/e033585595e55e64.png",
+          "alt": "Framed Dominican cross border element created for 2017 institute materials"
+        },
+        {
+          "type": "image",
+          "src": "2017-dei-logo-general_aaeivory.jpg",
+          "title": "DEI 2017 General Logo — Ivory Edition",
+          "thumb": "thumbs/c1d904000f29c1b1.jpg",
+          "alt": "General DEI logo set against a warm ivory Annual Aquinas Event background"
+        },
+        {
+          "type": "image",
+          "src": "2017-dei-logo-general-transparent.png",
+          "title": "DEI 2017 General Logo — Transparent",
+          "thumb": "thumbs/ca53034889a14765.png",
+          "alt": "General 2017 Dominican Ecclesial Institute logo on a transparent canvas"
+        },
+        {
+          "type": "image",
+          "src": "2018annual-aquinas-lecture.jpg",
+          "title": "2018 Annual Aquinas Lecture Poster",
+          "thumb": "thumbs/1e73069f8ba68593.jpg",
+          "alt": "Promotional artwork announcing the 2018 Annual Aquinas Lecture"
+        },
+        {
+          "type": "image",
+          "src": "2018annual-aquinas-lecture.png",
+          "title": "2018 Annual Aquinas Lecture Graphic — Transparent",
+          "thumb": "thumbs/f13db4312f49cde3.png",
+          "alt": "Alternate export of the 2018 Annual Aquinas Lecture promotional graphic"
+        },
+        {
+          "type": "image",
+          "src": "20th-anniverssary-logo-transparent-300dpi.dpi_1000.png",
+          "title": "DEI 20th Anniversary Logo — High-Resolution Transparent",
+          "thumb": "thumbs/16fd1b00eabef1f1.png",
+          "alt": "Commemorative 20th anniversary DEI crest rendered at print resolution on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "20th-anniverssary-logo-transparent-300dpi.dpi_1000.png_1.png",
+          "title": "DEI 20th Anniversary Logo — Print Export Variant",
+          "thumb": "thumbs/b165bbf34c0040b5.png",
+          "alt": "Secondary print-resolution export of the DEI 20th anniversary transparent crest"
+        },
+        {
+          "type": "image",
+          "src": "20th-anniverssary-logo-transparent-300dpi.dpi_1000--1-.png",
+          "title": "DEI 20th Anniversary Logo — Alternate Lockup",
+          "thumb": "thumbs/76bf9cfcf5e28c26.png",
+          "alt": "Alternate spacing edition of the high-resolution DEI 20th anniversary emblem"
+        },
+        {
+          "type": "image",
+          "src": "20th-logo-2017-transparent.png",
+          "title": "DEI 20th Anniversary 2017 Logo",
+          "thumb": "thumbs/e60f249ced4167b7.png",
+          "alt": "Transparent 2017 anniversary mark celebrating twenty years of the institute"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-draft-2.jpg",
+          "title": "AAE 2017 Ivory Cross Logo — Draft 2",
+          "thumb": "thumbs/f2d628deea2675df.jpg",
+          "alt": "Second ivory-toned draft of the 2017 Annual Aquinas Event cross logo"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-draft-1.2.jpg",
+          "title": "AAE 2017 Bilingual Ivory Cross Logo — Draft 1.2",
+          "thumb": "thumbs/7c8d6a23567b946b.jpg",
+          "alt": "Early bilingual English-and-Spanish ivory logo draft for the 2017 Annual Aquinas Event"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-draft-2.2.jpg",
+          "title": "AAE 2017 Bilingual Ivory Cross Logo — Draft 2.2",
+          "thumb": "thumbs/8d110b0b802033c3.jpg",
+          "alt": "Refined bilingual ivory cross logo draft for the 2017 Annual Aquinas Event"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-draft-2.2.jpg_1.jpg",
+          "title": "AAE 2017 Bilingual Ivory Cross Logo — Draft 2.2 Proof",
+          "thumb": "thumbs/6b38bde43d4b38d7.jpg",
+          "alt": "Proof export of the refined bilingual ivory cross logo draft"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-final.jpg",
+          "title": "AAE 2017 Bilingual Ivory Cross Logo — Final",
+          "thumb": "thumbs/c31dad7870dff998.jpg",
+          "alt": "Finalized bilingual English-and-Spanish ivory cross logo for the 2017 Annual Aquinas Event"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-finalest.jpg",
+          "title": "AAE 2017 Bilingual Ivory Cross Logo — Print Master",
+          "thumb": "thumbs/c5b4e7c41cbf911c.jpg",
+          "alt": "Print-master revision of the bilingual 2017 Annual Aquinas Event ivory cross logo"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-helvitica-font.jpg",
+          "title": "AAE 2017 Bilingual Ivory Logo — Helvetica Study",
+          "thumb": "thumbs/274cbec999174a47.jpg",
+          "alt": "Typography study pairing the bilingual ivory cross logo with Helvetica lettering"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-helvitica-font-1.0.jpg",
+          "title": "AAE 2017 Bilingual Ivory Logo — Helvetica 1.0",
+          "thumb": "thumbs/480e8cdf9ac645af.jpg",
+          "alt": "Version 1.0 of the bilingual ivory cross logo set in Helvetica"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-helvitica-font-1.0.jpg_1.jpg",
+          "title": "AAE 2017 Bilingual Ivory Logo — Helvetica 1.0 Proof",
+          "thumb": "thumbs/7a223b00b112fd97.jpg",
+          "alt": "Proof export of version 1.0 of the Helvetica bilingual ivory cross logo"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-helvitica-font-1.jpg",
+          "title": "AAE 2017 Bilingual Ivory Logo — Helvetica Variant",
+          "thumb": "thumbs/3c9b1646211f9f3f.jpg",
+          "alt": "Alternate Helvetica typesetting of the bilingual 2017 ivory cross logo"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-logo-ivory-spanish-english-helvitica-font-10pt.png",
+          "title": "AAE 2017 Bilingual Ivory Logo — 10-Point Helvetica",
+          "thumb": "thumbs/1d18203bdd812f5f.png",
+          "alt": "Small-scale 10-point Helvetica treatment of the bilingual ivory cross logo"
+        },
+        {
+          "type": "image",
+          "src": "aae-2017-dei-cross-transparent-logo-draft-1.png",
+          "title": "AAE 2017 Transparent Cross Logo — Draft 1",
+          "thumb": "thumbs/73fe16341d6a3c54.png",
+          "alt": "First transparent-background draft of the 2017 Annual Aquinas Event cross mark"
+        },
+        {
+          "type": "image",
+          "src": "aae-lg-flyer-generic.png",
+          "title": "Annual Aquinas Event Large Generic Flyer — Draft",
+          "thumb": "thumbs/7536a7aa05909094.png",
+          "alt": "Large-format promotional flyer template for the Annual Aquinas Event"
+        },
+        {
+          "type": "image",
+          "src": "aae-lg-flyer-generic-final.jpg",
+          "title": "Annual Aquinas Event Large Generic Flyer — Final",
+          "thumb": "thumbs/3c8885268a021c20.jpg",
+          "alt": "Finalized print layout of the large-format Annual Aquinas Event flyer"
+        },
+        {
+          "type": "image",
+          "src": "advent_2018_caro.jpg",
+          "title": "Advent 2018 Program Graphic",
+          "thumb": "thumbs/27af83860b486441.jpg",
+          "alt": "Seasonal Advent 2018 promotional image designed for DEI parish outreach"
+        },
+        {
+          "type": "image",
+          "src": "advent-dei-ribbons.png",
+          "title": "Advent DEI Ribbon Banner",
+          "thumb": "thumbs/7622df061746973e.png",
+          "alt": "Festive Advent ribbon motif incorporating Dominican Ecclesial Institute branding"
+        },
+        {
+          "type": "pdf",
+          "src": "alibi-ad-fall-mission-2018.pdf",
+          "title": "Fall Mission 2018 Alibi Advertisement"
+        },
+        {
+          "type": "image",
+          "src": "a-new-dawn-in-abq-cbf-network-begins.jpg",
+          "title": "A New Dawn in Albuquerque — CBF Network Launch",
+          "thumb": "thumbs/908288e2faf5941c.jpg",
+          "alt": "Launch announcement graphic introducing the Catholic Business Forum Network in Albuquerque"
+        },
+        {
+          "type": "image",
+          "src": "ask-the-theologian-flyer.jpg",
+          "title": "Ask the Theologian Program Flyer",
+          "thumb": "thumbs/a026dfc7d526ab70.jpg",
+          "alt": "Event flyer advertising the DEI Ask the Theologian public Q&A series"
+        },
+        {
+          "type": "image",
+          "src": "bluedominican.png",
+          "title": "Blue Dominican Cross Emblem",
+          "thumb": "thumbs/533f1a6ff073829b.png",
+          "alt": "Dominican cross emblem rendered in cool blue tones"
+        },
+        {
+          "type": "image",
+          "src": "brochurefinalpage1.jpg",
+          "title": "DEI Brochure Final — Page 1",
+          "thumb": "thumbs/51bcc22defaa4a56.jpg",
+          "alt": "Outside spread layout of the finalized Dominican Ecclesial Institute trifold brochure"
+        },
+        {
+          "type": "image",
+          "src": "brochurefinalpage2.jpg",
+          "title": "DEI Brochure Final — Page 2",
+          "thumb": "thumbs/afd12dd06fc99833.jpg",
+          "alt": "Inside spread layout of the finalized Dominican Ecclesial Institute trifold brochure"
+        },
+        {
+          "type": "image",
+          "src": "catholic-radio-association-300x148.png",
+          "title": "Catholic Radio Association Partner Badge",
+          "thumb": "thumbs/766017e957fd14e8.png",
+          "alt": "Partner logo badge for the Catholic Radio Association"
+        },
+        {
+          "type": "pdf",
+          "src": "catholic-schools-poster.pdf",
+          "title": "Catholic Schools Outreach Poster"
+        },
+        {
+          "type": "image",
+          "src": "cbf-1-keith-051017.png",
+          "title": "CBF Network Featured Speaker Graphic — May 2017",
+          "thumb": "thumbs/8e35bdda7f0590cd.png",
+          "alt": "Event promotion graphic featuring Catholic Business Forum Network speaker Keith from May 2017"
+        },
+        {
+          "type": "image",
+          "src": "cbf-network-image-1.png",
+          "title": "CBF Network Brand Visual",
+          "thumb": "thumbs/3d45c913647e4524.png",
+          "alt": "Promotional brand illustration for the Catholic Business Forum Network"
+        },
+        {
+          "type": "image",
+          "src": "cbf-network-sphere-logo.png",
+          "title": "CBF Network Sphere Logo — Primary",
+          "thumb": "thumbs/a15263e672c0d881.png",
+          "alt": "Circular sphere emblem for the Catholic Business Forum Network"
+        },
+        {
+          "type": "image",
+          "src": "cbf-network-sphere-logo-1.png",
+          "title": "CBF Network Sphere Logo — Variant 1",
+          "thumb": "thumbs/aa424ec36eea7238.png",
+          "alt": "First alternate color study of the CBF Network sphere logo"
+        },
+        {
+          "type": "image",
+          "src": "cbf-network-sphere-logo-2.png",
+          "title": "CBF Network Sphere Logo — Variant 2",
+          "thumb": "thumbs/1e32d580e5227658.png",
+          "alt": "Second alternate color study of the CBF Network sphere logo"
+        },
+        {
+          "type": "image",
+          "src": "cbf-network-where-faith-and-work-intersect.jpg",
+          "title": "CBF Network — Where Faith and Work Intersect",
+          "thumb": "thumbs/ead01e147d488345.jpg",
+          "alt": "Tagline banner for the Catholic Business Forum Network emphasizing faith and work"
+        },
+        {
+          "type": "image",
+          "src": "cbfn-logo-3.png",
+          "title": "CBF Network Logo — Study 3",
+          "thumb": "thumbs/25b0c4acef3ebe5a.png",
+          "alt": "Third emblem concept for the Catholic Business Forum Network"
+        },
+        {
+          "type": "pdf",
+          "src": "charity-report-image.pdf",
+          "title": "DEI Charity Report Summary Sheet"
+        },
+        {
+          "type": "image",
+          "src": "circle-logo-2018-red-1024.dpi_2000.png",
+          "title": "DEI 2018 Red Circular Seal",
+          "thumb": "thumbs/ffa1021e5f1c084a.png",
+          "alt": "High-resolution red circular DEI emblem created in 2018"
+        },
+        {
+          "type": "image",
+          "src": "circle-logo-white-2018.dpi_1000.png",
+          "title": "DEI 2018 White Circular Seal",
+          "thumb": "thumbs/7182952f4c77d712.png",
+          "alt": "High-resolution white circular DEI seal for dark backgrounds"
+        },
+        {
+          "type": "pdf",
+          "src": "copy-of-fall-mission-fb.pdf",
+          "title": "Fall Mission 2018 Facebook Promotion — Alternate"
+        },
+        {
+          "type": "image",
+          "src": "correct20thlogo.jpg",
+          "title": "Corrected DEI 20th Anniversary Logo",
+          "thumb": "thumbs/a64c63689daa7750.jpg",
+          "alt": "Color-corrected rectangular layout of the DEI 20th anniversary mark"
+        },
+        {
+          "type": "image",
+          "src": "corrected20thlogoadvent2.png",
+          "title": "Corrected DEI 20th Anniversary Logo — Advent Edition",
+          "thumb": "thumbs/123b01459c90aead.png",
+          "alt": "Advent-themed variation of the corrected DEI 20th anniversary logo"
+        },
+        {
+          "type": "image",
+          "src": "correctedcolorrenewed20thlogo.jpg",
+          "title": "Renewed DEI 20th Anniversary Logo — Color Corrected",
+          "thumb": "thumbs/7be75ad648ef1f57.jpg",
+          "alt": "Color-calibrated renewed 20th anniversary emblem on a solid background"
+        },
+        {
+          "type": "image",
+          "src": "correctedcolorrenewed20thlogotransparent.png",
+          "title": "Renewed DEI 20th Anniversary Logo — Transparent",
+          "thumb": "thumbs/4e55db12dcf0b73a.png",
+          "alt": "Color-calibrated renewed 20th anniversary emblem on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "correctedgenerallogoadvent2.png",
+          "title": "DEI General Logo — Advent Season Edition",
+          "thumb": "thumbs/96d31bea635e48e2.png",
+          "alt": "Seasonal Advent variation of the general Dominican Ecclesial Institute logo"
+        },
+        {
+          "type": "image",
+          "src": "dei_2banner_overlap_draft_01.png",
+          "title": "DEI Overlapping Dual Banner — Draft 1",
+          "thumb": "thumbs/82a7b2dfb0f2a6c0.png",
+          "alt": "Layered two-banner header concept drafted for DEI web pages"
+        },
+        {
+          "type": "image",
+          "src": "dei_bookclub.jpg",
+          "title": "DEI Book Club Program Card",
+          "thumb": "thumbs/353c27631f3245b6.jpg",
+          "alt": "Promotional artwork introducing the Dominican Ecclesial Institute Book Club"
+        },
+        {
+          "type": "image",
+          "src": "dei_generallogo-1.jpg",
+          "title": "DEI General Institutional Logo",
+          "thumb": "thumbs/7870d15e010e208c.jpg",
+          "alt": "Standard rectangular institutional logo for the Dominican Ecclesial Institute"
+        },
+        {
+          "type": "image",
+          "src": "dei_multimedia.jpg",
+          "title": "DEI Multimedia Channel Banner",
+          "thumb": "thumbs/bf76566d47db63d7.jpg",
+          "alt": "Branding visual for Dominican Ecclesial Institute audio and video media"
+        },
+        {
+          "type": "image",
+          "src": "dei_multimedia1.jpg",
+          "title": "DEI Multimedia Channel Banner — Alternate",
+          "thumb": "thumbs/6ec92f55be3b9841.jpg",
+          "alt": "Alternate composition of the DEI Multimedia channel header graphic"
+        },
+        {
+          "type": "image",
+          "src": "dei_programseries.jpg",
+          "title": "DEI Program Series Header Graphic",
+          "thumb": "thumbs/8d2f556e5cb34ff6.jpg",
+          "alt": "Title banner representing the institute's annual educational program series"
+        },
+        {
+          "type": "image",
+          "src": "dei_rising.jpg",
+          "title": "DEI Rising Campaign Artwork",
+          "thumb": "thumbs/930aa985ef64a63e.jpg",
+          "alt": "Campaign graphic titled DEI Rising with warm atmospheric lighting"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--1-.png",
+          "title": "DEI Emblem Study 1",
+          "thumb": "thumbs/dad2ff114fe27866.png",
+          "alt": "First minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "dei-2017-cross-letterhead-logo.png",
+          "title": "DEI 2017 Letterhead Cross Logo",
+          "thumb": "thumbs/87bc9a6a85081fac.png",
+          "alt": "Header emblem formatted for 2017 Dominican Ecclesial Institute stationery"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-2017-cross-light-greyscale-image.png",
+          "title": "DEI 2017 Light Greyscale Cross Mark",
+          "thumb": "thumbs/c411bd3172ed855e.png",
+          "alt": "Subtle light-greyscale Dominican cross watermark created in 2017"
+        },
+        {
+          "type": "image",
+          "src": "dei-2017-logo-black-circle.png",
+          "title": "DEI 2017 Black Circle Emblem",
+          "thumb": "thumbs/466c71f8d05297f9.png",
+          "alt": "Circular black-badge edition of the 2017 DEI institutional logo"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-2017-membership-season-flyers.pdf",
+          "title": "DEI 2017 Membership Season Flyers"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--3-.png",
+          "title": "DEI Emblem Study 3",
+          "thumb": "thumbs/213cdc611230e2a2.png",
+          "alt": "Third minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--4-.png",
+          "title": "DEI Emblem Study 4",
+          "thumb": "thumbs/83ac07161296c197.png",
+          "alt": "Fourth minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--5-.png",
+          "title": "DEI Emblem Study 5",
+          "thumb": "thumbs/2d4bb2ac3ad257cd.png",
+          "alt": "Fifth minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--6-.png",
+          "title": "DEI Emblem Study 6",
+          "thumb": "thumbs/d21098af6021029e.png",
+          "alt": "Sixth minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--7-.png",
+          "title": "DEI Emblem Study 7",
+          "thumb": "thumbs/57475c2f3346d0a9.png",
+          "alt": "Seventh minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--8-.png",
+          "title": "DEI Emblem Study 8",
+          "thumb": "thumbs/9416f5216b91fda4.png",
+          "alt": "Eighth minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i--9-.png",
+          "title": "DEI Emblem Study 9",
+          "thumb": "thumbs/774402394ed7d4fc.png",
+          "alt": "Ninth minimalist DEI monogram emblem study"
+        },
+        {
+          "type": "image",
+          "src": "dei-aae-logo-2017.jpg",
+          "title": "DEI Annual Aquinas Event 2017 Logo",
+          "thumb": "thumbs/fd0296357be540d5.jpg",
+          "alt": "Official emblem for the 2017 DEI Annual Aquinas Event"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-and-catholic-radio.pdf",
+          "title": "DEI and Catholic Radio Information Sheet"
+        },
+        {
+          "type": "image",
+          "src": "dei-anniversary-logo.png",
+          "title": "DEI Anniversary Emblem",
+          "thumb": "thumbs/b878fa4593467beb.png",
+          "alt": "Commemorative anniversary crest for the Dominican Ecclesial Institute"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-annual-report-2017.pdf",
+          "title": "DEI 2017 Annual Report"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-banner-1.png",
+          "title": "DEI Web Header Banner 1",
+          "thumb": "thumbs/5401d983d5a3b863.png",
+          "alt": "Wide institutional header banner displaying the DEI name and cross"
+        },
+        {
+          "type": "image",
+          "src": "dei-black-background.jpg",
+          "title": "DEI Logo on Black Background",
+          "thumb": "thumbs/b0447ced836d2ccb.jpg",
+          "alt": "High-contrast DEI institutional emblem set against a solid black field"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-blogosphere.png",
+          "title": "DEI Blogosphere Channel Badge",
+          "thumb": "thumbs/91a6fa3f11018949.png",
+          "alt": "Editorial badge icon created for DEI online essays and blog articles"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-book-club-book-graphic---website.jpg",
+          "title": "DEI Book Club Website Graphic",
+          "thumb": "thumbs/cb38df487babe489.jpg",
+          "alt": "Website feature graphic displaying open-book imagery for the DEI Book Club"
+        },
+        {
+          "type": "image",
+          "src": "dei-book-club-logo.jpg",
+          "title": "DEI Book Club Logo",
+          "thumb": "thumbs/1bce2fa35ad35032.jpg",
+          "alt": "Primary brand emblem for the Dominican Ecclesial Institute Book Club"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-brochure-2018.pdf",
+          "title": "DEI 2018 Institutional Brochure"
+        },
+        {
+          "type": "image",
+          "src": "dei-cbf-network-logo.png",
+          "title": "DEI Catholic Business Forum Network Logo",
+          "thumb": "thumbs/e376fe9998f27672.png",
+          "alt": "Combined institutional logo for the DEI Catholic Business Forum Network"
+        },
+        {
+          "type": "image",
+          "src": "dei-cgc-fd-001.png",
+          "title": "DEI Faith and Dialogue Emblem 001",
+          "thumb": "thumbs/e1e54d456d7a8a81.png",
+          "alt": "Geometric program badge designed for DEI faith and dialogue outreach"
+        },
+        {
+          "type": "image",
+          "src": "dei-cover-november---december--2018--1-.jpg",
+          "title": "DEI November–December 2018 Issue Cover",
+          "thumb": "thumbs/caeddfcebce925fb.jpg",
+          "alt": "Magazine cover design for the November–December 2018 DEI publication"
+        },
+        {
+          "type": "image",
+          "src": "dei-cross-transparent.png",
+          "title": "DEI Cross Mark — Transparent",
+          "thumb": "thumbs/7e30cc63b188988b.png",
+          "alt": "Primary DEI cross symbol isolated on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "dei-cross-transparent1.png",
+          "title": "DEI Cross Mark — Transparent Variant 1",
+          "thumb": "thumbs/43ae88afcaabb0d4.png",
+          "alt": "First alternate stroke weight of the transparent DEI cross symbol"
+        },
+        {
+          "type": "image",
+          "src": "dei-cross-transparent2.png",
+          "title": "DEI Cross Mark — Transparent Variant 2",
+          "thumb": "thumbs/acd0a0f10f64ebc9.png",
+          "alt": "Second alternate color study of the transparent DEI cross symbol"
+        },
+        {
+          "type": "image",
+          "src": "dei-cross-transparent3.png",
+          "title": "DEI Cross Mark — Transparent Variant 3",
+          "thumb": "thumbs/b2a855f0e3d7f8aa.png",
+          "alt": "Third alternate treatment of the transparent DEI cross symbol"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-dialogue-logo.png",
+          "title": "DEI Dialogues Program Logo",
+          "thumb": "thumbs/de12e035ed0380bd.png",
+          "alt": "Program emblem designed for the DEI Dialogues public conversation series"
+        },
+        {
+          "type": "image",
+          "src": "dei-discourse-cover-image.jpg",
+          "title": "DISCOURSE Magazine Cover Artwork",
+          "thumb": "thumbs/5507a1b88b767b7e.jpg",
+          "alt": "Editorial cover layout for the Dominican Ecclesial Institute DISCOURSE journal"
+        },
+        {
+          "type": "image",
+          "src": "dei-discourse-cover-image-1.jpg",
+          "title": "DISCOURSE Magazine Cover Artwork — Alternate",
+          "thumb": "thumbs/46a77cab9ff72ff8.jpg",
+          "alt": "Alternate cover composition for the DEI DISCOURSE publication"
+        },
+        {
+          "type": "image",
+          "src": "deidiscourse-logo.jpg",
+          "title": "DEI DISCOURSE Publication Logo",
+          "thumb": "thumbs/b1e2aa848c285c42.jpg",
+          "alt": "Masthead logotype created for the DEI DISCOURSE quarterly journal"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-envelope-2017.pdf",
+          "title": "DEI 2017 Standard Envelope Layout"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-envelope-2017-w_indicia.pdf",
+          "title": "DEI 2017 Envelope Layout with Bulk Mail Indicia"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-envelope-6x9-2017.pdf",
+          "title": "DEI 2017 6x9 Mailing Envelope Layout"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-fall-mission-2018-poster.pdf",
+          "title": "DEI Fall Mission 2018 Poster"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-fall-mission-2018-poster_1.pdf",
+          "title": "DEI Fall Mission 2018 Poster — Alternate Layout 1"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-fall-mission-2018-poster_2.pdf",
+          "title": "DEI Fall Mission 2018 Poster — Alternate Layout 2"
+        },
+        {
+          "type": "image",
+          "src": "dei-fall-mission-graphic--1-.jpg",
+          "title": "DEI Fall Mission Promotional Graphic",
+          "thumb": "thumbs/d55a09454d13c32c.jpg",
+          "alt": "Seasonal publicity graphic announcing the DEI Fall Mission event"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-fb.png",
+          "title": "DEI Facebook Social Icon",
+          "thumb": "thumbs/b8a9ac23ab3fdf0e.png",
+          "alt": "Branded DEI social media icon styled for Facebook"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-gplus-transparent.png",
+          "title": "DEI Google+ Social Icon",
+          "thumb": "thumbs/e89e620fed805ec1.png",
+          "alt": "Transparent DEI social media icon styled for Google+"
+        },
+        {
+          "type": "image",
+          "src": "dei-gratias-tibi-dominican-cross.png",
+          "title": "Gratias Tibi Dominican Cross Emblem",
+          "thumb": "thumbs/9aa2f5fae7d5c913.png",
+          "alt": "Gratitude-themed Dominican cross emblem inscribed with Gratias Tibi"
+        },
+        {
+          "type": "image",
+          "src": "dei-hb-dominican-cross-001.png",
+          "title": "DEI Header Bar Dominican Cross",
+          "thumb": "thumbs/4684f6724cc86778.png",
+          "alt": "Compact Dominican cross icon sized for website navigation headers"
+        },
+        {
+          "type": "image",
+          "src": "dei-id-miranda-miller.png",
+          "title": "DEI Staff ID Badge — Miranda Miller",
+          "thumb": "thumbs/7c723884801e12a5.png",
+          "alt": "Institutional identification badge template designed for staff member Miranda Miller"
+        },
+        {
+          "type": "image",
+          "src": "dei-image-watermark.png",
+          "title": "DEI Photography Watermark",
+          "thumb": "thumbs/4f9362e2122e8bde.png",
+          "alt": "Semi-transparent institutional watermark overlay for DEI photography"
+        },
+        {
+          "type": "image",
+          "src": "dei-logo-circle.png",
+          "title": "DEI Circular Logo Emblem",
+          "thumb": "thumbs/dfbbf31cc6da979c.png",
+          "alt": "Round emblem enclosing the Dominican Ecclesial Institute wordmark"
+        },
+        {
+          "type": "image",
+          "src": "deilogorenewed_burned.png",
+          "title": "Renewed DEI Logo — Burnished Finish",
+          "thumb": "thumbs/2fbbd3da33d0628c.png",
+          "alt": "Textured burnished-tone edition of the renewed DEI institutional emblem"
+        },
+        {
+          "type": "image",
+          "src": "dei-logo-standard-turquoise-theme.jpg",
+          "title": "DEI Standard Logo — Turquoise Theme",
+          "thumb": "thumbs/e94f38399b620a47.jpg",
+          "alt": "Standard DEI institutional logo rendered in a southwestern turquoise palette"
+        },
+        {
+          "type": "image",
+          "src": "dei-logo-transparent-300dpi.dpi_1000.png",
+          "title": "DEI Print-Resolution Transparent Logo",
+          "thumb": "thumbs/7a3cace0937e2d44.png",
+          "alt": "High-resolution transparent DEI emblem prepared for print production"
+        },
+        {
+          "type": "image",
+          "src": "dei-market-banner-logo.jpg",
+          "title": "DEI Marketplace Banner Logo",
+          "thumb": "thumbs/5e4b18954a8e3ce7.jpg",
+          "alt": "Wide storefront banner logo created for the DEI online marketplace"
+        },
+        {
+          "type": "image",
+          "src": "dei-market-banner-logo-1.dpi_1000.png",
+          "title": "DEI Marketplace Banner Logo — High-Resolution",
+          "thumb": "thumbs/54b2d8da845d8478.png",
+          "alt": "High-resolution transparent edition of the DEI Marketplace storefront banner"
+        },
+        {
+          "type": "image",
+          "src": "dei-market-loog-transparent.png",
+          "title": "DEI Marketplace Logo — Transparent",
+          "thumb": "thumbs/c1db572124e54730.png",
+          "alt": "Transparent emblem for the DEI Marketplace storefront"
+        },
+        {
+          "type": "image",
+          "src": "dei-marketplace-logo-1-1.dpi_1000.png",
+          "title": "DEI Marketplace Emblem — Print Master",
+          "thumb": "thumbs/2f71b8aa5a6a8120.png",
+          "alt": "Print-resolution transparent master of the DEI Marketplace logo"
+        },
+        {
+          "type": "image",
+          "src": "dei-market-sign-1.png",
+          "title": "DEI Marketplace Tabletop Signage",
+          "thumb": "thumbs/dbdd92775cdb9e2d.png",
+          "alt": "Point-of-sale sign graphic designed for DEI Marketplace event tables"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-membership-certificate.png",
+          "title": "DEI Membership Certificate Layout",
+          "thumb": "thumbs/adf377d1f59bf58d.png",
+          "alt": "Framed certificate design recognizing Dominican Ecclesial Institute members"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-mission-page-qr-code.png",
+          "title": "DEI Mission Page QR Code",
+          "thumb": "thumbs/a0cda29c6167352a.png",
+          "alt": "Scannable QR code graphic directing visitors to the DEI Mission webpage"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-mission-page-qr-code.png_1.png",
+          "title": "DEI Mission Page QR Code — Print Variant",
+          "thumb": "thumbs/1ba8e4e439321eb9.png",
+          "alt": "Print-ready alternate export of the DEI Mission webpage QR code"
+        },
+        {
+          "type": "image",
+          "src": "dei-missions--retreats---dialogues-2018-19.jpg",
+          "title": "DEI Missions, Retreats & Dialogues 2018–19 Calendar",
+          "thumb": "thumbs/673364f21dd294b3.jpg",
+          "alt": "Full-season schedule poster combining 2018–19 DEI missions, retreats, and dialogues"
+        },
+        {
+          "type": "image",
+          "src": "dei-misssions.png",
+          "title": "DEI Missions Program Emblem",
+          "thumb": "thumbs/ca879d09d9e81818.png",
+          "alt": "Identity badge for the Dominican Ecclesial Institute Missions program"
+        },
+        {
+          "type": "image",
+          "src": "dei-office-google-map-image.png",
+          "title": "DEI Office Location Map",
+          "thumb": "thumbs/0c52b8ba3965a496.png",
+          "alt": "Annotated street map showing the location of the Dominican Ecclesial Institute office"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-pinterest-transparent.png",
+          "title": "DEI Pinterest Social Icon",
+          "thumb": "thumbs/1031af3fe64f8d8e.png",
+          "alt": "Transparent DEI social media icon styled for Pinterest"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-podcast.png",
+          "title": "DEI Podcast Channel Icon",
+          "thumb": "thumbs/0cc5d17921b257f9.png",
+          "alt": "Square podcast cover icon for Dominican Ecclesial Institute audio episodes"
+        },
+        {
+          "type": "image",
+          "src": "dei-podcast-logo.jpg",
+          "title": "DEI Podcast Cover Art",
+          "thumb": "thumbs/fe07ad491ca484f6.jpg",
+          "alt": "Full-color cover graphic for the DEI Podcast feed"
+        },
+        {
+          "type": "image",
+          "src": "dei-press-releases.jpg",
+          "title": "DEI Press Releases Header",
+          "thumb": "thumbs/eb361057b8ed4b6d.jpg",
+          "alt": "Editorial section banner for Dominican Ecclesial Institute press releases"
+        },
+        {
+          "type": "image",
+          "src": "dei-program-dates-2018-19.jpg",
+          "title": "DEI 2018–19 Program Dates Poster",
+          "thumb": "thumbs/cde245b49a32c676.jpg",
+          "alt": "Detailed calendar poster listing 2018–19 DEI program dates and venues"
+        },
+        {
+          "type": "image",
+          "src": "dei-program-dates-2018-19-condensed.jpg",
+          "title": "DEI 2018–19 Program Dates — Condensed Handout",
+          "thumb": "thumbs/715dd6bf1c954725.jpg",
+          "alt": "Compact summary schedule of 2018–19 DEI program dates"
+        },
+        {
+          "type": "image",
+          "src": "dei-program-series-current.jpg",
+          "title": "DEI Current Program Series Banner",
+          "thumb": "thumbs/c54594a49c6aed66.jpg",
+          "alt": "Feature banner highlighting active Dominican Ecclesial Institute programs"
+        },
+        {
+          "type": "image",
+          "src": "dei-program-series-logo.jpg",
+          "title": "DEI Program Series Emblem",
+          "thumb": "thumbs/9e5b64e9868661ab.jpg",
+          "alt": "Brand emblem for the DEI educational program series"
+        },
+        {
+          "type": "image",
+          "src": "deirenewed.jpg",
+          "title": "DEI Renewed Identity Artwork",
+          "thumb": "thumbs/43d061ed407bdb2c.jpg",
+          "alt": "Refreshed institutional brand artwork for the Dominican Ecclesial Institute"
+        },
+        {
+          "type": "image",
+          "src": "d-e-irenewedlogo_general-page-001.jpg",
+          "title": "DEI Renewed General Logo Sheet",
+          "thumb": "thumbs/36a55fec8f22859a.jpg",
+          "alt": "Brand presentation sheet showing the renewed general DEI logo"
+        },
+        {
+          "type": "image",
+          "src": "d-e-irenewedlogo_programseries.jpg",
+          "title": "DEI Renewed Program Series Logo",
+          "thumb": "thumbs/7dae57f484220a41.jpg",
+          "alt": "Refreshed program series emblem matching the renewed DEI identity"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-retreat-logo.jpg",
+          "title": "DEI Retreats Program Logo",
+          "thumb": "thumbs/f9bb38b99360052c.jpg",
+          "alt": "Contemplative brand emblem created for DEI spiritual retreats"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-ribbons.png",
+          "title": "DEI Decorative Ribbon Graphic",
+          "thumb": "thumbs/16e700802ad9894d.png",
+          "alt": "Institutional ribbon graphic accented with DEI brand colors"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-ribbons--1-.png",
+          "title": "DEI Decorative Ribbon Graphic — Alternate",
+          "thumb": "thumbs/7cad0e76dbecfa00.png",
+          "alt": "Alternate color and curve layout of the DEI ribbon accent"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-skype.png",
+          "title": "DEI Skype Contact Icon",
+          "thumb": "thumbs/3a35eafd3acfda6c.png",
+          "alt": "Branded DEI communications icon styled for Skype"
+        },
+        {
+          "type": "image",
+          "src": "dei-test.png",
+          "title": "DEI Brand Layout Proof",
+          "thumb": "thumbs/6b1a2141bb70946f.png",
+          "alt": "Experimental visual layout proof testing DEI logo proportions"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-tumbler.png",
+          "title": "DEI Tumblr Social Icon",
+          "thumb": "thumbs/4727fc83dc748c98.png",
+          "alt": "Branded DEI social media icon styled for Tumblr"
+        },
+        {
+          "type": "image",
+          "src": "d-e-itwitter.png",
+          "title": "DEI Twitter Social Icon",
+          "thumb": "thumbs/755c1487043cb14a.png",
+          "alt": "Branded DEI social media icon styled for Twitter"
+        },
+        {
+          "type": "image",
+          "src": "dei-v-id-miranda-miller.png",
+          "title": "DEI Vertical ID Badge — Miranda Miller",
+          "thumb": "thumbs/51ac40089500792b.png",
+          "alt": "Vertical-orientation institutional ID badge for Miranda Miller"
+        },
+        {
+          "type": "image",
+          "src": "d-e-i-vimeo.png",
+          "title": "DEI Vimeo Video Icon",
+          "thumb": "thumbs/eefa381a591b6b99.png",
+          "alt": "Branded DEI social media icon styled for Vimeo"
+        },
+        {
+          "type": "image",
+          "src": "dei-ways-to-give-qr-code.png",
+          "title": "DEI Ways to Give QR Code",
+          "thumb": "thumbs/c4f37d9d9c3f6a47.png",
+          "alt": "Scannable QR code linking donors to DEI giving options"
+        },
+        {
+          "type": "image",
+          "src": "dei-website-qr-code.png",
+          "title": "DEI Website QR Code",
+          "thumb": "thumbs/388b8a9ac6de9e6c.png",
+          "alt": "Scannable QR code linking print readers to the DEI homepage"
+        },
+        {
+          "type": "image",
+          "src": "dom_sent_to_logo-139x300.png",
+          "title": "Dominican Mission Vertical Emblem",
+          "thumb": "thumbs/843b8ed65fe8d3a5.png",
+          "alt": "Tall vertical emblem representing Dominican outreach and mission"
+        },
+        {
+          "type": "image",
+          "src": "dominicancross_transparent.png",
+          "title": "Dominican Cross Transparent Cutout",
+          "thumb": "thumbs/e773db318e030a41.png",
+          "alt": "Crisp Dominican cross silhouette isolated on a transparent canvas"
+        },
+        {
+          "type": "image",
+          "src": "dominican-cross-blank-barcode.png",
+          "title": "Dominican Cross Barcode Graphic",
+          "thumb": "thumbs/4814cb4f9b1feb91.png",
+          "alt": "Stylized barcode design incorporating the Dominican cross motif"
+        },
+        {
+          "type": "image",
+          "src": "dominican-cross-dei.jpg",
+          "title": "Dominican Cross DEI Crest",
+          "thumb": "thumbs/9bfe62b377024a7d.jpg",
+          "alt": "Institutional crest pairing the Dominican cross with DEI lettering"
+        },
+        {
+          "type": "image",
+          "src": "dominican-ecclesial-institute-dei-discourse-vol-1-issue-2_page_1.jpg",
+          "title": "DISCOURSE Vol. 1, Issue 2 — Cover Page",
+          "thumb": "thumbs/6bee92d9b3036be2.jpg",
+          "alt": "Front cover of Dominican Ecclesial Institute DISCOURSE Volume 1, Issue 2"
+        },
+        {
+          "type": "image",
+          "src": "dominicans-around-the-world.jpg",
+          "title": "Dominicans Around the World Map Graphic",
+          "thumb": "thumbs/303689eaf1900308.jpg",
+          "alt": "Global outreach graphic highlighting Dominican communities worldwide"
+        },
+        {
+          "type": "image",
+          "src": "donatedeiwhite.png",
+          "title": "Donate to DEI Button Graphic — White",
+          "thumb": "thumbs/323a06a0109d3a17.png",
+          "alt": "White-text donation call-to-action emblem for dark backgrounds"
+        },
+        {
+          "type": "image",
+          "src": "email-d-e-i.png",
+          "title": "DEI Email Contact Icon",
+          "thumb": "thumbs/579d919303a37776.png",
+          "alt": "Branded DEI contact icon for email links"
+        },
+        {
+          "type": "image",
+          "src": "fall-mission-2018-poster.jpg",
+          "title": "Fall Mission 2018 Event Poster",
+          "thumb": "thumbs/3ababe4ebad44a71.jpg",
+          "alt": "Full-color promotional poster announcing the 2018 DEI Fall Mission"
+        },
+        {
+          "type": "pdf",
+          "src": "fall-mission-2018-poster.pdf",
+          "title": "Fall Mission 2018 Event Poster"
+        },
+        {
+          "type": "pdf",
+          "src": "fall-mission-fb.pdf",
+          "title": "Fall Mission 2018 Facebook Promotion"
+        },
+        {
+          "type": "pdf",
+          "src": "fall-mission-poster-music.pdf",
+          "title": "Fall Mission 2018 Music Program Poster"
+        },
+        {
+          "type": "pdf",
+          "src": "fb-event-poster.pdf",
+          "title": "DEI Facebook Event Poster"
+        },
+        {
+          "type": "image",
+          "src": "general-dei-logo.jpg",
+          "title": "General DEI Logo — Standard",
+          "thumb": "thumbs/07dbcc209676e7aa.jpg",
+          "alt": "Standard full-color general emblem for the Dominican Ecclesial Institute"
+        },
+        {
+          "type": "image",
+          "src": "generallogo_transparent_10801080.png",
+          "title": "General DEI Square Transparent Logo",
+          "thumb": "thumbs/45b48c9c3ecb89e0.png",
+          "alt": "Square social-media-ready transparent edition of the general DEI logo"
+        },
+        {
+          "type": "image",
+          "src": "general-template-dei-logo.jpg",
+          "title": "DEI Logo General Template",
+          "thumb": "thumbs/ec29dc58bc93a4a7.jpg",
+          "alt": "Template layout demonstrating spacing around the general DEI logo"
+        },
+        {
+          "type": "image",
+          "src": "generic-flyer-street-greyscale-final-transparent-rd4print.png",
+          "title": "DEI Generic Street Flyer — Greyscale Print Master",
+          "thumb": "thumbs/51564f5b1b8c3455.png",
+          "alt": "Print-ready greyscale street flyer artwork on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "gratitude-image.jpg",
+          "title": "DEI Gratitude Appreciation Graphic",
+          "thumb": "thumbs/3f1b0a8f3fdc32f8.jpg",
+          "alt": "Warm thank-you graphic expressing appreciation to DEI supporters"
+        },
+        {
+          "type": "image",
+          "src": "instagramdei.png",
+          "title": "DEI Instagram Social Icon",
+          "thumb": "thumbs/5301800e47b911d0.png",
+          "alt": "Branded DEI social media icon styled for Instagram"
+        },
+        {
+          "type": "image",
+          "src": "kdei1.jpg",
+          "title": "KDEI Radio Promotional Graphic",
+          "thumb": "thumbs/609910eb75c6ed98.jpg",
+          "alt": "Promotional broadcast artwork for KDEI streaming Catholic radio"
+        },
+        {
+          "type": "image",
+          "src": "kdei-cross.png",
+          "title": "KDEI Radio Cross Emblem",
+          "thumb": "thumbs/7f24993244459598.png",
+          "alt": "Station emblem pairing KDEI call letters with the Dominican cross"
+        },
+        {
+          "type": "image",
+          "src": "kdei-frost-logo.jpg",
+          "title": "KDEI Radio Frosted Glass Logo",
+          "thumb": "thumbs/a3bb6f3ee5e59e46.jpg",
+          "alt": "Cool frosted-texture visual treatment of the KDEI Radio station logo"
+        },
+        {
+          "type": "image",
+          "src": "kdei-radio.png",
+          "title": "KDEI Radio Station Logo — Primary",
+          "thumb": "thumbs/4c4be2099ab3914a.png",
+          "alt": "Primary transparent broadcast logo for KDEI Radio"
+        },
+        {
+          "type": "image",
+          "src": "kdei-radio--1-.png",
+          "title": "KDEI Radio Station Logo — Alternate",
+          "thumb": "thumbs/3717d8a6d7369f5f.png",
+          "alt": "Alternate layout variation of the KDEI Radio station emblem"
+        },
+        {
+          "type": "image",
+          "src": "limited-edition-2017-d-e-i-logo-style-01.png",
+          "title": "Limited Edition 2017 DEI Logo — Style 1",
+          "thumb": "thumbs/aef45bb27fbb6f5f.png",
+          "alt": "Special 2017 limited-edition DEI institutional emblem in style 1"
+        },
+        {
+          "type": "image",
+          "src": "limited-edition-2017-d-e-i-logo-style-01.png_1.png",
+          "title": "Limited Edition 2017 DEI Logo — Style 1 Proof",
+          "thumb": "thumbs/3a7c02684e189254.png",
+          "alt": "Alternate export of the style 1 limited-edition 2017 DEI logo"
+        },
+        {
+          "type": "image",
+          "src": "limited-edition-2017-d-e-i-logo-style-1.png",
+          "title": "Limited Edition 2017 DEI Logo — Style 1 Variant",
+          "thumb": "thumbs/bb4f62f09b7a0a3d.png",
+          "alt": "Refined spacing variant of the style 1 limited-edition 2017 DEI emblem"
+        },
+        {
+          "type": "image",
+          "src": "limited-edition-logo-2017-transparent.png",
+          "title": "Limited Edition 2017 DEI Logo — Transparent",
+          "thumb": "thumbs/68fadcea81be540b.png",
+          "alt": "Transparent-background edition of the 2017 limited-edition DEI logo"
+        },
+        {
+          "type": "image",
+          "src": "linkedindei.png",
+          "title": "DEI LinkedIn Social Icon",
+          "thumb": "thumbs/837d9954719fdb3a.png",
+          "alt": "Branded DEI social media icon styled for LinkedIn"
+        },
+        {
+          "type": "image",
+          "src": "living-the-dominican-spirit-with-dominic---catherine.png",
+          "title": "Living the Dominican Spirit with Dominic and Catherine",
+          "thumb": "thumbs/f9770f121e2552f8.png",
+          "alt": "Program artwork highlighting Dominican spirituality inspired by St. Dominic and St. Catherine"
+        },
+        {
+          "type": "image",
+          "src": "modern-dominican-cross.png",
+          "title": "Modern Dominican Cross Emblem",
+          "thumb": "thumbs/46f6e2372647d282.png",
+          "alt": "Contemporary geometric interpretation of the Dominican cross"
+        },
+        {
+          "type": "image",
+          "src": "new-marketplace-logo.png",
+          "title": "Refreshed DEI Marketplace Logo",
+          "thumb": "thumbs/fb74b3aac64f6748.png",
+          "alt": "Updated emblem designed for the relaunched DEI Marketplace"
+        },
+        {
+          "type": "image",
+          "src": "o-meara-flyer.jpg",
+          "title": "Fr. Thomas O'Meara Lecture Flyer",
+          "thumb": "thumbs/dfc76039954ed60d.jpg",
+          "alt": "Event flyer announcing a Dominican Ecclesial Institute lecture by Fr. Thomas O'Meara"
+        },
+        {
+          "type": "video",
+          "src": "open-door-rosary-mission.mp4",
+          "title": "Open Door Rosary Mission (Video)",
+          "alt": "Open Door Rosary Mission promotional video"
+        },
+        {
+          "type": "image",
+          "src": "oplogotrans.png",
+          "title": "Order of Preachers Transparent Emblem",
+          "thumb": "thumbs/872f7d13354b1e43.png",
+          "alt": "Order of Preachers (O.P.) emblem isolated on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "op-logo-turquoise.png",
+          "title": "Order of Preachers Turquoise Emblem",
+          "thumb": "thumbs/c8db02b3b76b2254.png",
+          "alt": "Order of Preachers emblem rendered in turquoise"
+        },
+        {
+          "type": "image",
+          "src": "optimized-dei-cbf-network-logo-flushrightunderd.jpg",
+          "title": "DEI CBF Network Flush-Right Logo",
+          "thumb": "thumbs/66cad48527ad2c4b.jpg",
+          "alt": "Optimized alignment study setting CBF Network text flush right under the DEI mark"
+        },
+        {
+          "type": "image",
+          "src": "proper-color-coded-cbf-network-logo--1-.jpg",
+          "title": "Color-Coded CBF Network Logo",
+          "thumb": "thumbs/d91fa7f05d4e0e90.jpg",
+          "alt": "Final color-coded brand mark for the Catholic Business Forum Network"
+        },
+        {
+          "type": "image",
+          "src": "red-op-logo.png",
+          "title": "Order of Preachers Red Emblem",
+          "thumb": "thumbs/e65a0372b2dffb36.png",
+          "alt": "Order of Preachers (O.P.) crest rendered in deep crimson red"
+        },
+        {
+          "type": "image",
+          "src": "sab-outside-image-1.jpg",
+          "title": "St. Albert the Great Exterior Photograph",
+          "thumb": "thumbs/65945a84516f5fb0.jpg",
+          "alt": "Outdoor architectural photograph of the parish grounds used in DEI publicity"
+        },
+        {
+          "type": "image",
+          "src": "savories--sweetsrecipesfrom-the-d-e-i.jpg",
+          "title": "Savories & Sweets Cookbook Cover",
+          "thumb": "thumbs/3afa72c0e8023f23.jpg",
+          "alt": "Book cover design for Savories & Sweets: Recipes from the Dominican Ecclesial Institute"
+        },
+        {
+          "type": "image",
+          "src": "savories--sweetsrecipesfrom-the-d-e-i.png",
+          "title": "Savories & Sweets Cookbook Cover — Transparent",
+          "thumb": "thumbs/b9009bfa79483620.png",
+          "alt": "Transparent-background cover graphic for the Savories & Sweets recipe collection"
+        },
+        {
+          "type": "image",
+          "src": "seal_of_the_dominican_order.png",
+          "title": "Seal of the Dominican Order",
+          "thumb": "thumbs/65e0bae6b54aa2c4.png",
+          "alt": "Traditional circular heraldic seal of the Order of Preachers"
+        },
+        {
+          "type": "image",
+          "src": "seal_of_the_dominican_order-transparent.png",
+          "title": "Seal of the Dominican Order — Transparent",
+          "thumb": "thumbs/c2937b5f0b7e9bb9.png",
+          "alt": "Circular seal of the Dominican Order isolated on a transparent background"
+        },
+        {
+          "type": "pdf",
+          "src": "seeing-jesus_an-advent-story-in-icons.pdf",
+          "title": "Seeing Jesus: An Advent Story in Icons"
+        },
+        {
+          "type": "image",
+          "src": "sermons-series-logo-advent-2014.png",
+          "title": "Advent 2014 Sermon Series Logo",
+          "thumb": "thumbs/8701d9701d51452f.png",
+          "alt": "Title graphic created for the Advent 2014 homily and reflection series"
+        },
+        {
+          "type": "image",
+          "src": "shield_of_dominican_order-transparent.png",
+          "title": "Shield of the Dominican Order — Transparent",
+          "thumb": "thumbs/ec15ef8a2159351f.png",
+          "alt": "Heraldic shield of the Dominican Order on a transparent canvas"
+        },
+        {
+          "type": "image",
+          "src": "stretch-dei-logo-green-border.png",
+          "title": "Wide DEI Banner Logo with Green Border",
+          "thumb": "thumbs/535acb79799d9c52.png",
+          "alt": "Horizontal DEI institutional banner framed by a green accent border"
+        },
+        {
+          "type": "image",
+          "src": "t-shirt-member-logo-2018.png",
+          "title": "DEI 2018 Member T-Shirt Graphic",
+          "thumb": "thumbs/06d64798a7b816fb.png",
+          "alt": "Apparel print emblem created for 2018 DEI member T-shirts"
+        },
+        {
+          "type": "image",
+          "src": "urban-immersion-flyer--2-.png",
+          "title": "Urban Immersion Program Flyer",
+          "thumb": "thumbs/5e9740f3d9dde9f4.png",
+          "alt": "Educational outreach flyer promoting the Urban Immersion poverty and homelessness seminar"
+        },
+        {
+          "type": "image",
+          "src": "women-deaconesses-flyer.jpg",
+          "title": "Women Deaconesses Dialogue Flyer",
+          "thumb": "thumbs/e21e4484433ad7f1.jpg",
+          "alt": "Event flyer announcing a DEI Dialogue examining the history of women deaconesses"
+        },
+        {
+          "type": "image",
+          "src": "women-deacons-flyer-3--002-.jpg",
+          "title": "Women Deacons Dialogue Flyer — Revised",
+          "thumb": "thumbs/df24a0604e85acb8.jpg",
+          "alt": "Updated event publicity flyer for the DEI Dialogue on women deacons"
+        }
+      ]
+    },
+    {
+      "slug": "greeting-cards",
+      "title": "Standalone Greetings — Portfolio Gallery",
+      "description": "Independent holiday, birthday, and invitation card designs by Ian Alen Wood outside the web-ecosystem galleries.",
+      "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/index.html",
+      "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/thumbs/7d7af1f7d1e7d512.jpg",
+      "heading_html": "Standalone Greetings",
+      "intro_text": "Independent holiday, birthday, and invitation cards outside the web-ecosystem galleries.",
+      "items": [
+        {
+          "type": "image",
+          "src": "0d956b4b09995bd89d674f3f2b8ad355--christmas-doodles-merry-christmas.jpg",
+          "title": "Merry Christmas Hand-Drawn Doodles Card",
+          "thumb": "thumbs/7d7af1f7d1e7d512.jpg",
+          "alt": "Holiday greeting card design featuring playful hand-drawn Christmas doodles"
+        },
+        {
+          "type": "image",
+          "src": "180th-birthday-celebration--1-.png",
+          "title": "180th Birthday Celebration Invitation",
+          "thumb": "thumbs/f3e450907afe8064.png",
+          "alt": "Commemorative birthday celebration graphic with festive typography"
+        },
+        {
+          "type": "image",
+          "src": "50386987-three-purple-candles-on-gray-background-christmas-decoration-advent-mood-.jpg",
+          "title": "Advent Three Purple Candles Card",
+          "thumb": "thumbs/3a5d7f6c037697a6.jpg",
+          "alt": "Seasonal Advent card photograph showing three lit purple candles against a neutral gray backdrop"
+        },
+        {
+          "type": "image",
+          "src": "68032-full_pin-by-amy-on-christmas-ornaments-pinterest-christmas.png",
+          "title": "Hanging Christmas Ornaments Card Art",
+          "thumb": "thumbs/91fa4607e4cee640.png",
+          "alt": "Decorative holiday illustration of hanging Christmas tree ornaments"
+        },
+        {
+          "type": "image",
+          "src": "86300663-merry-christmas-background-with-golden-frame-black-and-gold-christmas-background-card-shiny-design-f.jpg",
+          "title": "Black and Gold Framed Merry Christmas Card",
+          "thumb": "thumbs/bb648973e6b2f37e.jpg",
+          "alt": "Formal holiday greeting card with a shimmering gold frame on a black background"
+        },
+        {
+          "type": "image",
+          "src": "a9ec405c1f0dfc29d9c3a5deca9e7986--vinyl-christmas-ornaments-cottage-christmas.jpg",
+          "title": "Cottage Christmas Ornaments Card",
+          "thumb": "thumbs/23949432184c7730.jpg",
+          "alt": "Rustic cottage-style Christmas card displaying patterned holiday ornaments"
+        },
+        {
+          "type": "image",
+          "src": "black-box-birthday-present-png-transparent-images--5.png",
+          "title": "Black Gift Box Birthday Graphic",
+          "thumb": "thumbs/cc80e4bf7a4d1777.png",
+          "alt": "Cutout illustration of a black-wrapped birthday present with a ribbon bow"
+        },
+        {
+          "type": "image",
+          "src": "black-christmas-pictures-120044-8942137.jpg",
+          "title": "Dark Winter Holiday Card Background",
+          "thumb": "thumbs/51f9dbc31631ce71.jpg",
+          "alt": "Festive dark-toned Christmas card background with seasonal light accents"
+        },
+        {
+          "type": "image",
+          "src": "black-christmas-pictures-120044-8942137.jpg_1.jpg",
+          "title": "Dark Winter Holiday Card Background — Alternate Crop",
+          "thumb": "thumbs/59924b86188fa60c.jpg",
+          "alt": "Alternate framing of the dark winter Christmas greeting card backdrop"
+        },
+        {
+          "type": "image",
+          "src": "catholic-gospel-justice-in-action-beginning-with-forgiveness-postcard.png",
+          "title": "Catholic Gospel Justice in Action Postcard",
+          "thumb": "thumbs/c6c97b2e76d54a0c.png",
+          "alt": "Outreach postcard highlighting Gospel justice and forgiveness themes"
+        },
+        {
+          "type": "image",
+          "src": "christmas_presents.jpg",
+          "title": "Wrapped Christmas Presents Card",
+          "thumb": "thumbs/1ebaec751fb2559b.jpg",
+          "alt": "Seasonal holiday visual showing brightly wrapped Christmas gifts"
+        },
+        {
+          "type": "image",
+          "src": "christmas-cards-sq.png",
+          "title": "Square Christmas Greeting Card Layout",
+          "thumb": "thumbs/332e4f2546e5c86d.png",
+          "alt": "Square-format Christmas greeting card composition with seasonal lettering"
+        },
+        {
+          "type": "image",
+          "src": "christmas-meal.png",
+          "title": "Christmas Community Meal Invitation",
+          "thumb": "thumbs/e5afb7cf4a3923e3.png",
+          "alt": "Holiday event graphic inviting guests to a festive Christmas meal"
+        },
+        {
+          "type": "image",
+          "src": "christmas-ornaments-picture-images-hd-8.png",
+          "title": "Cluster of Christmas Ornaments Graphic",
+          "thumb": "thumbs/f3c0cba681ea5270.png",
+          "alt": "Detailed cutout artwork of glossy holiday ornaments for card layouts"
+        },
+        {
+          "type": "image",
+          "src": "christmas-ribbon-tree.jpg",
+          "title": "Christmas Ribbon Tree Card",
+          "thumb": "thumbs/1f9a1abefbe68719.jpg",
+          "alt": "Stylized Christmas tree formed from curving holiday ribbons"
+        },
+        {
+          "type": "image",
+          "src": "christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png",
+          "title": "Starry Silhouette Christmas Tree Graphic",
+          "thumb": "thumbs/4e3bd9c114f8ff9b.png",
+          "alt": "Silhouette Christmas tree accented with small stars for greeting card use"
+        },
+        {
+          "type": "image",
+          "src": "christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png_1.png",
+          "title": "Starry Silhouette Christmas Tree — Alternate Edition",
+          "thumb": "thumbs/be0df2869d67fb69.png",
+          "alt": "Alternate export of the starry Christmas tree silhouette illustration"
+        },
+        {
+          "type": "image",
+          "src": "comfy-christmas-line-break.jpg",
+          "title": "Cozy Christmas Decorative Divider",
+          "thumb": "thumbs/61f64879c3916c6e.jpg",
+          "alt": "Warm seasonal horizontal divider artwork for holiday newsletters and cards"
+        },
+        {
+          "type": "pdf",
+          "src": "d-e-i-business-card-2017.pdf",
+          "title": "Dominican Ecclesial Institute 2017 Business Card"
+        },
+        {
+          "type": "image",
+          "src": "dei-christmas-001-barcode.png",
+          "title": "DEI Christmas Card Barcode Graphic",
+          "thumb": "thumbs/8495c4557be41b48.png",
+          "alt": "Back-panel Christmas card graphic incorporating a DEI barcode emblem"
+        },
+        {
+          "type": "image",
+          "src": "donor-email-invite-1.jpg",
+          "title": "Donor Appreciation Email Invitation",
+          "thumb": "thumbs/6a4a555f7a295b7b.jpg",
+          "alt": "Formal donor invitation banner formatted for email outreach"
+        },
+        {
+          "type": "image",
+          "src": "football-christmas-image-01.png",
+          "title": "Football-Themed Christmas Greeting Graphic",
+          "thumb": "thumbs/8e08f7b02c00c7b4.png",
+          "alt": "Playful holiday greeting combining football imagery with Christmas motifs"
+        },
+        {
+          "type": "image",
+          "src": "glittery-yellow-christmas-background-eps-vector-file-included-38121313.jpg",
+          "title": "Gold Glitter Christmas Card Background",
+          "thumb": "thumbs/1d6d224521e562f1.jpg",
+          "alt": "Sparkling golden-yellow festive background designed for holiday cards"
+        },
+        {
+          "type": "image",
+          "src": "hanging_green_christmas_ball_png_clipart-27.png",
+          "title": "Hanging Green Christmas Ornament",
+          "thumb": "thumbs/8258fd833b4a9b70.png",
+          "alt": "Single green glass Christmas ornament suspended from a ribbon"
+        },
+        {
+          "type": "pdf",
+          "src": "happy-birthday-gift-card.pdf",
+          "title": "Happy Birthday Gift Card"
+        },
+        {
+          "type": "image",
+          "src": "marketplace-gift-card.jpg",
+          "title": "DEI Marketplace Gift Card Design",
+          "thumb": "thumbs/dd9fadd316c4873d.jpg",
+          "alt": "Branded gift card layout created for the DEI Marketplace"
+        },
+        {
+          "type": "image",
+          "src": "membership-card-250x250.png",
+          "title": "Square Membership Card Emblem",
+          "thumb": "thumbs/12d48ae2e93f6e80.png",
+          "alt": "Square membership card graphic with institutional typography"
+        },
+        {
+          "type": "image",
+          "src": "merry-christmas-hd-images.jpg",
+          "title": "Merry Christmas Festive Greeting Card",
+          "thumb": "thumbs/19c89c334d2381e8.jpg",
+          "alt": "Bright seasonal holiday card displaying Merry Christmas lettering"
+        },
+        {
+          "type": "image",
+          "src": "red_style_christmas_background_art_vector_526792.jpg",
+          "title": "Crimson Christmas Background Pattern",
+          "thumb": "thumbs/c0f08e837789f748.jpg",
+          "alt": "Rich red decorative holiday backdrop with stylized seasonal motifs"
+        },
+        {
+          "type": "image",
+          "src": "red-bow-and-bells-transparent-png-clip-art-image-red-christmas-corner-clipart-bow-and-bells-transparent-png-clip-art-image-border.jpg",
+          "title": "Red Bow and Bells Corner Border",
+          "thumb": "thumbs/9f343e4ce3e5edbd.jpg",
+          "alt": "Holiday corner border illustration featuring a red ribbon bow and festive bells"
+        },
+        {
+          "type": "image",
+          "src": "rumor-has-it-ponte-vecchio-still-stands-thanks-to-hitler.jpg",
+          "title": "Ponte Vecchio Historical Postcard Study",
+          "thumb": "thumbs/357934b757706951.jpg",
+          "alt": "Scenic photograph of Florence's Ponte Vecchio bridge used in a historical card study"
+        },
+        {
+          "type": "pdf",
+          "src": "sample-invite-diy-host.pdf",
+          "title": "DIY Event Host Sample Invitation"
+        },
+        {
+          "type": "pdf",
+          "src": "seeing-jesus-postcard.pdf",
+          "title": "Seeing Jesus Advent Postcard"
+        },
+        {
+          "type": "image",
+          "src": "silver-christmas-background.jpg",
+          "title": "Silver Winter Christmas Background",
+          "thumb": "thumbs/b44a59d71bf95944.jpg",
+          "alt": "Cool silver-toned festive card backdrop with subtle winter sparkle"
+        },
+        {
+          "type": "image",
+          "src": "silver-christmas-tree-png-1.png",
+          "title": "Silver Christmas Tree Cutout",
+          "thumb": "thumbs/97e9588a401cd13e.png",
+          "alt": "Metallic silver stylized Christmas tree illustration on a clean canvas"
+        },
+        {
+          "type": "image",
+          "src": "silver-christmas-tree-vector-684234.jpg",
+          "title": "Silver Christmas Tree Card Artwork",
+          "thumb": "thumbs/45a5c27a186008b5.jpg",
+          "alt": "Illustrated silver Christmas tree composition on a seasonal background"
+        },
+        {
+          "type": "image",
+          "src": "snowflakes-on-a-black-background-christmas-vector-22329977.jpg",
+          "title": "Snowflakes on Black Winter Background",
+          "thumb": "thumbs/a6c63bee649ba05a.jpg",
+          "alt": "Crisp white snowflakes scattered across a deep black holiday backdrop"
+        },
+        {
+          "type": "image",
+          "src": "thanksgiving-2-cor-9-15.jpg",
+          "title": "Thanksgiving Greeting Card — 2 Corinthians 9:15",
+          "thumb": "thumbs/bafa579ee37f3657.jpg",
+          "alt": "Autumn Thanksgiving card pairing seasonal imagery with scripture from 2 Corinthians 9:15"
+        },
+        {
+          "type": "image",
+          "src": "xmasivytrans.png",
+          "title": "Christmas Ivy Garland Overlay",
+          "thumb": "thumbs/26a33dfd995bb3e8.png",
+          "alt": "Decorative holiday ivy border illustration rendered on a transparent background"
+        }
+      ]
+    },
+    {
+      "slug": "iw-community",
+      "title": "IW Home Community — Portfolio Gallery",
+      "description": "Community engagement graphics and logo variants created by Ian Alen Wood for IW Home Community.",
+      "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-community/index.html",
+      "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-community/building-a-strong-community.jpg",
+      "heading_html": "IW Home Community",
+      "intro_text": "Community engagement graphics and logo variants for IW Home Community.",
+      "items": [
+        {
+          "type": "image",
+          "src": "building-a-strong-community.jpg",
+          "title": "Building a Strong Community Graphic",
+          "thumb": "thumbs/4835be3495c62d5d.jpg",
+          "alt": "Community outreach visual highlighting neighborhood connection and civic engagement"
+        },
+        {
+          "type": "image",
+          "src": "community-engagement--2-.png",
+          "title": "Community Engagement Outreach Banner",
+          "thumb": "thumbs/2e1520d0a97f8a74.png",
+          "alt": "Promotional banner artwork designed for IW Home Community engagement initiatives"
+        },
+        {
+          "type": "image",
+          "src": "copy-of-copy-of-copy-of-copy-of-iw-homecommunity-logo.png",
+          "title": "IW Home Community Primary Logo",
+          "thumb": "thumbs/4a0842901d8cbb8f.png",
+          "alt": "Finalized brand emblem for IW Home Community with clean geometric typography"
+        },
+        {
+          "type": "image",
+          "src": "copy-of-iw-homecommunity.png",
+          "title": "IW Home Community Brand Mark — Alternate Layout",
+          "thumb": "thumbs/08e25f61298ad019.png",
+          "alt": "Alternate lockup of the IW Home Community logo on a clean backdrop"
+        },
+        {
+          "type": "image",
+          "src": "copy-of-iw-homecommunity--1-.png",
+          "title": "IW Home Community Brand Mark — Secondary Variant",
+          "thumb": "thumbs/a97cd97a2c9c4032.png",
+          "alt": "Secondary color and spacing variant of the IW Home Community brand mark"
+        },
+        {
+          "type": "image",
+          "src": "iw-homecommunity.png",
+          "title": "IW Home Community Emblem",
+          "thumb": "thumbs/ce0e6d29b00da51c.png",
+          "alt": "Standard square emblem for the IW Home Community nonprofit initiative"
+        },
+        {
+          "type": "image",
+          "src": "iw-oblique-media-logo.png",
+          "title": "IW Oblique Media Logo",
+          "thumb": "thumbs/af851bf8eb952ce9.png",
+          "alt": "Brand logotype for IW Oblique Media featuring angled typographic styling"
+        }
+      ]
+    },
+    {
+      "slug": "iw-homesource",
+      "title": "IW HomeSource — Portfolio Gallery",
+      "description": "Brand marks, QR collateral, and web identity assets created by Ian Alen Wood for IW HomeSource.",
+      "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/index.html",
+      "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homesource.png",
+      "heading_html": "IW HomeSource",
+      "intro_text": "Brand marks, QR collateral, and web identity assets for IW HomeSource.",
+      "items": [
+        {
+          "type": "image",
+          "src": "copy-of-iw-homeholdings-logo.png",
+          "title": "IW HomeHoldings Logo",
+          "thumb": "thumbs/c0a2c087391e9ca3.png",
+          "alt": "Corporate brand mark for IW HomeHoldings with architectural lettering"
+        },
+        {
+          "type": "image",
+          "src": "iw-homefresh-logo.png",
+          "title": "IW HomeFresh Logo — Primary",
+          "thumb": "thumbs/b0cc2434a8b7be0d.png",
+          "alt": "Primary brand logo for IW HomeFresh residential services"
+        },
+        {
+          "type": "image",
+          "src": "iw-homefresh-logo--1-.png",
+          "title": "IW HomeFresh Logo — Alternate",
+          "thumb": "thumbs/971fb8bc680fcf15.png",
+          "alt": "Alternate lockup version of the IW HomeFresh service emblem"
+        },
+        {
+          "type": "image",
+          "src": "iw-homesource.png",
+          "title": "IW HomeSource Brand Identity",
+          "thumb": "thumbs/bf839b742a90b83e.png",
+          "alt": "Main brand identity artwork for IW HomeSource, Inc."
+        },
+        {
+          "type": "image",
+          "src": "iw-homesource-logo-b-r---registered-symbol-included.png",
+          "title": "IW HomeSource Registered Logo — Color",
+          "thumb": "thumbs/eba6b1914905988e.png",
+          "alt": "Full-color IW HomeSource logo featuring the registered trademark symbol"
+        },
+        {
+          "type": "image",
+          "src": "iw-homesource-logo-b-r---registered-symbol-included.png_1.png",
+          "title": "IW HomeSource Registered Logo — Print Variant",
+          "thumb": "thumbs/ee508d6357863c95.png",
+          "alt": "Print-ready edition of the registered IW HomeSource brand mark"
+        },
+        {
+          "type": "image",
+          "src": "iwhomesource-qr-code.png",
+          "title": "IW HomeSource QR Code Collateral",
+          "thumb": "thumbs/f40eaa1d8703651b.png",
+          "alt": "Scannable QR code graphic linking clients to IW HomeSource web resources"
+        },
+        {
+          "type": "image",
+          "src": "iw-hometech-logo.png",
+          "title": "IW HomeTech Logo — Primary",
+          "thumb": "thumbs/7e50387646f05862.png",
+          "alt": "Primary logotype for the IW HomeTech technical services division"
+        },
+        {
+          "type": "image",
+          "src": "iw-hometech-logo.png_1.png",
+          "title": "IW HomeTech Logo — Web Edition",
+          "thumb": "thumbs/8678473576989df8.png",
+          "alt": "Web-formatted variant of the IW HomeTech division logo"
+        },
+        {
+          "type": "image",
+          "src": "iw-hometech-logo--1-.png",
+          "title": "IW HomeTech Logo — Alternate Lockup",
+          "thumb": "thumbs/37876edbe7cc7c37.png",
+          "alt": "Alternate horizontal arrangement of the IW HomeTech emblem"
+        },
+        {
+          "type": "image",
+          "src": "iw-hometech-logo--1-.png_1.png",
+          "title": "IW HomeTech Logo — Compact Variant",
+          "thumb": "thumbs/727eb915d257f9a0.png",
+          "alt": "Compact badge edition of the IW HomeTech brand mark"
+        },
+        {
+          "type": "image",
+          "src": "iw-hometech-logo--2-.png",
+          "title": "IW HomeTech Logo — Monochrome Study",
+          "thumb": "thumbs/f2adfac90c725bbd.png",
+          "alt": "Simplified monochrome study of the IW HomeTech service logo"
+        },
+        {
+          "type": "image",
+          "src": "iwhs-b-w-transparent-logo.png",
+          "title": "IW HomeSource Black-and-White Transparent Logo",
+          "thumb": "thumbs/f326dcd0bbb4fa46.png",
+          "alt": "Black-and-white IW HomeSource emblem rendered on a transparent background"
+        },
+        {
+          "type": "image",
+          "src": "iwhs-b-w-transparent-logo--1-.png",
+          "title": "IW HomeSource Black-and-White Transparent Logo — Alternate",
+          "thumb": "thumbs/ecf5d09f8bb999fe.png",
+          "alt": "Alternate monochrome IW HomeSource mark on a transparent canvas"
+        },
+        {
+          "type": "image",
+          "src": "iwhs-transparent-logo.png",
+          "title": "IW HomeSource Transparent Color Logo",
+          "thumb": "thumbs/7927ed7dc80e1373.png",
+          "alt": "Color IW HomeSource brand mark formatted on a transparent background"
+        }
+      ]
+    },
+    {
+      "slug": "st-andre",
+      "title": "St. Andre Bessette Catholic Church — Portfolio Gallery",
+      "description": "Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.",
+      "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/index.html",
+      "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/st-andre-bessette-stained-glass-portrait.jpg",
+      "heading_html": "St. Andre Bessette Catholic Church (6 items)",
+      "intro_text": null,
+      "items": [
+        {
+          "type": "image",
+          "src": "st.-andre-barber-new-hours.png",
+          "title": "St. Andre Barber Service New Hours",
+          "thumb": "thumbs/08beecdd6c6e5893.png",
+          "alt": "Informational outreach graphic announcing updated barber service hours for St. Andre Bessette Catholic Church"
+        },
+        {
+          "type": "image",
+          "src": "st.-andre-bessette--2-.png",
+          "title": "St. Andre Bessette Parish Graphic",
+          "thumb": "thumbs/ec88382acccd002b.png",
+          "alt": "Parish identity graphic featuring St. Andre Bessette Catholic Church branding"
+        },
+        {
+          "type": "image",
+          "src": "st.-andre-bessette-outside-front.jpg",
+          "title": "St. Andre Bessette Exterior Front View",
+          "thumb": "thumbs/94e673f34f26c850.jpg",
+          "alt": "Street-level photograph of the front entrance of St. Andre Bessette Catholic Church in downtown Portland"
+        },
+        {
+          "type": "image",
+          "src": "st-andre-bessette-stained-glass-portrait.jpg",
+          "title": "St. Andre Bessette Stained Glass Portrait",
+          "thumb": "thumbs/2087246520b25c4e.jpg",
+          "alt": "Photograph of a stained-glass window depicting St. Andre Bessette"
+        },
+        {
+          "type": "image",
+          "src": "st-andre-bessette-with-house.jpg",
+          "title": "St. Andre Bessette Church and Hospitality House",
+          "thumb": "thumbs/aa7c605e080adadd.jpg",
+          "alt": "Exterior photograph showing St. Andre Bessette Catholic Church alongside the adjacent hospitality house"
+        },
+        {
+          "type": "image",
+          "src": "wri12_andrew_signature_bk.png",
+          "title": "Andrew Calligraphy Signature Mark",
+          "thumb": "thumbs/c1d4ed83ec1c4d74.png",
+          "alt": "Black-ink handwritten signature graphic on a light background"
+        }
+      ]
+    }
+  ]
+}

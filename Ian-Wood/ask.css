@@ -2,9 +2,9 @@
 #faq #ask{margin:0;max-width:none}
 #faq .ask-row,.voice-controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 #faq .ask-row{margin:.55rem 0;flex-wrap:nowrap}
-#faq #query{min-width:0;flex:1;font:16px Georgia;padding:.85rem;border:1px solid #d3ac746b;border-radius:.5rem;background:#170f0bad;color:#fff6e8}
+#faq #query{min-width:0;flex:1;font:var(--iw-type-base,1rem) Georgia;padding:.85rem;border:1px solid var(--control-border,#85714f);border-radius:.5rem;background:#170f0bad;color:#fff6e8}
 #query::placeholder{color:#d6c4ad}
-#faq button{font:inherit;cursor:pointer;color:#f8d59e;background:none;border:1px solid #dcad706b;padding:.6rem .95rem;border-radius:2rem}
+#faq button{font:inherit;cursor:pointer;color:#f8d59e;background:none;border:1px solid var(--control-border,#85714f);padding:.6rem .95rem;border-radius:2rem}
 #faq .ask-row button,#faq button:hover,#faq button[aria-pressed=true]{color:#271a0b;background:#f4ce97}
 #faq label{display:flex;align-items:center;gap:.4rem;margin:0;color:#fae5cb}
 .voice-controls{font-size:14px;justify-content:space-between}
