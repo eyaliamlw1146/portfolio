@@ -26,7 +26,7 @@ links.forEach((link,i)=>{
  };
 });
 window.addEventListener('pageshow',()=>{for(const a of chapters.children){a.getAnimations().filter(x=>!x.animationName).forEach(x=>x.cancel());a.style.zIndex='';a.style.animationPlayState=''}});
-let scene='portrait',auto=false,manual=false,paused=false,angle=0,drag=null,raf=0,last=0,started=0,split=0,tiles=[],radius=0;
+let scene='portrait',auto=false,manual=false,paused=false,angle=0,drag=null,raf=0,last=0,started=0,split=0,tiles=[],radius=0,skyHeight=0;
 const clamp=t=>Math.max(0,Math.min(t,1)), ease=t=>t*t*(3-2*t);
 function setup(){
  if(!tiles.length){
@@ -36,7 +36,8 @@ function setup(){
  const img=new Image();img.alt='';img.src=pieces[(i*31)%pieces.length];sky.append(img);
  tiles.push({img,y,r:Math.sqrt(1-y*y),a:i*2.399963,ix:i%6});
  }}
- radius=Math.min(sky.clientHeight*.415,innerWidth*.39,420);
+ skyHeight=sky.clientHeight;
+ radius=Math.min(skyHeight*.415,innerWidth*.39,420);
  for(const {img} of tiles){img.style.width=radius*.30+'px';img.style.height=radius*.375+'px'}
 }
 function draw(now){
@@ -45,16 +46,15 @@ function draw(now){
  if(!paused&&!drag)angle+=dt*.16;
  const elapsed=reduce.matches?9:(now-started)/1000;
  const breakTime=split?(now-split)/1000:0;
- const cols=innerWidth<=700?2:3;
+ const cols=innerWidth<=700?2:3,offset=innerWidth<=700?0:innerWidth*.195,height=skyHeight||(skyHeight=sky.clientHeight);
  for(let i=0;i<tiles.length;i++){
  const {img,r,y,a,ix}=tiles[i],theta=a+angle,z=r*Math.cos(theta);
  let t=ease(clamp((elapsed-(i%13)*.07)/1.85)),u=ease(clamp((breakTime-(i%7)*.035)/.88));
  let x=radius*r*Math.sin(theta),v=y*radius;
- const offset=innerWidth<=700?0:innerWidth*.195;
  x=x*t+(1-t)*(offset+Math.sin(a)*radius*.21)+Math.sin(t*Math.PI)*radius*.49*Math.cos(a);
  v=v*t+(1-t)*radius*(y*.21-.25)+Math.sin(t*Math.PI)*radius*.55*Math.sin(a);
  x+=( ((ix%cols+.5)/cols-.5)*innerWidth*.88-x)*u;
- v+=(((Math.floor(ix/cols)+.5)/(6/cols)-.5)*sky.clientHeight-v)*u;
+ v+=(((Math.floor(ix/cols)+.5)/(6/cols)-.5)*height-v)*u;
  img.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+v+'px,'+(radius*z*t*(1-u))+'px) rotateY('+(Math.atan2(Math.sin(theta),Math.abs(Math.cos(theta)))*.58*t*(1-u))+'rad) rotateX('+(-y*.85*t)+'rad) rotateZ('+((1-t)*a*.17)+'rad) scale('+(.12+.88*t+u*.5)+')';
  img.style.zIndex=String(Math.round(100+z*90));
  img.style.opacity=clamp(t*4)*(.19+.81*clamp((z+.15)*2))*(1-u*.93);
