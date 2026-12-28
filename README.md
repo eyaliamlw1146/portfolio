@@ -26,3 +26,10 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 - Raw Canva exports, `.pptx` decks, font archives, zip bundles, credit/tax forms, and unassigned staging files stay outside Git under `C:\Users\Ian W\Staging\`.
 - IW HomeSource, Inc. Fall 2021 commercial/residential outreach stationery and *Maintenance on a Budget* notes are scrubbed of legacy street addresses and phone numbers.
 - Windows of Hope Services is intentionally omitted from this repository.
+
+## Maintenance & Verification
+Before publishing updates, run the zero-dependency reference check script to confirm there are no broken local asset links or unreferenced CSS, JS, or JSON files:
+
+```bash
+python3 scripts/check-references.py
+```

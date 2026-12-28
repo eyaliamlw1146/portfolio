@@ -1,11 +1,12 @@
 (()=>{
 'use strict';
-const endpoint='https://iw-portfolio-stats.eyaliamlw.workers.dev/count',page=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+const prodOrigin='https://eyaliamlw1146.github.io',endpoint='https://iw-portfolio-stats.eyaliamlw.workers.dev/count',page=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+const params=new URLSearchParams(location.search),telemetryEnabled=location.origin===prodOrigin||params.get('metrics_debug')==='1';
 const key='iw-analytics-choice',gpc=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
 let choice='default';
 try{choice=localStorage.getItem(key)||choice}catch{}
 const ref=(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})();
-const channel=new URLSearchParams(location.search).get('utm_source');
+const channel=params.get('utm_source');
 const source=['linkedin','indeed','qr','resume','application'].includes(channel)?channel:
  !ref?'direct':ref===location.hostname?'internal':/(^|\.)linkedin\.com$|^lnkd\.in$/.test(ref)?'linkedin':
  /(^|\.)indeed\.com$/.test(ref)?'indeed':/(^|\.)(google|bing|duckduckgo)\./.test(ref)?'search':
@@ -18,7 +19,7 @@ function usDefault(){
 }
 addEventListener('storage',e=>{if(e.key===key||e.key===null)choice=e.newValue||'default'});
 async function count(event,once=false){
- if(gpc||choice==='off'||(once&&seen.has(event))||!endpoint.startsWith('https://'))return;
+ if(!telemetryEnabled||gpc||choice==='off'||(once&&seen.has(event))||!endpoint.startsWith('https://'))return;
  if(choice!=='on'&&!(await usDefault()))return;
  if(choice==='off'||(once&&seen.has(event)))return;
  seen.add(event);
@@ -33,7 +34,7 @@ if(settings){
   b.onclick=()=>{choice=b.dataset.choice;try{localStorage.setItem(key,choice);update()}catch{status.textContent='Browser storage unavailable. This choice applies to this page only.'}if(choice==='on')count('view',true)}
  });update()
 }
-if(gpc)return;
+if(!telemetryEnabled||gpc)return;
 count('view',true);
 document.addEventListener('click',e=>{
  const a=e.target.closest('a,button');if(!a)return;
