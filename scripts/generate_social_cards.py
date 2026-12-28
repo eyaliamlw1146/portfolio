@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Generate 1200x630 JPEG social preview cards under Ian-Wood/media/social/.
+
+Requires Pillow (PIL). Run when updating source portraits or card styling:
+    python3 scripts/generate_social_cards.py
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+CARD_WIDTH = 1200
+CARD_HEIGHT = 630
+MAX_BYTES = 200 * 1024  # 200 KiB budget
+
+SERIF_BOLD_CANDIDATES = [
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf",
+]
+SERIF_REGULAR_CANDIDATES = [
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
+]
+SANS_BOLD_CANDIDATES = [
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+]
+SANS_REGULAR_CANDIDATES = [
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+]
+
+
+def load_font(candidates: list[str], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    for path in candidates:
+        if Path(path).is_file():
+            return ImageFont.truetype(path, size=size)
+    return ImageFont.load_default()
+
+
+def save_jpeg_under_budget(img: Image.Image, dest: Path, max_bytes: int = MAX_BYTES) -> int:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    rgb = img.convert("RGB")
+    for quality in (88, 84, 80, 76, 72, 68):
+        rgb.save(dest, format="JPEG", quality=quality, optimize=True, progressive=True)
+        size = dest.stat().st_size
+        if size <= max_bytes:
+            return size
+    raise RuntimeError(f"Could not compress {dest} under {max_bytes} bytes")
+
+
+def draw_tracked_text(
+    draw: ImageDraw.ImageDraw,
+    xy: tuple[float, float],
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fill: tuple[int, int, int] | tuple[int, int, int, int],
+    tracking: float = 0.0,
+) -> None:
+    x, y = xy
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill)
+        bbox = draw.textbbox((0, 0), ch, font=font)
+        x += (bbox[2] - bbox[0]) + tracking
+
+
+def build_portfolio_card(repo_root: Path, dest: Path) -> int:
+    """Create the default 1200x630 portfolio social card from portrait-wide.webp."""
+    src_path = repo_root / "Ian-Wood/media/portrait-wide.webp"
+    src = Image.open(src_path).convert("RGB")
+
+    # Source is 1672x941 (16:9). Scale to width=1200 -> height=675, then crop top-biased
+    # (y=12..642) so Ian's head has generous headroom and shoulders remain cleanly framed.
+    scale = CARD_WIDTH / src.width
+    resized_h = round(src.height * scale)
+    resized = src.resize((CARD_WIDTH, resized_h), Image.Resampling.LANCZOS)
+    top = max(0, min(14, resized_h - CARD_HEIGHT))
+    canvas = resized.crop((0, top, CARD_WIDTH, top + CARD_HEIGHT)).convert("RGBA")
+
+    # Add a subtle horizontal dark gradient scrim on the left half for crisp text legibility.
+    scrim = Image.new("RGBA", (CARD_WIDTH, CARD_HEIGHT), (0, 0, 0, 0))
+    scrim_draw = ImageDraw.Draw(scrim)
+    for x in range(740):
+        t = x / 740.0
+        # Smooth cubic ease-out from alpha 215 on the far left to 0 at x=740
+        alpha = int(215 * ((1.0 - t) ** 1.8))
+        scrim_draw.line([(x, 0), (x, CARD_HEIGHT)], fill=(15, 12, 10, alpha))
+    canvas = Image.alpha_composite(canvas, scrim)
+
+    draw = ImageDraw.Draw(canvas)
+
+    # Subtle outer frame inset
+    frame_color = (237, 193, 142, 70)
+    draw.rectangle([28, 28, CARD_WIDTH - 29, CARD_HEIGHT - 29], outline=frame_color, width=1)
+
+    eyebrow_font = load_font(SANS_BOLD_CANDIDATES, 17)
+    title_font = load_font(SERIF_REGULAR_CANDIDATES, 82)
+    subtitle_font = load_font(SANS_REGULAR_CANDIDATES, 26)
+    footer_font = load_font(SANS_REGULAR_CANDIDATES, 18)
+
+    left_x = 76
+    # Eyebrow with small warm-gold accent bar
+    draw.rectangle([left_x, 152, left_x + 34, 155], fill=(237, 193, 142, 230))
+    draw_tracked_text(
+        draw,
+        (left_x + 48, 143),
+        "PROFESSIONAL PORTFOLIO",
+        eyebrow_font,
+        fill=(237, 193, 142, 255),
+        tracking=3.0,
+    )
+
+    # Display name
+    draw.text((left_x, 192), "Ian Alen", font=title_font, fill=(255, 245, 231, 255))
+    draw.text((left_x, 280), "Wood", font=title_font, fill=(243, 209, 157, 255))
+
+    # Divider line
+    draw.rectangle([left_x, 392, left_x + 120, 394], fill=(204, 168, 112, 200))
+
+    # Subtitle lines
+    draw.text(
+        (left_x, 418),
+        "Nonprofit Leadership · Communications",
+        font=subtitle_font,
+        fill=(232, 222, 208, 255),
+    )
+    draw.text(
+        (left_x, 454),
+        "Editorial Design · Applied Technology",
+        font=subtitle_font,
+        fill=(232, 222, 208, 255),
+    )
+
+    # Subtle URL footer
+    draw.text(
+        (left_x, 540),
+        "eyaliamlw1146.github.io/portfolio",
+        font=footer_font,
+        fill=(196, 178, 154, 220),
+    )
+
+    return save_jpeg_under_budget(canvas, dest)
+
+
+def build_employers_card(repo_root: Path, dest: Path) -> int:
+    """Create the 1200x630 employer social card cleanly framed from formal.jpg."""
+    src_path = repo_root / "Ian-Wood/media/portraits/formal.jpg"
+    portrait = Image.open(src_path).convert("RGB")
+
+    # Dark editorial canvas matching Ian-Wood/employers.html (#13110f)
+    canvas = Image.new("RGBA", (CARD_WIDTH, CARD_HEIGHT), (19, 17, 15, 255))
+
+    # Subtle warm radial glow behind the right-side portrait using true alpha compositing
+    glow = Image.new("RGBA", (CARD_WIDTH, CARD_HEIGHT), (0, 0, 0, 0))
+    cx, cy = 940.0, 315.0
+    max_r = 420.0
+    glow_px = glow.load()
+    for y in range(CARD_HEIGHT):
+        dy = y - cy
+        dy2 = dy * dy
+        for x in range(520, CARD_WIDTH):
+            dx = x - cx
+            dist = (dx * dx + dy2) ** 0.5
+            if dist < max_r:
+                frac = 1.0 - (dist / max_r)
+                alpha = int(58 * (frac ** 2.2))
+                if alpha > 0:
+                    glow_px[x, y] = (148, 104, 58, alpha)
+    canvas = Image.alpha_composite(canvas, glow)
+    bg_draw = ImageDraw.Draw(canvas)
+
+    # Frame border matching employers.html (#564433)
+    bg_draw.rectangle([28, 28, CARD_WIDTH - 29, CARD_HEIGHT - 29], outline=(86, 68, 51, 220), width=1)
+
+    # Right-side portrait frame: 360x510 arched/rounded frame preserving full head & shoulders
+    frame_w, frame_h = 360, 510
+    frame_x = CARD_WIDTH - frame_w - 76
+    frame_y = (CARD_HEIGHT - frame_h) // 2
+
+    # Scale portrait (748x1100) to cover 360x510 with zero head/chin clipping
+    scale = max(frame_w / portrait.width, frame_h / portrait.height)
+    pw = round(portrait.width * scale)
+    ph = round(portrait.height * scale)
+    portrait_resized = portrait.resize((pw, ph), Image.Resampling.LANCZOS)
+    px = (pw - frame_w) // 2
+    py = max(0, int((ph - frame_h) * 0.15))
+    portrait_crop = portrait_resized.crop((px, py, px + frame_w, py + frame_h)).convert("RGBA")
+
+    # Create arched top mask matching employers.html's `.hero img` (border-radius: 50% 50% 2px 2px)
+    mask = Image.new("L", (frame_w, frame_h), 0)
+    mask_draw = ImageDraw.Draw(mask)
+    arch_r = frame_w // 2
+    mask_draw.pieslice([0, 0, frame_w, frame_w], 180, 360, fill=255)
+    mask_draw.rectangle([0, arch_r, frame_w, frame_h], fill=255)
+
+    # Composite portrait onto canvas using arch mask
+    canvas.paste(portrait_crop, (frame_x, frame_y), mask)
+
+    # Draw subtle warm-gold outline around the arched portrait frame
+    outline_draw = ImageDraw.Draw(canvas)
+    gold_border = (204, 168, 112, 160)
+    outline_draw.arc(
+        [frame_x, frame_y, frame_x + frame_w, frame_y + frame_w],
+        start=180,
+        end=360,
+        fill=gold_border,
+        width=2,
+    )
+    outline_draw.line(
+        [(frame_x, frame_y + arch_r), (frame_x, frame_y + frame_h)],
+        fill=gold_border,
+        width=2,
+    )
+    outline_draw.line(
+        [(frame_x + frame_w, frame_y + arch_r), (frame_x + frame_w, frame_y + frame_h)],
+        fill=gold_border,
+        width=2,
+    )
+    outline_draw.line(
+        [(frame_x, frame_y + frame_h), (frame_x + frame_w, frame_y + frame_h)],
+        fill=gold_border,
+        width=2,
+    )
+
+    # Left-side typography
+    draw = ImageDraw.Draw(canvas)
+    eyebrow_font = load_font(SANS_BOLD_CANDIDATES, 17)
+    title_font = load_font(SERIF_REGULAR_CANDIDATES, 92)
+    subtitle_font = load_font(SANS_REGULAR_CANDIDATES, 28)
+    detail_font = load_font(SANS_REGULAR_CANDIDATES, 22)
+    footer_font = load_font(SANS_REGULAR_CANDIDATES, 18)
+
+    left_x = 78
+    draw.rectangle([left_x, 128, left_x + 34, 131], fill=(237, 193, 142, 240))
+    draw_tracked_text(
+        draw,
+        (left_x + 48, 119),
+        "FOR EMPLOYERS  /  TWIN CITIES, MN",
+        eyebrow_font,
+        fill=(237, 193, 142, 255),
+        tracking=2.4,
+    )
+
+    draw.text((left_x, 174), "Ian Wood", font=title_font, fill=(255, 245, 231, 255))
+
+    draw.rectangle([left_x, 294, left_x + 140, 296], fill=(204, 168, 112, 210))
+
+    draw.text(
+        (left_x, 326),
+        "Nonprofit Operations, Outreach",
+        font=subtitle_font,
+        fill=(243, 209, 157, 255),
+    )
+    draw.text(
+        (left_x, 364),
+        "& Communications",
+        font=subtitle_font,
+        fill=(243, 209, 157, 255),
+    )
+
+    draw.text(
+        (left_x, 428),
+        "Programs · Volunteer Coordination · Publishing",
+        font=detail_font,
+        fill=(224, 214, 203, 235),
+    )
+
+    draw.text(
+        (left_x, 536),
+        "eyaliamlw1146.github.io/portfolio/Ian-Wood/employers.html",
+        font=footer_font,
+        fill=(196, 178, 154, 220),
+    )
+
+    return save_jpeg_under_budget(canvas, dest)
+
+
+def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
+    social_dir = repo_root / "Ian-Wood/media/social"
+    portfolio_dest = social_dir / "portfolio-card.jpg"
+    employers_dest = social_dir / "employers-card.jpg"
+
+    portfolio_bytes = build_portfolio_card(repo_root, portfolio_dest)
+    employers_bytes = build_employers_card(repo_root, employers_dest)
+    return [(portfolio_dest, portfolio_bytes), (employers_dest, employers_bytes)]
+
+
+def main() -> int:
+    default_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(
+        description="Generate 1200x630 JPEG social preview cards under Ian-Wood/media/social/."
+    )
+    parser.add_argument(
+        "root",
+        nargs="?",
+        default=str(default_root),
+        help="Repository root directory (defaults to parent of scripts/).",
+    )
+    args = parser.parse_args()
+    repo_root = Path(args.root).resolve()
+
+    results = generate_all_cards(repo_root)
+    for path, size in results:
+        rel = path.relative_to(repo_root).as_posix()
+        with Image.open(path) as im:
+            w, h = im.size
+        print(f"Generated {rel}: {w}x{h}, {size / 1024:.1f} KiB ({size} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
