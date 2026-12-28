@@ -1,0 +1,749 @@
+#!/usr/bin/env python3
+"""Sync and validate Open Graph, Twitter Card, canonical, and redirect metadata across all HTML pages.
+
+Uses only the Python standard library for --write and --check so CI can run with zero setup:
+    python3 scripts/sync_social_meta.py --write
+    python3 scripts/sync_social_meta.py --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import struct
+import subprocess
+import sys
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+SITE_BASE_URL = "https://eyaliamlw1146.github.io/portfolio/"
+SITE_NAME = "Ian Alen Wood | Portfolio"
+SKIP_DIRS = {".git", "scripts", "__pycache__", "node_modules"}
+
+SOCIAL_DIR_REL = "Ian-Wood/media/social"
+CARD_WIDTH = 1200
+CARD_HEIGHT = 630
+MAX_CARD_BYTES = 200 * 1024  # 200 KiB
+
+DEFAULT_CARD_REL = "Ian-Wood/media/social/portfolio-card.jpg"
+DEFAULT_CARD_ALT = (
+    "Portrait of Ian Alen Wood against a dark studio background — "
+    "Nonprofit Leadership, Communications, Design & Technology"
+)
+
+EMPLOYERS_CARD_REL = "Ian-Wood/media/social/employers-card.jpg"
+EMPLOYERS_CARD_ALT = (
+    "Portrait of Ian Wood in a dark suit and tie — "
+    "Nonprofit Operations, Outreach & Communications for Employers"
+)
+
+EMPLOYERS_PAGES = {"Ian-Wood/employers.html"}
+
+FORBIDDEN_SOCIAL_IMAGE_SUFFIXES = (
+    "Ian-Wood/media/portrait-wide.webp",
+    "Ian-Wood/media/portraits/formal.jpg",
+)
+
+REQUIRED_OG_KEYS = (
+    "og:type",
+    "og:site_name",
+    "og:title",
+    "og:description",
+    "og:url",
+    "og:image",
+    "og:image:width",
+    "og:image:height",
+    "og:image:alt",
+)
+
+REQUIRED_TWITTER_KEYS = (
+    "twitter:card",
+    "twitter:title",
+    "twitter:description",
+    "twitter:image",
+    "twitter:image:alt",
+)
+
+META_REFRESH_URL_RE = re.compile(r"url\s*=\s*['\"]?([^'\"\s;]+)['\"]?", re.IGNORECASE)
+JS_REDIRECT_RE = re.compile(r'location\.replace\(\s*["\']([^"\']+)["\']', re.IGNORECASE)
+HEAD_SPAN_RE = re.compile(r"(<head\b[^>]*>)(.*?)(</head>)", re.IGNORECASE | re.DOTALL)
+HTML_OPEN_RE = re.compile(r"<html\b[^>]*>", re.IGNORECASE)
+TITLE_CLOSE_RE = re.compile(r"</title>", re.IGNORECASE)
+TITLE_INDENT_RE = re.compile(r"(?:^|\n)([ \t]*)<title\b", re.IGNORECASE)
+STYLE_OR_SCRIPT_RE = re.compile(
+    r"<(style|script)\b[^>]*>.*?</\1\s*>", re.IGNORECASE | re.DOTALL
+)
+TAG_RE = re.compile(r"<(meta|link)\b[^>]*>", re.IGNORECASE)
+ATTR_RE = re.compile(
+    r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'=<>`]+))'
+)
+
+
+@dataclass
+class PageMeta:
+    description: str
+    canonical: str
+    og_type: str
+    og_site_name: str
+    og_title: str
+    og_description: str
+    og_url: str
+    og_image: str
+    og_image_width: str
+    og_image_height: str
+    og_image_alt: str
+    twitter_card: str
+    twitter_title: str
+    twitter_description: str
+    twitter_image: str
+    twitter_image_alt: str
+
+
+class HeadParser(HTMLParser):
+    """Parse <head> metadata, title, canonical, refresh, and main presence."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title_chunks: list[str] = []
+        self._in_title = False
+        self.has_main = False
+        self.canonical = ""
+        self.refresh_content = ""
+        self.metas: dict[str, str] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        d = {k.lower(): (v or "") for k, v in attrs}
+        if t == "title":
+            self._in_title = True
+        elif t == "main":
+            self.has_main = True
+        elif t == "link" and d.get("rel", "").lower() == "canonical":
+            self.canonical = d.get("href", "").strip()
+        elif t == "meta":
+            if d.get("http-equiv", "").lower() == "refresh":
+                self.refresh_content = d.get("content", "").strip()
+            key = (d.get("property") or d.get("name") or "").strip().lower()
+            if key:
+                self.metas[key] = d.get("content", "").strip()
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "title":
+            self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title_chunks.append(data)
+
+    @property
+    def title(self) -> str:
+        return re.sub(r"\s+", " ", "".join(self.title_chunks)).strip()
+
+
+def esc_attr(value: str) -> str:
+    """Escape a string for use inside a double-quoted HTML attribute."""
+    return (
+        value.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def read_jpeg_dimensions(path: Path) -> tuple[int, int]:
+    """Read (width, height) from a JPEG file using only stdlib."""
+    data = path.read_bytes()
+    if data[:2] != b"\xff\xd8":
+        raise ValueError(f"Not a JPEG file: {path}")
+    i = 2
+    n = len(data)
+    while i + 4 < n:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        while i < n and data[i] == 0xFF:
+            i += 1
+        if i >= n:
+            break
+        marker = data[i]
+        i += 1
+        if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+            continue
+        if i + 2 > n:
+            break
+        seg_len = struct.unpack(">H", data[i : i + 2])[0]
+        if marker in (
+            0xC0,
+            0xC1,
+            0xC2,
+            0xC3,
+            0xC5,
+            0xC6,
+            0xC7,
+            0xC9,
+            0xCA,
+            0xCB,
+            0xCD,
+            0xCE,
+            0xCF,
+        ):
+            h, w = struct.unpack(">HH", data[i + 3 : i + 7])
+            return (w, h)
+        i += seg_len
+    raise ValueError(f"Could not parse JPEG dimensions: {path}")
+
+
+def discover_html_files(repo_root: Path) -> list[str]:
+    """Return sorted repo-relative POSIX paths of all published HTML files."""
+    files: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(repo_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for filename in sorted(filenames):
+            if filename.lower().endswith(".html"):
+                rel = (Path(dirpath) / filename).relative_to(repo_root).as_posix()
+                files.append(rel)
+    return sorted(files)
+
+
+def resolve_relative_html_target(repo_root: Path, source_rel: str, raw_target: str) -> str | None:
+    """Resolve a local redirect URL to a repo-relative HTML path."""
+    target = raw_target.strip()
+    if not target:
+        return None
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc:
+        return None
+    path_part = unquote(parsed.path)
+    if not path_part:
+        return None
+
+    if path_part.startswith("/"):
+        rel = path_part.lstrip("/")
+        if rel.startswith("portfolio/"):
+            rel = rel[len("portfolio/") :]
+        resolved = (repo_root / rel).resolve()
+    else:
+        resolved = ((repo_root / source_rel).parent / path_part).resolve()
+
+    try:
+        rel_posix = resolved.relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return None
+
+    if (repo_root / rel_posix).is_dir():
+        candidate = f"{rel_posix}/index.html" if rel_posix != "." else "index.html"
+        if (repo_root / candidate).is_file():
+            return candidate
+    if (repo_root / rel_posix).is_file():
+        return rel_posix
+    return None
+
+
+def detect_redirect_target(
+    repo_root: Path, rel_path: str, text: str, parsed: HeadParser
+) -> tuple[str | None, str | None]:
+    """Return (resolved_target_rel, raw_relative_href) if rel_path is a redirect stub."""
+    if parsed.has_main:
+        return (None, None)
+
+    raw_refresh_url = ""
+    if parsed.refresh_content:
+        m = META_REFRESH_URL_RE.search(parsed.refresh_content)
+        if m:
+            raw_refresh_url = m.group(1).strip()
+
+    raw_js_url = ""
+    js_m = JS_REDIRECT_RE.search(text)
+    if js_m:
+        raw_js_url = js_m.group(1).strip()
+
+    raw_url = raw_refresh_url or raw_js_url
+    if not raw_url:
+        return (None, None)
+
+    resolved = resolve_relative_html_target(repo_root, rel_path, raw_url)
+    return (resolved, raw_url)
+
+
+def default_canonical_for(rel_path: str) -> str:
+    if rel_path == "Ian-Wood/index.html":
+        return f"{SITE_BASE_URL}Ian-Wood/"
+    return f"{SITE_BASE_URL}{rel_path}"
+
+
+def select_card_for(rel_path: str) -> tuple[str, str]:
+    if rel_path in EMPLOYERS_PAGES:
+        return (f"{SITE_BASE_URL}{EMPLOYERS_CARD_REL}", EMPLOYERS_CARD_ALT)
+    return (f"{SITE_BASE_URL}{DEFAULT_CARD_REL}", DEFAULT_CARD_ALT)
+
+
+def build_content_meta(rel_path: str, parsed: HeadParser) -> PageMeta:
+    canonical = parsed.canonical
+    if not canonical.startswith(SITE_BASE_URL):
+        canonical = default_canonical_for(rel_path)
+
+    title = parsed.title or SITE_NAME
+    description = parsed.metas.get("description") or parsed.metas.get("og:description") or title
+    og_title = parsed.metas.get("og:title") or title
+    og_description = parsed.metas.get("og:description") or description
+
+    existing_og_type = parsed.metas.get("og:type", "").strip().lower()
+    if existing_og_type in {"article", "website"}:
+        og_type = existing_og_type
+    elif rel_path.startswith("Ian-Wood/writing-"):
+        og_type = "article"
+    else:
+        og_type = "website"
+
+    image_url, image_alt = select_card_for(rel_path)
+
+    return PageMeta(
+        description=description,
+        canonical=canonical,
+        og_type=og_type,
+        og_site_name=SITE_NAME,
+        og_title=og_title,
+        og_description=og_description,
+        og_url=canonical,
+        og_image=image_url,
+        og_image_width=str(CARD_WIDTH),
+        og_image_height=str(CARD_HEIGHT),
+        og_image_alt=image_alt,
+        twitter_card="summary_large_image",
+        twitter_title=og_title,
+        twitter_description=og_description,
+        twitter_image=image_url,
+        twitter_image_alt=image_alt,
+    )
+
+
+def ensure_explicit_head(text: str) -> str:
+    """Wrap implicit head elements in <head>...</head> for compact redirect stubs."""
+    if HEAD_SPAN_RE.search(text):
+        return text
+
+    html_m = HTML_OPEN_RE.search(text)
+    if not html_m:
+        return text
+
+    after_html = html_m.end()
+    body_m = re.search(r"<body\b", text[after_html:], re.IGNORECASE)
+    if body_m:
+        split_at = after_html + body_m.start()
+        return (
+            text[:after_html]
+            + "<head>"
+            + text[after_html:split_at]
+            + "</head>"
+            + text[split_at:]
+        )
+
+    # No <body> tag: split before the first anchor/paragraph fallback link
+    anchor_m = re.search(r"<(?:a|p)\b", text[after_html:], re.IGNORECASE)
+    html_close_m = re.search(r"</html\s*>", text[after_html:], re.IGNORECASE)
+    if anchor_m and html_close_m:
+        split_at = after_html + anchor_m.start()
+        end_body = after_html + html_close_m.start()
+        return (
+            text[:after_html]
+            + "<head>"
+            + text[after_html:split_at]
+            + "</head><body>"
+            + text[split_at:end_body]
+            + "</body>"
+            + text[end_body:]
+        )
+    return text
+
+
+def parse_tag_attrs(tag_str: str) -> dict[str, str]:
+    attrs: dict[str, str] = {}
+    for m in ATTR_RE.finditer(tag_str):
+        key = m.group(1).lower()
+        val = m.group(2) if m.group(2) is not None else (m.group(3) if m.group(3) is not None else (m.group(4) or ""))
+        attrs[key] = val
+    return attrs
+
+
+def is_managed_head_tag(tag_name: str, attrs: dict[str, str]) -> bool:
+    t = tag_name.lower()
+    if t == "link" and attrs.get("rel", "").strip().lower() == "canonical":
+        return True
+    if t == "meta":
+        name = attrs.get("name", "").strip().lower()
+        prop = attrs.get("property", "").strip().lower()
+        if name == "description":
+            return True
+        if prop.startswith("og:"):
+            return True
+        if name.startswith("twitter:"):
+            return True
+    return False
+
+
+def render_meta_tags(meta: PageMeta, missing_refresh_url: str | None = None) -> list[str]:
+    tags = [
+        f'<meta name="description" content="{esc_attr(meta.description)}">',
+        f'<link rel="canonical" href="{esc_attr(meta.canonical)}">',
+        f'<meta property="og:type" content="{esc_attr(meta.og_type)}">',
+        f'<meta property="og:site_name" content="{esc_attr(meta.og_site_name)}">',
+        f'<meta property="og:title" content="{esc_attr(meta.og_title)}">',
+        f'<meta property="og:description" content="{esc_attr(meta.og_description)}">',
+        f'<meta property="og:url" content="{esc_attr(meta.og_url)}">',
+        f'<meta property="og:image" content="{esc_attr(meta.og_image)}">',
+        f'<meta property="og:image:width" content="{esc_attr(meta.og_image_width)}">',
+        f'<meta property="og:image:height" content="{esc_attr(meta.og_image_height)}">',
+        f'<meta property="og:image:alt" content="{esc_attr(meta.og_image_alt)}">',
+        f'<meta name="twitter:card" content="{esc_attr(meta.twitter_card)}">',
+        f'<meta name="twitter:title" content="{esc_attr(meta.twitter_title)}">',
+        f'<meta name="twitter:description" content="{esc_attr(meta.twitter_description)}">',
+        f'<meta name="twitter:image" content="{esc_attr(meta.twitter_image)}">',
+        f'<meta name="twitter:image:alt" content="{esc_attr(meta.twitter_image_alt)}">',
+    ]
+    if missing_refresh_url:
+        tags.append(f'<meta http-equiv="refresh" content="0;url={esc_attr(missing_refresh_url)}">')
+    return tags
+
+
+def strip_managed_tags_in_head(head_inner: str, multiline: bool) -> str:
+    """Remove managed SEO/social tags from <head> while preserving <style>/<script> verbatim."""
+    # Find protected <style> and <script> ranges so we never touch text inside them
+    protected: list[tuple[int, int]] = [
+        (m.start(), m.end()) for m in STYLE_OR_SCRIPT_RE.finditer(head_inner)
+    ]
+
+    def in_protected(pos: int) -> bool:
+        return any(s <= pos < e for s, e in protected)
+
+    removals: list[tuple[int, int]] = []
+    for m in TAG_RE.finditer(head_inner):
+        if in_protected(m.start()):
+            continue
+        attrs = parse_tag_attrs(m.group(0))
+        if is_managed_head_tag(m.group(1), attrs):
+            start, end = m.start(), m.end()
+            if multiline:
+                # If this tag is the only thing on its line, remove the whole line cleanly
+                line_start = head_inner.rfind("\n", 0, start)
+                line_end = head_inner.find("\n", end)
+                prefix = head_inner[line_start + 1 : start]
+                suffix = head_inner[end : line_end if line_end != -1 else len(head_inner)]
+                if prefix.strip() == "" and suffix.strip() == "":
+                    start = line_start + 1 if line_start != -1 else 0
+                    end = line_end + 1 if line_end != -1 else len(head_inner)
+            removals.append((start, end))
+
+    if not removals:
+        return head_inner
+
+    # Merge overlapping removal ranges
+    removals.sort()
+    merged: list[list[int]] = []
+    for s, e in removals:
+        if merged and s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+
+    out_parts: list[str] = []
+    cursor = 0
+    for s, e in merged:
+        out_parts.append(head_inner[cursor:s])
+        cursor = e
+    out_parts.append(head_inner[cursor:])
+    return "".join(out_parts)
+
+
+def sync_html_text(
+    original_text: str, meta: PageMeta, missing_refresh_url: str | None = None
+) -> str:
+    """Return updated HTML text with a single clean managed metadata block in <head>."""
+    text = ensure_explicit_head(original_text)
+    head_m = HEAD_SPAN_RE.search(text)
+    if not head_m:
+        raise ValueError("Could not locate <head>...</head> block")
+
+    head_open, head_inner, head_close = head_m.group(1), head_m.group(2), head_m.group(3)
+    multiline = "\n" in head_inner
+    cleaned_inner = strip_managed_tags_in_head(head_inner, multiline=multiline)
+
+    tags = render_meta_tags(meta, missing_refresh_url=missing_refresh_url)
+
+    title_close_m = TITLE_CLOSE_RE.search(cleaned_inner)
+    if multiline:
+        indent_m = TITLE_INDENT_RE.search(cleaned_inner)
+        indent = indent_m.group(1) if indent_m else ""
+        block = "\n" + "\n".join(f"{indent}{t}" for t in tags)
+        if title_close_m:
+            insert_at = title_close_m.end()
+            # Ensure following content on the same line moves to a new line cleanly
+            after = cleaned_inner[insert_at:]
+            if after and not after.startswith("\n"):
+                block += "\n" + indent
+            new_inner = cleaned_inner[:insert_at] + block + after
+        else:
+            prefix = "" if cleaned_inner.endswith("\n") else "\n"
+            new_inner = cleaned_inner + prefix + "\n".join(f"{indent}{t}" for t in tags) + "\n"
+    else:
+        block = "".join(tags)
+        if title_close_m:
+            insert_at = title_close_m.end()
+            new_inner = cleaned_inner[:insert_at] + block + cleaned_inner[insert_at:]
+        else:
+            new_inner = cleaned_inner + block
+
+    return text[: head_m.start()] + head_open + new_inner + head_close + text[head_m.end() :]
+
+
+def validate_social_assets(repo_root: Path, errors: list[str]) -> dict[str, tuple[int, int, int]]:
+    """Validate committed JPEG social cards under Ian-Wood/media/social/."""
+    validated: dict[str, tuple[int, int, int]] = {}
+    for rel in (DEFAULT_CARD_REL, EMPLOYERS_CARD_REL):
+        path = repo_root / rel
+        if not path.is_file():
+            errors.append(f"Missing required social card asset: {rel}")
+            continue
+        size = path.stat().st_size
+        if size > MAX_CARD_BYTES:
+            errors.append(
+                f"{rel}: file size {size / 1024:.1f} KiB exceeds {MAX_CARD_BYTES // 1024} KiB budget"
+            )
+        try:
+            w, h = read_jpeg_dimensions(path)
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        if (w, h) != (CARD_WIDTH, CARD_HEIGHT):
+            errors.append(f"{rel}: dimensions {w}x{h} != required {CARD_WIDTH}x{CARD_HEIGHT}")
+        validated[f"{SITE_BASE_URL}{rel}"] = (w, h, size)
+    return validated
+
+
+def compute_all_pages(
+    repo_root: Path, html_files: list[str]
+) -> tuple[
+    dict[str, str],
+    dict[str, HeadParser],
+    dict[str, tuple[str, str]],
+    dict[str, PageMeta],
+    list[str],
+]:
+    """Read, classify, and compute expected PageMeta for all HTML files."""
+    texts: dict[str, str] = {}
+    parsed_map: dict[str, HeadParser] = {}
+    immediate_redirects: dict[str, tuple[str, str]] = {}
+    errors: list[str] = []
+
+    for rel in html_files:
+        text = (repo_root / rel).read_text(encoding="utf-8")
+        texts[rel] = text
+        parser = HeadParser()
+        parser.feed(text)
+        parsed_map[rel] = parser
+        target_rel, raw_href = detect_redirect_target(repo_root, rel, text, parser)
+        if target_rel:
+            immediate_redirects[rel] = (target_rel, raw_href or "")
+
+    # Resolve transitive redirect chains to final content pages
+    final_redirects: dict[str, tuple[str, str]] = {}
+    for rel, (target_rel, raw_href) in immediate_redirects.items():
+        cur = target_rel
+        seen = {rel}
+        while cur in immediate_redirects:
+            if cur in seen:
+                errors.append(f"{rel}: circular redirect detected at {cur}")
+                break
+            seen.add(cur)
+            cur = immediate_redirects[cur][0]
+        final_redirects[rel] = (cur, raw_href)
+
+    # Build metadata for content pages first
+    meta_map: dict[str, PageMeta] = {}
+    for rel in html_files:
+        if rel not in final_redirects:
+            meta_map[rel] = build_content_meta(rel, parsed_map[rel])
+
+    # Mirror final target metadata onto redirect stubs
+    for rel, (final_target, _raw_href) in final_redirects.items():
+        if final_target not in meta_map:
+            errors.append(f"{rel}: redirect target {final_target!r} is not a content page")
+            continue
+        meta_map[rel] = meta_map[final_target]
+
+    return texts, parsed_map, final_redirects, meta_map, errors
+
+
+def check_page_compliance(
+    repo_root: Path,
+    rel: str,
+    text: str,
+    expected_meta: PageMeta,
+    is_redirect: bool,
+    valid_card_urls: dict[str, tuple[int, int, int]],
+    errors: list[str],
+) -> None:
+    """Independently verify all required SEO, OG, Twitter, and redirect invariants on a page."""
+    parser = HeadParser()
+    parser.feed(text)
+
+    if not parser.metas.get("description"):
+        errors.append(f"{rel}: missing <meta name='description'>")
+
+    if not parser.canonical.startswith(SITE_BASE_URL):
+        errors.append(f"{rel}: canonical must be absolute under {SITE_BASE_URL}, got {parser.canonical!r}")
+
+    if is_redirect:
+        if not parser.refresh_content:
+            errors.append(f"{rel}: redirect stub missing <meta http-equiv='refresh'> fallback")
+        if parser.canonical != expected_meta.canonical:
+            errors.append(
+                f"{rel}: redirect canonical {parser.canonical!r} != target {expected_meta.canonical!r}"
+            )
+
+    for key in REQUIRED_OG_KEYS + REQUIRED_TWITTER_KEYS:
+        if not parser.metas.get(key):
+            errors.append(f"{rel}: missing required social tag {key!r}")
+
+    og_image = parser.metas.get("og:image", "")
+    tw_image = parser.metas.get("twitter:image", "")
+    for img_key, img_url in (("og:image", og_image), ("twitter:image", tw_image)):
+        if any(img_url.endswith(bad) for bad in FORBIDDEN_SOCIAL_IMAGE_SUFFIXES):
+            errors.append(f"{rel}: {img_key} references forbidden source portrait {img_url!r}")
+        if img_url not in valid_card_urls:
+            errors.append(f"{rel}: {img_key} does not point to a validated 1200x630 JPEG social card: {img_url!r}")
+
+    if og_image != tw_image:
+        errors.append(f"{rel}: og:image ({og_image!r}) != twitter:image ({tw_image!r})")
+    if parser.metas.get("og:image:width") != str(CARD_WIDTH):
+        errors.append(f"{rel}: og:image:width != {CARD_WIDTH}")
+    if parser.metas.get("og:image:height") != str(CARD_HEIGHT):
+        errors.append(f"{rel}: og:image:height != {CARD_HEIGHT}")
+    if parser.metas.get("twitter:card") != "summary_large_image":
+        errors.append(f"{rel}: twitter:card != 'summary_large_image'")
+
+
+def run_sync(repo_root: Path, *, write: bool) -> int:
+    errors: list[str] = []
+    valid_card_urls = validate_social_assets(repo_root, errors)
+
+    html_files = discover_html_files(repo_root)
+    texts, parsed_map, final_redirects, meta_map, compute_errors = compute_all_pages(
+        repo_root, html_files
+    )
+    errors.extend(compute_errors)
+
+    changed_files: list[str] = []
+    for rel in html_files:
+        if rel not in meta_map:
+            continue
+        is_redirect = rel in final_redirects
+        missing_refresh_url: str | None = None
+        if is_redirect and not parsed_map[rel].refresh_content:
+            missing_refresh_url = final_redirects[rel][1]
+
+        expected_text = sync_html_text(
+            texts[rel], meta_map[rel], missing_refresh_url=missing_refresh_url
+        )
+
+        if write:
+            if expected_text != texts[rel]:
+                (repo_root / rel).write_text(expected_text, encoding="utf-8")
+                changed_files.append(rel)
+            check_page_compliance(
+                repo_root,
+                rel,
+                expected_text,
+                meta_map[rel],
+                is_redirect,
+                valid_card_urls,
+                errors,
+            )
+        else:
+            if expected_text != texts[rel]:
+                changed_files.append(rel)
+            check_page_compliance(
+                repo_root,
+                rel,
+                texts[rel],
+                meta_map[rel],
+                is_redirect,
+                valid_card_urls,
+                errors,
+            )
+
+    content_count = len(html_files) - len(final_redirects)
+    if write:
+        if errors:
+            print(f"FAIL: {len(errors)} error(s) after syncing:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        print(
+            f"SYNCED: Updated {len(changed_files)} of {len(html_files)} HTML files "
+            f"({content_count} content pages, {len(final_redirects)} redirect stubs)."
+        )
+        return 0
+
+    if changed_files:
+        errors.append(
+            f"{len(changed_files)} HTML file(s) out of sync with metadata template "
+            f"(run `python3 scripts/sync_social_meta.py --write`): "
+            + ", ".join(changed_files[:10])
+            + ("..." if len(changed_files) > 10 else "")
+        )
+
+    if errors:
+        print(f"FAIL: {len(errors)} social metadata violation(s):", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"PASS: Verified {len(html_files)} HTML files ({content_count} content pages, "
+        f"{len(final_redirects)} redirect stubs) and {len(valid_card_urls)} 1200x630 JPEG social cards."
+    )
+    return 0
+
+
+def main() -> int:
+    default_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(
+        description="Sync and validate Open Graph, Twitter Card, canonical, and redirect metadata."
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--write",
+        action="store_true",
+        help="Update all HTML files in-place with synced metadata.",
+    )
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify all HTML files and social card assets without modifying files (default).",
+    )
+    parser.add_argument(
+        "--generate-cards",
+        action="store_true",
+        help="Regenerate 1200x630 JPEG social cards via scripts/generate_social_cards.py first.",
+    )
+    parser.add_argument(
+        "root",
+        nargs="?",
+        default=str(default_root),
+        help="Repository root directory (defaults to parent of scripts/).",
+    )
+    args = parser.parse_args()
+    repo_root = Path(args.root).resolve()
+
+    if args.generate_cards:
+        gen_script = Path(__file__).resolve().parent / "generate_social_cards.py"
+        subprocess.run([sys.executable, str(gen_script), str(repo_root)], check=True)
+
+    return run_sync(repo_root, write=args.write)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
