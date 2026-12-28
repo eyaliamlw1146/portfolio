@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   site-checks:
     name: References, Image Budgets & Social Meta
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -22,6 +27,9 @@ jobs:
 
       - name: Verify local asset references
         run: python3 scripts/check-references.py
+
+      - name: Verify static fragment routes and active-resource HTTPS
+        run: python3 scripts/check-html-quality.py
 
       - name: Verify image budgets and thumbnails
         run: python3 scripts/check-image-budgets.py
@@ -35,6 +43,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,7 +52,31 @@ jobs:
           python-version: "3.12"
 
       - name: Install pypdf
-        run: python3 -m pip install --no-cache-dir pypdf
+        run: python3 -m pip install --no-cache-dir pypdf==7.4.2
 
       - name: Audit all repository PDFs
         run: python3 scripts/check-pdf-accessibility.py
+
+  browser-quality:
+    name: Browser Quality and Accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install pinned test-only packages in runner temp
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-checks" --no-save --no-package-lock --ignore-scripts puppeteer-core@26.3.0 axe-core@4.14.1
+
+      - name: Verify browser runtime, reflow, axe and transfer budget
+        env:
+          PORTFOLIO_TEST_MODULES: ${{ runner.temp }}/portfolio-checks/node_modules
+          BROWSER_PATH: /usr/bin/google-chrome
+        run: node scripts/check-browser.cjs

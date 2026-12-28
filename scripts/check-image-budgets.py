@@ -217,6 +217,36 @@ def check_collection(repo_root: Path, errors: list[str]) -> None:
         errors.append("Ian-Wood/collection.js: lightbox viewer must preserve full-resolution imgPath(w.pages[page])")
 
 
+def check_dei_gallery(repo_root: Path, errors: list[str]) -> None:
+    """Validate the referenced gallery thumbnails, including lossless WebP replacements."""
+    root = repo_root / "galleries/dei-ecosystem"
+    parser = ImgTagParser()
+    parser.feed((root / "index.html").read_text(encoding="utf-8"))
+    seen = set()
+    total = 0
+    for attrs, _ in parser.imgs:
+        src = attrs.get("src", "")
+        if not src.startswith("thumbs/") or not src:
+            errors.append(f"DEI gallery: non-thumbnail image source {src!r}")
+            continue
+        if src in seen:
+            continue
+        seen.add(src)
+        image = root / src
+        if not image.is_file():
+            errors.append(f"DEI gallery: missing thumbnail {src}")
+            continue
+        w, h = read_image_dimensions(image)
+        if min(w, h) < 2:
+            errors.append(f"DEI gallery: unusable {w}x{h} thumbnail {src}")
+        total += image.stat().st_size
+    # Full referenced image payload, not initial network transfer. The
+    # browser smoke test separately enforces the 2.5 MB cold-load budget.
+    if total > 6500000:
+        errors.append(f"DEI gallery: referenced thumbnails total {total} bytes, exceeds measured budget")
+    print(f"DEI gallery: {len(seen)} referenced thumbnails, {total} bytes.")
+
+
 def main() -> int:
     default_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Verify cover image budgets and grid thumbnails.")
@@ -228,6 +258,7 @@ def main() -> int:
     check_cover_pages(repo_root, errors)
     check_constellation(repo_root, errors)
     check_collection(repo_root, errors)
+    check_dei_gallery(repo_root, errors)
 
     if errors:
         print(f"FAIL: {len(errors)} image-budget violation(s):", file=sys.stderr)

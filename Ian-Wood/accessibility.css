@@ -46,7 +46,7 @@ figure>a{min-height:24px;min-width:24px;display:block;width:100%}
 .iw-transcript-status{font:400 var(--iw-type-caption,.8125rem)/1.45 system-ui,-apple-system,sans-serif;color:#d9b176;margin:0 0 10px}
 .iw-transcript-status:empty{display:none}
 body.iw-transcript-page{margin:0;background:#0e0b08;color:#f3ece0;font:400 1rem/1.65 Georgia,Cambria,"Times New Roman",serif}
-.iw-transcript-page main{max-width:74ch;margin:0 auto;padding:32px 20px 64px}
+.iw-transcript-page main{max-width:74ch;margin:0 auto;padding:32px 20px 64px;overflow-wrap:anywhere}
 .iw-transcript-page .iw-transcript-back{display:inline-flex;align-items:center;gap:6px;color:#d9b176;font:500 .875rem/1.4 system-ui,-apple-system,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-bottom:20px}
 .iw-transcript-page h1{font:400 clamp(1.75rem,4vw,2.4rem)/1.18 Georgia,serif;margin:8px 0 10px;color:#f3ece0}
 .iw-transcript-page .iw-transcript-meta{font:500 .75rem/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c59b5f;margin:0}

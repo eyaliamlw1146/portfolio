@@ -12,7 +12,7 @@ function frame(){
 function move(a,b){tx=a;ty=b;if(!raf)raf=requestAnimationFrame(frame)}
 function toggle(on){
  motion=on;document.documentElement.classList.toggle('still',!on);
- $('motion').setAttribute('aria-pressed',on);$('motion').querySelector('span').textContent=on?'Motion on':'Motion off';
+ $('motion').setAttribute('aria-pressed',on);$('motion').setAttribute('aria-label',on?'Motion on':'Motion off');$('motion').querySelector('span').textContent=on?'Motion on':'Motion off';
  $('symbol').setAttribute('d',on?'M8 6v8m4-8v8':'M8 6l5 4-5 4z');
  if(!on){x=y=0;move(0,0)}
 }
