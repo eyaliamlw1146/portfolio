@@ -1,8 +1,9 @@
-﻿:root {
+:root {
   --bg: #0c0d10;
   --surface: #14161b;
   --surface-hover: #1a1d24;
   --border: #252932;
+  --control-border: #6e778a;
   --text: #eceef2;
   --muted: #9aa1b0;
   --accent: #d99b52;
@@ -69,7 +70,7 @@ code {
 }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
 .nav-toggle {
-  display: none; background: transparent; border: 1px solid var(--border);
+  display: none; background: transparent; border: 1px solid var(--control-border);
   color: var(--text); padding: 0.35rem 0.7rem; border-radius: 6px; font-family: var(--font-mono);
 }
 
@@ -98,7 +99,7 @@ code {
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--accent); color: #0c0d10; }
 .btn-primary:hover { background: #e6ab64; }
-.btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+.btn-secondary { border: 1px solid var(--control-border); color: var(--text); background: var(--surface); }
 .btn-secondary:hover { border-color: var(--muted); }
 
 /* Metrics */
@@ -120,7 +121,7 @@ code {
 }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .filter-btn {
-  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  background: transparent; border: 1px solid var(--control-border); color: var(--muted);
   padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
   transition: all 0.16s ease;
 }
@@ -217,4 +218,7 @@ code {
 }
 @media (prefers-reduced-motion: reduce) {
   .home-hero .btn { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .nav-toggle, .btn-secondary, .filter-btn { border-color: ButtonBorder; }
 }

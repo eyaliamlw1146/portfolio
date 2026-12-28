@@ -23,24 +23,27 @@
     h1{text-wrap:balance}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
     figure,.doc-card{margin:0;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:.75rem}
-    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#0b0d10;border-radius:4px}
-    figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}
-    .doc-card span{font-size:.75rem;color:#8b949e}
+    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#0b0d10;border-radius:4px;display:block}
+    .card-link{display:block;color:inherit;text-decoration:none}
+    .card-link:hover .card-caption{text-decoration:underline}
+    .card-caption,figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}
+    .doc-card a{margin-top:0;min-height:24px}
+    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:#8b949e}
   </style>
   <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">
 </head>
 <body>
 <a class="iw-skip" href="#iw-main-content">Skip to main content</a>
+  <nav aria-label="Portfolio navigation"><p><a href="../../index.html">← Back to Portfolio</a></p></nav>
   <main id="iw-main-content" tabindex="-1">
-    <nav aria-label="Portfolio navigation"><p><a href="../../index.html">← Back to Portfolio</a></p></nav>
-    <h1>St. Andre Bessette Catholic Church (6 items)</h1>
-    <div class="grid">
-    <figure><a href='st.-andre-barber-new-hours.png' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/08beecdd6c6e5893.png" alt="St. andre barber new hours" decoding="async"></a><figcaption>St. andre barber new hours</figcaption></figure>
-    <figure><a href='st.-andre-bessette--2-.png' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/ec88382acccd002b.png" alt="St. andre bessette 2" decoding="async"></a><figcaption>St. andre bessette 2</figcaption></figure>
-    <figure><a href='st.-andre-bessette-outside-front.jpg' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/94e673f34f26c850.jpg" alt="St. andre bessette outside front" decoding="async"></a><figcaption>St. andre bessette outside front</figcaption></figure>
-    <figure><a href='st-andre-bessette-stained-glass-portrait.jpg' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/2087246520b25c4e.jpg" alt="St andre bessette stained glass portrait" decoding="async"></a><figcaption>St andre bessette stained glass portrait</figcaption></figure>
-    <figure><a href='st-andre-bessette-with-house.jpg' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/aa7c605e080adadd.jpg" alt="St andre bessette with house" decoding="async"></a><figcaption>St andre bessette with house</figcaption></figure>
-    <figure><a href='wri12_andrew_signature_bk.png' target='_blank' rel='noopener'><img loading="lazy" src="thumbs/c1d4ed83ec1c4d74.png" alt="Wri12 andrew signature bk" decoding="async"></a><figcaption>Wri12 andrew signature bk</figcaption></figure>
+  <h1>St. Andre Bessette Catholic Church (6 items)</h1>
+  <div class="grid">
+    <figure><a class="card-link" href="st.-andre-barber-new-hours.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/08beecdd6c6e5893.png" alt="Informational outreach graphic announcing updated barber service hours for St. Andre Bessette Catholic Church" decoding="async"><span class="card-caption">St. Andre Barber Service New Hours</span></a></figure>
+    <figure><a class="card-link" href="st.-andre-bessette--2-.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/ec88382acccd002b.png" alt="Parish identity graphic featuring St. Andre Bessette Catholic Church branding" decoding="async"><span class="card-caption">St. Andre Bessette Parish Graphic</span></a></figure>
+    <figure><a class="card-link" href="st.-andre-bessette-outside-front.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/94e673f34f26c850.jpg" alt="Street-level photograph of the front entrance of St. Andre Bessette Catholic Church in downtown Portland" decoding="async"><span class="card-caption">St. Andre Bessette Exterior Front View</span></a></figure>
+    <figure><a class="card-link" href="st-andre-bessette-stained-glass-portrait.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/2087246520b25c4e.jpg" alt="Photograph of a stained-glass window depicting St. Andre Bessette" decoding="async"><span class="card-caption">St. Andre Bessette Stained Glass Portrait</span></a></figure>
+    <figure><a class="card-link" href="st-andre-bessette-with-house.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/aa7c605e080adadd.jpg" alt="Exterior photograph showing St. Andre Bessette Catholic Church alongside the adjacent hospitality house" decoding="async"><span class="card-caption">St. Andre Bessette Church and Hospitality House</span></a></figure>
+    <figure><a class="card-link" href="wri12_andrew_signature_bk.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/c1d4ed83ec1c4d74.png" alt="Black-ink handwritten signature graphic on a light background" decoding="async"><span class="card-caption">Andrew Calligraphy Signature Mark</span></a></figure>
   </div>
   </main>
 </body>
