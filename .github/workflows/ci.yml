@@ -1,0 +1,48 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  site-checks:
+    name: References, Image Budgets & Social Meta
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify local asset references
+        run: python3 scripts/check-references.py
+
+      - name: Verify image budgets and thumbnails
+        run: python3 scripts/check-image-budgets.py
+
+      - name: Verify Open Graph, Twitter Card & canonical metadata
+        run: python3 scripts/sync_social_meta.py --check
+
+  pdf-accessibility:
+    name: PDF Accessibility Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pypdf
+        run: python3 -m pip install --no-cache-dir pypdf
+
+      - name: Audit all repository PDFs
+        run: python3 scripts/check-pdf-accessibility.py

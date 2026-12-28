@@ -57,3 +57,14 @@ body.iw-transcript-page{margin:0;background:#0e0b08;color:#f3ece0;font:400 1rem/
 .iw-transcript-page .iw-speaker{font-weight:600;color:#d9b176;margin-right:4px}
 .iw-transcript-page .iw-transcript-note{font:400 .875rem/1.5 system-ui,-apple-system,sans-serif;color:#c8baa6;margin:0 0 16px}
 @media(max-width:700px){.iw-transcript>summary{padding:11px 16px}.iw-transcript-body{padding:14px 16px;max-height:17rem}}
+
+nav.iw-browse-loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:40px 0 8px;padding:20px 0;border-top:1px solid var(--line,#504538);border-bottom:0;font:400 var(--iw-type-ui,.875rem)/1.45 system-ui,-apple-system,sans-serif;text-transform:none;letter-spacing:normal;color:var(--muted,#c6c0b2)}
+body.design nav.iw-browse-loop{margin:36px 8% 12px}
+nav.iw-browse-loop .iw-loop-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+nav.iw-browse-loop .iw-loop-label{font:600 var(--iw-type-sm,.75rem)/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#c6c0b2)}
+nav.iw-browse-loop a{display:inline-flex;align-items:center;min-height:44px;min-width:24px;padding:6px 12px;border:1px solid var(--line,#504538);border-radius:4px;color:var(--gold,var(--amber,#e3b681));background:transparent;text-decoration:none;font:500 var(--iw-type-ui,.875rem)/1.35 system-ui,-apple-system,sans-serif;text-transform:none;letter-spacing:normal;box-shadow:none;white-space:normal;overflow-wrap:anywhere;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+nav.iw-browse-loop a:hover{border-color:var(--gold,var(--amber,#e3b681));color:var(--text,var(--ink,#f5ebdf));background:rgba(227,182,129,.08)}
+nav.iw-browse-loop a.iw-loop-primary{border-color:var(--gold,var(--amber,#e3b681));color:var(--text,var(--ink,#f5ebdf));background:rgba(227,182,129,.12)}
+nav.iw-browse-loop a.iw-loop-primary:hover{background:rgba(227,182,129,.22)}
+@media(max-width:520px){body.design nav.iw-browse-loop{margin:28px 7% 12px}nav.iw-browse-loop{margin:28px 0 8px;gap:10px 14px}}
+@media(prefers-reduced-motion:reduce){nav.iw-browse-loop a{transition:none}}
