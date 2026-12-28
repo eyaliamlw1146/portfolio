@@ -55,6 +55,13 @@ q('#ex-controls button:first-child').onclick=()=>show(i-1);
 q('#ex-controls button:last-child').onclick=()=>show(i+1);
 q('#ex-open').onclick=()=>{if(items[i].id==='magazine-archive'){location.assign('discourse.html');return}if(items[i].closest('#writing')){items[i].querySelector('a').click();return}const key=items[i].dataset.paper||items[i].querySelector('[data-paper]')?.dataset.paper;if(key&&window.paperOpen){window.paperOpen(key);return}items[i].tabIndex=-1;items[i].focus({preventScroll:true});items[i].scrollIntoView({block:'start'})};
 let x=0;panel.ontouchstart=e=>x=e.touches[0].clientX;panel.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>65)show(i-Math.sign(dx))};
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||panel.getBoundingClientRect().bottom<innerHeight*.45)return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||panel.getBoundingClientRect().bottom<innerHeight*.45)return;
+ if(window.iwViewerKeyboard?window.iwViewerKeyboard.isInputOrModifier(e):(e.altKey||e.ctrlKey||e.metaKey||Boolean(e.target instanceof Element&&e.target.closest('input,select,textarea,[contenteditable],audio,video'))))return;
+ const target=e.target;
+ if(target&&target!==document.body&&target!==document.documentElement&&!panel.contains(target))return;
+ if(e.key==='ArrowLeft')show(i-1);
+ if(e.key==='ArrowRight')show(i+1);
+});
 show(0);
 })();

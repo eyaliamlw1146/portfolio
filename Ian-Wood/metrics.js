@@ -17,7 +17,8 @@ function usDefault(){
  if(!regionPromise)regionPromise=fetch(endpoint.replace(/count$/,'region'),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>v==='US').catch(()=>false);
  return regionPromise;
 }
-addEventListener('storage',e=>{if(e.key===key||e.key===null)choice=e.newValue||'default'});
+let syncSettings;
+addEventListener('storage',e=>{if(e.key===key||e.key===null){choice=e.newValue||'default';syncSettings?.()}});
 async function count(event,once=false){
  if(!telemetryEnabled||gpc||choice==='off'||(once&&seen.has(event))||!endpoint.startsWith('https://'))return;
  if(choice!=='on'&&!(await usDefault()))return;
@@ -28,10 +29,17 @@ async function count(event,once=false){
 const settings=document.getElementById('iw-preferences');
 if(settings){
  const status=settings.querySelector('[role=status]');
- function update(){status.textContent=gpc?'Off by browser preference.':choice==='off'?'Off on this browser.':choice==='on'?'Enabled on this browser.':'Regional default. US statistics on, other regions off.'}
- settings.querySelectorAll('button[data-choice]').forEach(b=>{
+ const choiceButtons=[...settings.querySelectorAll('button[data-choice]')];
+ function syncChoices(){
+  const active=gpc?'off':choice;
+  if(window.iwA11y?.syncToggleGroup)window.iwA11y.syncToggleGroup(choiceButtons,b=>b.dataset.choice===active);
+  else choiceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===active)));
+ }
+ function update(){status.textContent=gpc?'Off by browser preference.':choice==='off'?'Off on this browser.':choice==='on'?'Enabled on this browser.':'Regional default. US statistics on, other regions off.';syncChoices()}
+ syncSettings=update;
+ choiceButtons.forEach(b=>{
   b.disabled=gpc;
-  b.onclick=()=>{choice=b.dataset.choice;try{localStorage.setItem(key,choice);update()}catch{status.textContent='Browser storage unavailable. This choice applies to this page only.'}if(choice==='on')count('view',true)}
+  b.onclick=()=>{choice=b.dataset.choice;try{localStorage.setItem(key,choice);update()}catch{syncChoices();status.textContent='Browser storage unavailable. This choice applies to this page only.'}if(choice==='on')count('view',true)}
  });update()
 }
 if(!telemetryEnabled||gpc)return;

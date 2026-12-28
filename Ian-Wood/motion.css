@@ -8,7 +8,7 @@
 .hero-copy,.hero-actions{transition:opacity .8s}
 .inside .hero-copy,.inside .hero-actions{opacity:0;pointer-events:none}
 #world{position:absolute;inset:0;z-index:2;isolation:isolate}
-#world:before{position:absolute;content:"";inset:0;background:radial-gradient(ellipse at 50% 52%,#57341b88,#100d0af5 60%,#0c0908);opacity:0;transition:opacity 1.9s}
+#world:before{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,#57341b88,#100d0af5 60%,#0c0908);opacity:0;transition:opacity 1.9s}
 .inside #world:before{opacity:1}
 #sky{position:absolute;inset:21% 0 13%;touch-action:pan-y;cursor:grab;perspective:1400px}
 #sky:active{cursor:grabbing}

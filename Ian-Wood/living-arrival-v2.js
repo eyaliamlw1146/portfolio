@@ -82,8 +82,9 @@ function draw(){
   dot.append(glide);$('edges').append(dot);glide.beginElement?.()
  }
 
- const e=links[selected];
+ const e=links[selected],allActive=field===null;
  for(const [k,b] of Object.entries(buttons)){b.setAttribute('aria-pressed',k===field);b.classList.toggle('lit',[e.a,e.b].includes(k))}
+ for(const id of ['all','hub']){const el=$(id);if(el)window.iwA11y?window.iwA11y.syncPressed(el,allActive):el.setAttribute('aria-pressed',String(allActive))}
  lines.forEach((l,j)=>l.setAttribute('class','edge'+(selected===j?' on':field&&related(field).includes(j)?' near':'')));
  for(const b of $('choices').children)b.setAttribute('aria-pressed',+b.dataset.i===selected);
  $('pair').textContent=name(field||e.a)+'  ×  '+name(other(e,field||e.a));$('title').textContent=e.title;$('note').textContent=e.note;$('sources').replaceChildren();
