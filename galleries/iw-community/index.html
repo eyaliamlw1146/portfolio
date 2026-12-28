@@ -24,7 +24,8 @@
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
   <style>
-    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:2rem}
+    *{box-sizing:border-box}
+    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:clamp(1.25rem,4vw,2rem)}
     a{color:#79c0ff}
     h1{text-wrap:balance}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
@@ -35,6 +36,14 @@
     .card-caption,figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}
     .doc-card a{margin-top:0;min-height:24px}
     .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:#8b949e}
+    .gallery-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #30363d}
+    .gallery-loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem}
+    .gallery-loop-group{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;list-style:none;margin:0;padding:0}
+    .gallery-loop-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8b949e}
+    .gallery-loop a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid #30363d;border-radius:6px;background:#161b22;color:#79c0ff;text-decoration:none;font-size:.875rem;font-weight:500}
+    .gallery-loop a:hover{border-color:#79c0ff;background:#1f2733;color:#e6edf3}
+    .gallery-loop a.gallery-loop-primary{border-color:#58a6ff;color:#e6edf3;background:#1c2a3a}
+    .gallery-loop a.gallery-loop-primary:hover{background:#243850}
   </style>
   <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">
 </head>
@@ -54,5 +63,17 @@
     <figure><a class="card-link" href="iw-oblique-media-logo.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/af851bf8eb952ce9.png" alt="Brand logotype for IW Oblique Media featuring angled typographic styling" decoding="async"><span class="card-caption">IW Oblique Media Logo</span></a></figure>
   </div>
   </main>
+  <footer class="gallery-footer">
+    <nav class="gallery-loop" aria-label="Continue exploring">
+      <ul class="gallery-loop-group">
+        <li class="gallery-loop-label">Next / Related</li>
+        <li><a class="gallery-loop-primary" href="../st-andre/index.html">Next gallery: St. André Bessette &rarr;</a></li>
+      </ul>
+      <ul class="gallery-loop-group">
+        <li><a href="../../Ian-Wood/work.html">&larr; Back to Work</a></li>
+        <li><a href="../../Ian-Wood/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
 </body>
 </html>

@@ -28,8 +28,21 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 - Windows of Hope Services is intentionally omitted from this repository.
 
 ## Maintenance & Verification
-Before publishing updates, run the zero-dependency reference check script to confirm there are no broken local asset links or unreferenced CSS, JS, or JSON files:
+Before publishing updates, run the repository verification suite (also enforced automatically on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
 
 ```bash
+# Zero-dependency standard-library checks
 python3 scripts/check-references.py
+python3 scripts/check-image-budgets.py
+python3 scripts/sync_social_meta.py --check
+
+# PDF accessibility structure and metadata audit (requires pypdf)
+python3 scripts/check-pdf-accessibility.py
+```
+
+When updating the curated gallery manifest, regenerate the static gallery pages and verify metadata sync:
+
+```bash
+python3 scripts/build-galleries.py
+python3 scripts/build-galleries.py --check
 ```

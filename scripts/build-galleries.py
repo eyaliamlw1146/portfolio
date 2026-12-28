@@ -132,14 +132,44 @@ def render_item(item: dict) -> str:
     )
 
 
+SITE_NAME = "Ian Alen Wood | Portfolio"
+DEFAULT_SOCIAL_CARD_URL = "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg"
+DEFAULT_SOCIAL_CARD_ALT = (
+    "Portrait of Ian Alen Wood against a dark studio background — "
+    "Nonprofit Leadership, Communications, Design & Technology"
+)
+
+GALLERY_LABELS = {
+    "dei-ecosystem": "Dominican Ecclesial Institute",
+    "iw-homesource": "IW HomeSource",
+    "iw-community": "IW Home Community",
+    "st-andre": "St. André Bessette",
+    "greeting-cards": "Standalone Greetings",
+}
+
+GALLERY_NEXT = {
+    "dei-ecosystem": "iw-homesource",
+    "iw-homesource": "iw-community",
+    "iw-community": "st-andre",
+    "st-andre": "greeting-cards",
+    "greeting-cards": "dei-ecosystem",
+}
+
+
 def render_gallery_html(gallery: dict) -> str:
+    slug = gallery["slug"]
     title = html.escape(gallery["title"])
     description = html.escape(gallery["description"], quote=True)
     canonical = html.escape(gallery["canonical"], quote=True)
-    og_image = html.escape(gallery["og_image"], quote=True)
+    social_card_url = html.escape(DEFAULT_SOCIAL_CARD_URL, quote=True)
+    social_card_alt = html.escape(DEFAULT_SOCIAL_CARD_ALT, quote=True)
+    site_name = html.escape(SITE_NAME, quote=True)
     heading_html = gallery["heading_html"]
     items = gallery["items"]
     count = len(items)
+
+    next_slug = GALLERY_NEXT.get(slug, "dei-ecosystem")
+    next_label = html.escape(GALLERY_LABELS.get(next_slug, next_slug))
 
     intro_text = gallery.get("intro_text")
     if intro_text:
@@ -156,21 +186,28 @@ def render_gallery_html(gallery: dict) -> str:
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"  <title>{title}</title>\n"
-        '  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">\n'
-        '  <link rel="icon" href="../../favicon.ico" sizes="any">\n'
-        '  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">\n'
         f'  <meta name="description" content="{description}">\n'
         f'  <link rel="canonical" href="{canonical}">\n'
         '  <meta property="og:type" content="website">\n'
+        f'  <meta property="og:site_name" content="{site_name}">\n'
         f'  <meta property="og:title" content="{title}">\n'
         f'  <meta property="og:description" content="{description}">\n'
         f'  <meta property="og:url" content="{canonical}">\n'
-        f'  <meta property="og:image" content="{og_image}">\n'
+        f'  <meta property="og:image" content="{social_card_url}">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        f'  <meta property="og:image:alt" content="{social_card_alt}">\n'
         '  <meta name="twitter:card" content="summary_large_image">\n'
         f'  <meta name="twitter:title" content="{title}">\n'
         f'  <meta name="twitter:description" content="{description}">\n'
+        f'  <meta name="twitter:image" content="{social_card_url}">\n'
+        f'  <meta name="twitter:image:alt" content="{social_card_alt}">\n'
+        '  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">\n'
+        '  <link rel="icon" href="../../favicon.ico" sizes="any">\n'
+        '  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">\n'
         "  <style>\n"
-        "    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:2rem}\n"
+        "    *{box-sizing:border-box}\n"
+        "    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:clamp(1.25rem,4vw,2rem)}\n"
         "    a{color:#79c0ff}\n"
         "    h1{text-wrap:balance}\n"
         "    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}\n"
@@ -181,6 +218,14 @@ def render_gallery_html(gallery: dict) -> str:
         "    .card-caption,figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}\n"
         "    .doc-card a{margin-top:0;min-height:24px}\n"
         "    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:#8b949e}\n"
+        "    .gallery-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #30363d}\n"
+        "    .gallery-loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem}\n"
+        "    .gallery-loop-group{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;list-style:none;margin:0;padding:0}\n"
+        "    .gallery-loop-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8b949e}\n"
+        "    .gallery-loop a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid #30363d;border-radius:6px;background:#161b22;color:#79c0ff;text-decoration:none;font-size:.875rem;font-weight:500}\n"
+        "    .gallery-loop a:hover{border-color:#79c0ff;background:#1f2733;color:#e6edf3}\n"
+        "    .gallery-loop a.gallery-loop-primary{border-color:#58a6ff;color:#e6edf3;background:#1c2a3a}\n"
+        "    .gallery-loop a.gallery-loop-primary:hover{background:#243850}\n"
         "  </style>\n"
         '  <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">\n'
         "</head>\n"
@@ -194,6 +239,18 @@ def render_gallery_html(gallery: dict) -> str:
         f"{rendered_items}\n"
         "  </div>\n"
         "  </main>\n"
+        '  <footer class="gallery-footer">\n'
+        '    <nav class="gallery-loop" aria-label="Continue exploring">\n'
+        '      <ul class="gallery-loop-group">\n'
+        '        <li class="gallery-loop-label">Next / Related</li>\n'
+        f'        <li><a class="gallery-loop-primary" href="../{next_slug}/index.html">Next gallery: {next_label} &rarr;</a></li>\n'
+        '      </ul>\n'
+        '      <ul class="gallery-loop-group">\n'
+        '        <li><a href="../../Ian-Wood/work.html">&larr; Back to Work</a></li>\n'
+        '        <li><a href="../../Ian-Wood/contact.html">Contact</a></li>\n'
+        '      </ul>\n'
+        "    </nav>\n"
+        "  </footer>\n"
         "</body>\n"
         "</html>\n"
     )
