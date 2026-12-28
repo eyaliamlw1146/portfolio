@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate WCAG 2.2 Level A PDF accessibility structure and metadata across the repository.
+"""Audit PDF tag structure and descriptive metadata across the repository (not PDF/UA certification).
 
 Checks every *.pdf file in the repository for:
   - /StructTreeRoot (non-empty structure tree)       [WCAG 1.3.1 / PDF3]
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 from pypdf import PdfReader
-from pypdf.generic import BooleanObject, DictionaryObject, IndirectObject
+from pypdf.generic import ArrayObject, BooleanObject, DictionaryObject, IndirectObject, NullObject
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
 
@@ -64,7 +64,52 @@ def _extract_title(reader: PdfReader) -> str:
     return ""
 
 
-def audit_pdf(pdf_path: Path) -> list[str]:
+def _boolean_true(value: object) -> bool:
+    value = _deref(value)
+    if isinstance(value, BooleanObject):
+        return value.value is True
+    return value is True
+
+
+def _structure_review(struct_root: DictionaryObject) -> list[str]:
+    """Flag semantic concerns for human review without claiming PDF/UA conformance."""
+    notes = []
+    stack = [struct_root.get("/K")]
+    visited = set()
+    roles = 0
+    figures_without_alternative = 0
+    role_map = _deref(struct_root.get("/RoleMap"))
+    while stack:
+        raw = stack.pop()
+        try:
+            element = _deref(raw)
+        except Exception:
+            notes.append("unreadable structure child")
+            continue
+        if isinstance(element, (list, ArrayObject)):
+            stack.extend(element)
+        elif isinstance(element, DictionaryObject):
+            key = id(element)
+            if key in visited:
+                continue
+            visited.add(key)
+            role = str(_deref(element.get("/S", "")))
+            if role and isinstance(role_map, DictionaryObject):
+                role = str(_deref(role_map.get(role, role)))
+            if role:
+                roles += 1
+            if role == "/Figure" and not any(str(_deref(element.get(key, ""))).strip() for key in ("/Alt", "/ActualText")):
+                figures_without_alternative += 1
+            if "/K" in element:
+                stack.append(element["/K"])
+    if not roles:
+        notes.append("no semantic structure roles detected")
+    if figures_without_alternative:
+        notes.append(f"{figures_without_alternative} Figure tag(s) lack explicit /Alt or /ActualText")
+    return notes
+
+
+def audit_pdf(pdf_path: Path, review: list[str] | None = None) -> list[str]:
     errors: list[str] = []
     try:
         reader = PdfReader(str(pdf_path))
@@ -79,15 +124,19 @@ def audit_pdf(pdf_path: Path) -> list[str]:
     struct_root = _deref(root.get("/StructTreeRoot"))
     if not isinstance(struct_root, DictionaryObject):
         errors.append("missing /StructTreeRoot (untagged PDF)")
-    elif "/K" not in struct_root:
-        errors.append("/StructTreeRoot has no /K structure children")
+    else:
+        children = _deref(struct_root.get("/K"))
+        if children is None or isinstance(children, NullObject) or (isinstance(children, (list, ArrayObject)) and not children):
+            errors.append("/StructTreeRoot has no non-empty /K structure children")
+        elif review is not None:
+            review.extend(_structure_review(struct_root))
 
     # 2. /MarkInfo << /Marked true >>
     mark_info = _deref(root.get("/MarkInfo"))
     marked = False
     if isinstance(mark_info, DictionaryObject):
         val = _deref(mark_info.get("/Marked"))
-        marked = bool(val) if isinstance(val, (bool, BooleanObject)) else False
+        marked = _boolean_true(val)
     if not marked:
         errors.append("missing /MarkInfo with /Marked true")
 
@@ -114,7 +163,7 @@ def audit_pdf(pdf_path: Path) -> list[str]:
     display_doc_title = False
     if isinstance(vp, DictionaryObject):
         val = _deref(vp.get("/DisplayDocTitle"))
-        display_doc_title = bool(val) if isinstance(val, (bool, BooleanObject)) else False
+        display_doc_title = _boolean_true(val)
     if not display_doc_title:
         errors.append("missing /ViewerPreferences with /DisplayDocTitle true")
 
@@ -130,13 +179,21 @@ def check_repository(repo_root: Path) -> int:
                 pdf_files.append(Path(dirpath) / filename)
 
     failures: list[tuple[str, list[str]]] = []
+    semantic_review: list[tuple[str, list[str]]] = []
     for pdf_path in pdf_files:
         rel = pdf_path.relative_to(repo_root).as_posix()
-        errs = audit_pdf(pdf_path)
+        notes: list[str] = []
+        errs = audit_pdf(pdf_path, notes)
+        if notes:
+            semantic_review.append((rel, notes))
         if errs:
             failures.append((rel, errs))
 
     print(f"Audited {len(pdf_files)} PDF file(s) in {repo_root}.")
+    print(f"Semantic review flags: {len(semantic_review)} file(s).")
+    for path, notes in semantic_review:
+        print(f"REVIEW: {path}: {'; '.join(notes)}")
+    print("Human review of reading order, meaningful alternatives, heading/table semantics and source fidelity remains required.")
     if failures:
         print(f"\nFAIL: {len(failures)} PDF file(s) failed accessibility checks:", file=sys.stderr)
         for rel, errs in failures:
