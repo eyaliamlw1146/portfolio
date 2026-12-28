@@ -1,0 +1,36 @@
+name: PDF Accessibility Check
+
+on:
+  push:
+    paths:
+      - "**/*.pdf"
+      - "scripts/check-pdf-accessibility.py"
+      - "scripts/build-resume.py"
+      - "scripts/resume-template.html"
+      - ".github/workflows/pdf-accessibility.yml"
+  pull_request:
+    paths:
+      - "**/*.pdf"
+      - "scripts/check-pdf-accessibility.py"
+      - "scripts/build-resume.py"
+      - "scripts/resume-template.html"
+      - ".github/workflows/pdf-accessibility.yml"
+  workflow_dispatch:
+
+jobs:
+  pdf-accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pypdf
+        run: python3 -m pip install --no-cache-dir pypdf
+
+      - name: Audit all repository PDFs
+        run: python3 scripts/check-pdf-accessibility.py
