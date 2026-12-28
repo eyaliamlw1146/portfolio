@@ -37,8 +37,17 @@ function open(w){
  if(w.kind==='film'){
  const video=el(stage,'video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=imgPath(w.id);video.setAttribute('aria-label',w.title);
  video.src=w.id==='1500'?'../galleries/dei-ecosystem/open-door-rosary-mission.mp4':'collection/'+w.id+'.mp4';
+ if(w.captions){const track=el(video,'track');track.kind='captions';track.srclang='en';track.label='English';track.src=w.captions;}
  if(w.visualSummary){const description=el(extra,'p','Visual summary: '+w.visualSummary,'film-summary');description.id='film-visual-summary';video.setAttribute('aria-describedby',description.id);}
- video.play().catch(()=>{});
+ if(w.transcript){
+  const details=el(extra,'details','','film-transcript');
+  el(details,'summary','Descriptive transcript');
+  const body=el(details,'div','','transcript-body');
+  if(w.transcript.audio){const row=el(body,'p');el(row,'strong','Audio: ');row.append(document.createTextNode(w.transcript.audio));}
+  if(w.transcript.visual){const row=el(body,'p');el(row,'strong','Visuals: ');row.append(document.createTextNode(w.transcript.visual));}
+  if(w.transcript.onScreenText){const row=el(body,'p');el(row,'strong','On-screen text: ');row.append(document.createTextNode(w.transcript.onScreenText));}
+ }
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)video.play().catch(()=>{});
  }else{
  const img=el(stage,'img'),many=w.pages.length>1;
  const prev=many&&el(extra,'button','← Page'),zoom=el(extra,'a','Full size ↗'),next=many&&el(extra,'button','Page →');
@@ -60,6 +69,6 @@ function open(w){
 function step(d){open(list[(list.indexOf(current)+d+list.length)%list.length])}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dialog.close();
 dialog.onclose=()=>{stage.replaceChildren();extra.replaceChildren();if(location.hash.includes('/'))history.replaceState(null,'','#'+group);$('#piece-'+current.id)?.focus({preventScroll:true})};
-dialog.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if(current.pages.length>1)extra.querySelectorAll('button')[d<0?0:1].click();else step(d)}};
+dialog.onkeydown=e=>{if(e.target.closest('video,details,summary,.transcript-body'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if(current.kind!=='film'&&current.pages.length>1)extra.querySelectorAll('button')[d<0?0:1].click();else step(d)}};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});render()
 })();
