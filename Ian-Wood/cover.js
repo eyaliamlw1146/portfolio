@@ -2,15 +2,18 @@
  const book=document.querySelector('#iw-book'),view=book.querySelector('.iw-view'),zoom=book.querySelector('#iw-magnify'),front=view.querySelector('img');
  const flip=document.createElement('button');flip.type='button';flip.id='iw-turn';zoom.before(flip);
  const binding=document.createElement('div');binding.className='iw-binding';view.append(binding);binding.append(front);
- const rear=new Image();rear.src='media/savories-back.png';rear.alt='Savories & Sweets back cover. Edited by Ian A. Wood. Cover design by Ian A. Wood. ISBN 978-164316218-8.';binding.append(rear);
+ const rearSrc='media/savories-back.png';
+ const rear=new Image();rear.alt='Savories & Sweets back cover. Edited by Ian A. Wood. Cover design by Ian A. Wood. ISBN 978-164316218-8.';binding.append(rear);
  function size(large){view.classList.toggle('iw-large',large);view.scrollTo(0,0);zoom.textContent=large?'Fit cover':'Zoom +';zoom.setAttribute('aria-pressed',String(large))}
  function turn(back){
+  if(back&&!rear.getAttribute('src'))rear.src=rearSrc;
+  if(!back&&!front.getAttribute('src')&&front.dataset.src)front.src=front.dataset.src;
   size(false);binding.classList.toggle('reverse-book',back);
   flip.textContent=back?'Front cover ↶':'Back cover ↷';
   front.setAttribute('aria-hidden',String(back));rear.setAttribute('aria-hidden',String(!back));
   book.setAttribute('aria-label','Savories & Sweets · '+(back?'Back cover':'Front cover'));
  }
- function open(back=false){turn(back);book.showModal();flip.focus()}
+ function open(back=false){if(!front.getAttribute('src')&&front.dataset.src)front.src=front.dataset.src;turn(back);book.showModal();flip.focus()}
  document.addEventListener('click',e=>{if(e.target.closest('.iw-cover'))open()});
  book.querySelector('#iw-dismiss').onclick=()=>book.close();
  zoom.onclick=()=>size(!view.classList.contains('iw-large'));

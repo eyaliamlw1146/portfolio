@@ -9,6 +9,7 @@ const groups={
 };
 let list=[],current,page=0,group;
 const imgPath=k=>k.startsWith('../galleries/')?k:'collection/'+k+'.webp';
+const thumbPath=w=>'collection/thumbs/'+w.id+'.webp';
 function el(parent,tag,text,cls){const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
 function render(){
  const [key,id]=location.hash.slice(1).split('/');
@@ -22,7 +23,7 @@ function render(){
  el(heading,'small',String(rows.length).padStart(2,'0'));
  for(const w of rows){
  const b=el(tiles,'button','','tile '+w.kind),frame=el(b,'span','','frame'),img=el(frame,'img');
- img.alt='';img.loading='lazy';img.src=imgPath(w.pages[0]);b.id='piece-'+w.id;
+ img.alt='';img.loading='lazy';img.decoding='async';img.src=thumbPath(w);b.id='piece-'+w.id;
  el(frame,'b',w.time?'▶  '+w.time:w.kind==='card'?'Open card':w.kind==='fold'?'Unfold':w.pages.length>1?w.pages.length+' pages':'Enlarge');
  el(b,'strong',w.title);b.onclick=()=>open(w);
  }}
