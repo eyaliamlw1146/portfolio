@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IW monogram">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="24%" r="78%">
+      <stop offset="0%" stop-color="#2a1f17"/>
+      <stop offset="100%" stop-color="#100e0c"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#e5b67f" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="31" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="31" fill="#f4eadb" letter-spacing="-2.5"><tspan font-style="italic" fill="#e5b67f">I</tspan><tspan>W</tspan></text>
+</svg>
