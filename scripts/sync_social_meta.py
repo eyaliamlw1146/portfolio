@@ -9,11 +9,13 @@ Uses only the Python standard library for --write and --check so CI can run with
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
 import re
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,6 +23,9 @@ from urllib.parse import unquote, urlsplit
 
 SITE_BASE_URL = "https://eyaliamlw1146.github.io/portfolio/"
 SITE_NAME = "Ian Alen Wood | Portfolio"
+SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+MAX_TITLE_LENGTH = 65
+DATE_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SKIP_DIRS = {".git", "scripts", "__pycache__", "node_modules"}
 
 SOCIAL_DIR_REL = "Ian-Wood/media/social"
@@ -110,6 +115,7 @@ class HeadParser(HTMLParser):
         self.title_chunks: list[str] = []
         self._in_title = False
         self.has_main = False
+        self.has_apple_touch_icon = False
         self.canonical = ""
         self.refresh_content = ""
         self.metas: dict[str, str] = {}
@@ -121,8 +127,12 @@ class HeadParser(HTMLParser):
             self._in_title = True
         elif t == "main":
             self.has_main = True
-        elif t == "link" and d.get("rel", "").lower() == "canonical":
-            self.canonical = d.get("href", "").strip()
+        elif t == "link":
+            rel_tokens = d.get("rel", "").lower().split()
+            if "canonical" in rel_tokens:
+                self.canonical = d.get("href", "").strip()
+            if "apple-touch-icon" in rel_tokens and d.get("href", "").strip():
+                self.has_apple_touch_icon = True
         elif t == "meta":
             if d.get("http-equiv", "").lower() == "refresh":
                 self.refresh_content = d.get("content", "").strip()
@@ -268,9 +278,17 @@ def detect_redirect_target(
     return (resolved, raw_url)
 
 
+def normalize_canonical_url(url: str) -> str:
+    if url.startswith(SITE_BASE_URL) and url.endswith("/index.html"):
+        return url[: -len("index.html")]
+    return url
+
+
 def default_canonical_for(rel_path: str) -> str:
-    if rel_path == "Ian-Wood/index.html":
-        return f"{SITE_BASE_URL}Ian-Wood/"
+    if rel_path == "index.html":
+        return SITE_BASE_URL
+    if rel_path.endswith("/index.html"):
+        return f"{SITE_BASE_URL}{rel_path[:-len('index.html')]}"
     return f"{SITE_BASE_URL}{rel_path}"
 
 
@@ -281,7 +299,7 @@ def select_card_for(rel_path: str) -> tuple[str, str]:
 
 
 def build_content_meta(rel_path: str, parsed: HeadParser) -> PageMeta:
-    canonical = parsed.canonical
+    canonical = normalize_canonical_url(parsed.canonical)
     if not canonical.startswith(SITE_BASE_URL):
         canonical = default_canonical_for(rel_path)
 
@@ -594,6 +612,8 @@ def check_page_compliance(
 
     if not parser.canonical.startswith(SITE_BASE_URL):
         errors.append(f"{rel}: canonical must be absolute under {SITE_BASE_URL}, got {parser.canonical!r}")
+    elif parser.canonical.endswith("/index.html"):
+        errors.append(f"{rel}: canonical must use trailing slash instead of /index.html: {parser.canonical!r}")
 
     if is_redirect:
         if not parser.refresh_content:
@@ -601,6 +621,13 @@ def check_page_compliance(
         if parser.canonical != expected_meta.canonical:
             errors.append(
                 f"{rel}: redirect canonical {parser.canonical!r} != target {expected_meta.canonical!r}"
+            )
+    else:
+        if not parser.has_apple_touch_icon:
+            errors.append(f"{rel}: missing <link rel='apple-touch-icon'>")
+        if len(parser.title) > MAX_TITLE_LENGTH:
+            errors.append(
+                f"{rel}: <title> length {len(parser.title)} exceeds {MAX_TITLE_LENGTH} chars: {parser.title!r}"
             )
 
     for key in REQUIRED_OG_KEYS + REQUIRED_TWITTER_KEYS:
@@ -623,6 +650,83 @@ def check_page_compliance(
         errors.append(f"{rel}: og:image:height != {CARD_HEIGHT}")
     if parser.metas.get("twitter:card") != "summary_large_image":
         errors.append(f"{rel}: twitter:card != 'summary_large_image'")
+
+
+def is_noindex_page(parsed: HeadParser) -> bool:
+    robots = parsed.metas.get("robots", "").lower()
+    tokens = {tok.strip() for tok in re.split(r"[,\s]+", robots) if tok.strip()}
+    return "noindex" in tokens
+
+
+def validate_sitemap(
+    repo_root: Path,
+    html_files: list[str],
+    parsed_map: dict[str, HeadParser],
+    final_redirects: dict[str, tuple[str, str]],
+    meta_map: dict[str, PageMeta],
+    errors: list[str],
+) -> int:
+    """Validate sitemap.xml URL parity and YYYY-MM-DD <lastmod> format (shallow-clone-safe)."""
+    sitemap_path = repo_root / "sitemap.xml"
+    if not sitemap_path.is_file():
+        errors.append("Missing sitemap.xml at repository root")
+        return 0
+
+    try:
+        tree = ET.parse(sitemap_path)
+    except ET.ParseError as exc:
+        errors.append(f"sitemap.xml: XML parse error: {exc}")
+        return 0
+
+    root_el = tree.getroot()
+    sitemap_urls: list[str] = []
+    seen_urls: set[str] = set()
+
+    for idx, url_el in enumerate(root_el.findall("sm:url", SITEMAP_NS), start=1):
+        loc_el = url_el.find("sm:loc", SITEMAP_NS)
+        lastmod_el = url_el.find("sm:lastmod", SITEMAP_NS)
+        loc = (loc_el.text or "").strip() if loc_el is not None else ""
+        lastmod = (lastmod_el.text or "").strip() if lastmod_el is not None else ""
+
+        if not loc:
+            errors.append(f"sitemap.xml: entry #{idx} missing <loc>")
+            continue
+        if not loc.startswith(SITE_BASE_URL):
+            errors.append(f"sitemap.xml: <loc> outside site base URL: {loc!r}")
+        if loc.endswith("/index.html"):
+            errors.append(f"sitemap.xml: <loc> must use trailing slash instead of /index.html: {loc!r}")
+        if loc in seen_urls:
+            errors.append(f"sitemap.xml: duplicate <loc>: {loc!r}")
+        seen_urls.add(loc)
+        sitemap_urls.append(loc)
+
+        if not DATE_ISO_RE.match(lastmod):
+            errors.append(f"sitemap.xml: <lastmod> for {loc} must be YYYY-MM-DD, got {lastmod!r}")
+        else:
+            try:
+                datetime.date.fromisoformat(lastmod)
+            except ValueError:
+                errors.append(f"sitemap.xml: invalid calendar date in <lastmod> for {loc}: {lastmod!r}")
+
+    expected_urls: set[str] = set()
+    for rel in html_files:
+        if rel in final_redirects or rel not in meta_map:
+            continue
+        if is_noindex_page(parsed_map[rel]):
+            continue
+        self_canonical = default_canonical_for(rel)
+        if meta_map[rel].canonical != self_canonical:
+            continue
+        expected_urls.add(self_canonical)
+
+    missing = sorted(expected_urls - seen_urls)
+    extra = sorted(seen_urls - expected_urls)
+    for url in missing:
+        errors.append(f"sitemap.xml: missing indexable self-canonical page {url}")
+    for url in extra:
+        errors.append(f"sitemap.xml: unexpected non-indexable or non-canonical URL {url}")
+
+    return len(sitemap_urls)
 
 
 def run_sync(repo_root: Path, *, write: bool) -> int:
@@ -674,6 +778,10 @@ def run_sync(repo_root: Path, *, write: bool) -> int:
                 errors,
             )
 
+    sitemap_count = validate_sitemap(
+        repo_root, html_files, parsed_map, final_redirects, meta_map, errors
+    )
+
     content_count = len(html_files) - len(final_redirects)
     if write:
         if errors:
@@ -683,7 +791,8 @@ def run_sync(repo_root: Path, *, write: bool) -> int:
             return 1
         print(
             f"SYNCED: Updated {len(changed_files)} of {len(html_files)} HTML files "
-            f"({content_count} content pages, {len(final_redirects)} redirect stubs)."
+            f"({content_count} content pages, {len(final_redirects)} redirect stubs; "
+            f"{sitemap_count} sitemap URLs verified)."
         )
         return 0
 
@@ -703,7 +812,8 @@ def run_sync(repo_root: Path, *, write: bool) -> int:
 
     print(
         f"PASS: Verified {len(html_files)} HTML files ({content_count} content pages, "
-        f"{len(final_redirects)} redirect stubs) and {len(valid_card_urls)} 1200x630 JPEG social cards."
+        f"{len(final_redirects)} redirect stubs), {sitemap_count} sitemap URLs, "
+        f"and {len(valid_card_urls)} 1200x630 JPEG social cards."
     )
     return 0
 
