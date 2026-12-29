@@ -40,6 +40,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.anchors = []
         self.active = []
+        self.audios = []
         self.external = set()
         self.in_style = False
         self.style_chunks = []
@@ -65,6 +66,12 @@ class Page(HTMLParser):
         for key in keys:
             if a.get(key):
                 self.active.append((self.getpos()[0], tag, a[key].strip()))
+        if tag == "audio":
+            self.audios.append((
+                self.getpos()[0],
+                (a.get("preload") or "").strip().lower(),
+                a.get("id") or a.get("src") or "<audio>",
+            ))
         if tag in {"img", "source"} and a.get("srcset"):
             # Data-URI candidates contain commas and are not external HTTP loads.
             if not a["srcset"].lstrip().startswith("data:"):
@@ -166,6 +173,11 @@ def audit(root):
                 errors.append(f"{src}:{line}: insecure HTTP {tag} resource {url!r}")
             if parts.scheme in {"http", "https"} and parts.netloc != urlsplit(ORIGIN).netloc:
                 active_origins.add(parts.netloc)
+        for line, preload, ident in page.audios:
+            if preload != "none":
+                errors.append(
+                    f"{src}:{line}: <audio> {ident!r} has preload={preload!r}; expected 'none' to prevent cold-load transfer"
+                )
     css_count = 0
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)

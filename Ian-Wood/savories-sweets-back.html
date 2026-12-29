@@ -23,14 +23,14 @@ nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,50
 <a class="iw-skip" href="#iw-main-content">Skip to main content</a><nav aria-label="Portfolio navigation"><a href="editorial.html#cookbook">Editorial</a><button id="turn">Front cover ↶</button><button id="zoom" aria-pressed="false">Zoom +</button></nav>
 <main id="iw-main-content" tabindex="-1">
 <h1>Savories &amp; Sweets</h1>
-<img id="cover" src="media/savories-back.png" alt="Savories and Sweets back cover, edited and designed by Ian A. Wood">
+<img id="cover" src="media/savories-back.webp" alt="Savories and Sweets back cover, edited and designed by Ian A. Wood">
 <p aria-live="polite"><span id="side">Back cover</span> · Cover design by Ian A. Wood</p>
 </main>
 <script>
 const image=document.querySelector('#cover'),turn=document.querySelector('#turn'),zoom=document.querySelector('#zoom'),side=document.querySelector('#side');
 let back=true;
 function size(big){image.classList.toggle('big',big);zoom.textContent=big?'Fit cover':'Zoom +';zoom.setAttribute('aria-pressed',String(big));window.scrollTo(0,0)}
-function show(b){back=b;size(false);image.src=b?'media/savories-back.png':'media/savories-sweets.png';side.textContent=b?'Back cover':'Front cover';image.alt='Savories and Sweets '+side.textContent;turn.textContent=b?'Front cover ↶':'Back cover ↷';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{transform:'perspective(1600px) rotateY(85deg)'},{transform:'none'}],{duration:420})}
+function show(b){back=b;size(false);image.src=b?'media/savories-back.webp':'media/savories-sweets.png';side.textContent=b?'Back cover':'Front cover';image.alt='Savories and Sweets '+side.textContent;turn.textContent=b?'Front cover ↶':'Back cover ↷';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{transform:'perspective(1600px) rotateY(85deg)'},{transform:'none'}],{duration:420})}
 turn.onclick=()=>show(!back);image.onclick=zoom.onclick=()=>size(!image.classList.contains('big'));
 document.addEventListener('keydown',e=>{if(!e.target.closest('input,textarea,select,button,[contenteditable]')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))show(e.key==='ArrowRight')});
 </script></body></html>
