@@ -26,6 +26,9 @@ ACTIVE = {
 CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+?)['\"]?\s*\)", re.I)
 CSS_IMPORT = re.compile(r"@import\s+['\"]([^'\"]+)['\"]", re.I)
+DISALLOWED_HEADER_ROLES = {
+    "navigation", "main", "complementary", "contentinfo", "search", "region", "form",
+}
 
 
 def css_urls(text):
@@ -41,6 +44,7 @@ class Page(HTMLParser):
         self.anchors = []
         self.active = []
         self.audios = []
+        self.header_roles = []
         self.external = set()
         self.in_style = False
         self.style_chunks = []
@@ -66,6 +70,10 @@ class Page(HTMLParser):
         for key in keys:
             if a.get(key):
                 self.active.append((self.getpos()[0], tag, a[key].strip()))
+        if tag == "header" and a.get("role"):
+            for role in a["role"].lower().split():
+                if role in DISALLOWED_HEADER_ROLES:
+                    self.header_roles.append((self.getpos()[0], role))
         if tag == "audio":
             self.audios.append((
                 self.getpos()[0],
@@ -178,6 +186,10 @@ def audit(root):
                 errors.append(
                     f"{src}:{line}: <audio> {ident!r} has preload={preload!r}; expected 'none' to prevent cold-load transfer"
                 )
+        for line, role in page.header_roles:
+            errors.append(
+                f"{src}:{line}: <header> has disallowed landmark role={role!r}; nest a landmark element inside <header> instead"
+            )
     css_count = 0
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)
