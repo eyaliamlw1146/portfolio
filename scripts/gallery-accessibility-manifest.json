@@ -1230,7 +1230,12 @@
           "type": "video",
           "src": "open-door-rosary-mission.mp4",
           "title": "Open Door Rosary Mission (Video)",
-          "alt": "Open Door Rosary Mission promotional video"
+          "alt": "Open Door Rosary Mission promotional video",
+          "transcript": {
+            "audio": "Video-only clip with no audio track.",
+            "visual": "A static close-up photograph shows hands gently holding a dark beaded rosary with a silver crucifix against a dark background, accompanied by white event announcement typography along the left and bottom edges.",
+            "onScreenText": "Open Door Rosary Mission; Beginning Thursday, March 20, 11 - 11:30 am; Continuing Every Thursday"
+          }
         },
         {
           "type": "image",

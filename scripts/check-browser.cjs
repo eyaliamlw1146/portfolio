@@ -90,6 +90,8 @@ async function run() {
       ['galleries/greeting-cards/index.html',1440,900],
       ['Ian-Wood/collection.html#dei',390,844],
       ['Ian-Wood/discourse.html#jan18',390,844],
+      ['Ian-Wood/discourse.html#apr18',390,844],
+      ['Ian-Wood/scholarship-accessible.html',320,640],
     ];
     for(const [file,width,height] of cases){
       errors=[];bad=[];blocked=0;audioBytes=0;audioReqs.clear();

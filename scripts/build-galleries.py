@@ -101,6 +101,16 @@ def validate_manifest(repo_root: Path, manifest: dict) -> list[str]:
                     )
             elif item_type == "video":
                 validate_text_field(slug, src, "alt", alt, errors)
+                transcript = item.get("transcript")
+                if not isinstance(transcript, dict):
+                    errors.append(f"{slug}/{src}: video item must include a 'transcript' object")
+                else:
+                    validate_text_field(slug, src, "transcript.visual", transcript.get("visual", ""), errors)
+                    for opt_field in ("audio", "onScreenText"):
+                        if opt_field in transcript and transcript[opt_field] is not None:
+                            validate_text_field(
+                                slug, src, f"transcript.{opt_field}", transcript[opt_field], errors
+                            )
 
     return errors
 
@@ -120,10 +130,32 @@ def render_item(item: dict) -> str:
         )
     if item_type == "video":
         aria_label = html.escape(item["alt"], quote=True)
+        transcript = item.get("transcript") or {}
+        parts: list[str] = []
+        audio_note = (transcript.get("audio") or "").strip()
+        visual_desc = (transcript.get("visual") or "").strip()
+        on_screen = (transcript.get("onScreenText") or "").strip()
+        if audio_note:
+            parts.append(f'<p class="iw-transcript-note"><strong>Audio:</strong> {html.escape(audio_note)}</p>')
+        if visual_desc:
+            parts.append(f'<p><strong>Visual description:</strong> {html.escape(visual_desc)}</p>')
+        if on_screen:
+            parts.append(f'<p><strong>On-screen text:</strong> {html.escape(on_screen)}</p>')
+        transcript_html = (
+            '<details class="iw-transcript">'
+            '<summary>'
+            '<span class="iw-transcript-label-closed">Show visual description &amp; transcript</span>'
+            '<span class="iw-transcript-label-open">Hide visual description &amp; transcript</span>'
+            '<svg class="iw-transcript-chevron" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">'
+            '<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            '</summary>'
+            f'<div class="iw-transcript-body">{"".join(parts)}</div>'
+            '</details>'
+        )
         return (
             f'    <figure><video controls preload="none" src="{src}" '
             f'aria-label="{aria_label}"></video>'
-            f'<figcaption>{title}</figcaption></figure>'
+            f'<figcaption>{title}</figcaption>{transcript_html}</figure>'
         )
     # PDF document card with readable title and format indicator inside <a> (WCAG SC 2.4.4)
     return (
@@ -260,8 +292,17 @@ def validate_generated_html(slug: str, rendered: str, expected_count: int) -> li
     errors: list[str] = []
     if rendered.count('<div class="grid">') != 1:
         errors.append(f"{slug}: expected exactly one .grid container")
-    if rendered.count("</div>") != 1 + rendered.count('<div class="doc-card">'):
+    if rendered.count("</div>") != (
+        1 + rendered.count('<div class="doc-card">') + rendered.count('<div class="iw-transcript-body">')
+    ):
         errors.append(f"{slug}: unbalanced or stray </div> tags detected")
+
+    video_count = rendered.count("<video ")
+    transcript_count = rendered.count('<details class="iw-transcript">')
+    if transcript_count < video_count:
+        errors.append(
+            f"{slug}: expected at least {video_count} video transcript block(s), got {transcript_count}"
+        )
 
     # Verify every <a> has non-empty accessible text and no empty-alt sole image child
     for match in re.finditer(r"<a\b[^>]*>(.*?)</a>", rendered, re.S):

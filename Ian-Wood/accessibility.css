@@ -2,6 +2,7 @@
 :root{--iw-type-2xs:.625rem;--iw-type-xs:.6875rem;--iw-type-sm:.75rem;--iw-type-caption:.8125rem;--iw-type-ui:.875rem;--iw-type-control:.9375rem;--iw-type-base:1rem;--iw-type-md:1.0625rem;--iw-type-lead:1.125rem;--iw-type-lg:1.1875rem;--iw-type-xl:1.25rem;--iw-type-2xl:1.5rem;--iw-type-3xl:1.875rem;--iw-type-4xl:2.25rem}
 .iw-skip{position:fixed!important;top:.75rem;left:.75rem;z-index:2147483646!important;padding:.75rem 1rem;background:#fff!important;color:#151515!important;font:600 var(--iw-type-base)/1.4 system-ui;transform:translateY(-180%);border-radius:.35rem}
 .iw-skip:focus{transform:none}
+header.iw-return>nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:inherit;gap:inherit;width:100%}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #fff!important;outline-offset:3px;box-shadow:0 0 0 6px #161616!important}
 main[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
 .site-legal-links{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:center}
