@@ -2,7 +2,7 @@
  const book=document.querySelector('#iw-book'),view=book.querySelector('.iw-view'),zoom=book.querySelector('#iw-magnify'),front=view.querySelector('img');
  const flip=document.createElement('button');flip.type='button';flip.id='iw-turn';zoom.before(flip);
  const binding=document.createElement('div');binding.className='iw-binding';view.append(binding);binding.append(front);
- const rearSrc='media/savories-back.png';
+ const rearSrc='media/savories-back.webp';
  const rear=new Image();rear.alt='Savories & Sweets back cover. Edited by Ian A. Wood. Cover design by Ian A. Wood. ISBN 978-164316218-8.';binding.append(rear);
  function size(large){view.classList.toggle('iw-large',large);view.scrollTo(0,0);zoom.textContent=large?'Fit cover':'Zoom +';zoom.setAttribute('aria-pressed',String(large))}
  function turn(back){
