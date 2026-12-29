@@ -29,6 +29,23 @@ CSS_IMPORT = re.compile(r"@import\s+['\"]([^'\"]+)['\"]", re.I)
 DISALLOWED_HEADER_ROLES = {
     "navigation", "main", "complementary", "contentinfo", "search", "region", "form",
 }
+TRANSCRIPT_PREFIX = "Ian-Wood/transcripts/"
+TRANSCRIPT_REQUIRED_LANDMARKS = ("header", "nav", "main", "footer")
+TRANSCRIPT_LOOP_PATTERNS = (
+    ("repeated hyphenated single letters", re.compile(r"\b(?:[A-Za-z]-){5,}[A-Za-z]\b")),
+    ("repeated dot-separated TLD tokens", re.compile(r"(?:\.[A-Za-z]{2,6}){4,}")),
+    ("repeated hyphenated digit groups", re.compile(r"(-\d{2,4})\1{3,}")),
+)
+TRANSCRIPT_BLOCKED_PHRASES = (
+    "Dominican Ecclesio",
+    "Looman",
+    "Luminoids",
+    "deibq.org",
+    "diaabq.org",
+    "Sompa Fe",
+    "Salpafe",
+    "teed.com",
+)
 
 
 def css_urls(text):
@@ -45,15 +62,22 @@ class Page(HTMLParser):
         self.active = []
         self.audios = []
         self.header_roles = []
+        self.landmarks = set()
+        self.line_text = {}
         self.external = set()
         self.in_style = False
+        self.in_script = False
         self.style_chunks = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in TRANSCRIPT_REQUIRED_LANDMARKS:
+            self.landmarks.add(tag)
         if tag == "style":
             self.in_style = True
             self.style_chunks = []
+        if tag == "script":
+            self.in_script = True
         for url in css_urls(a.get("style") or ""):
             self.active.append((self.getpos()[0], "inline CSS", url))
         if a.get("id"):
@@ -90,12 +114,17 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_style:
             self.style_chunks.append(data)
+        elif not self.in_script and data:
+            line = self.getpos()[0]
+            self.line_text.setdefault(line, []).append(data)
 
     def handle_endtag(self, tag):
         if tag == "style" and self.in_style:
             for url in css_urls("".join(self.style_chunks)):
                 self.active.append((self.getpos()[0], "embedded CSS", url))
             self.in_style = False
+        if tag == "script" and self.in_script:
+            self.in_script = False
 
 
 def relative_html(source, href):
@@ -190,6 +219,28 @@ def audit(root):
             errors.append(
                 f"{src}:{line}: <header> has disallowed landmark role={role!r}; nest a landmark element inside <header> instead"
             )
+        if src.startswith(TRANSCRIPT_PREFIX) and src.endswith(".html"):
+            missing_landmarks = [
+                tag for tag in TRANSCRIPT_REQUIRED_LANDMARKS if tag not in page.landmarks
+            ]
+            if missing_landmarks:
+                missing_str = ", ".join(f"<{tag}>" for tag in missing_landmarks)
+                errors.append(f"{src}: missing required transcript landmark(s): {missing_str}")
+            for line, chunks in sorted(page.line_text.items()):
+                text = "".join(chunks)
+                for label, pattern in TRANSCRIPT_LOOP_PATTERNS:
+                    match = pattern.search(text)
+                    if match:
+                        sample = match.group(0)[:60]
+                        errors.append(
+                            f"{src}:{line}: transcript ASR repetition loop ({label}): {sample!r}"
+                        )
+                lower = text.lower()
+                for phrase in TRANSCRIPT_BLOCKED_PHRASES:
+                    if phrase.lower() in lower:
+                        errors.append(
+                            f"{src}:{line}: blocked transcript ASR misspelling {phrase!r}"
+                        )
     css_count = 0
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)

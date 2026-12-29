@@ -135,10 +135,10 @@ function ensureDialogue(){
  if(typeof IanDialogue!=='undefined'){dialog=IanDialogue.create();return Promise.resolve(dialog)}
  if(!dialogPromise){
   const load=window.iwLoadScript;
-  const loadKnowledge=window.iwLoadKnowledge||(()=>typeof portfolioFacts!=='undefined'?Promise.resolve():load('knowledge.js?v=editorial4'));
+  const loadKnowledge=window.iwLoadKnowledge||(()=>typeof portfolioFacts!=='undefined'?Promise.resolve():load('knowledge.js?v=recruiter1'));
   dialogPromise=(async()=>{
    await loadKnowledge();
-   if(typeof IanSearch==='undefined')await load('retrieve.js?v=presence14');
+   if(typeof IanSearch==='undefined')await load('retrieve.js?v=recruiter1');
    if(typeof IanDialogue==='undefined')await load('dialogue.js?v=chapters');
    dialog=IanDialogue.create();
    return dialog;
@@ -159,7 +159,9 @@ async function ask(q){
   if(!entry.url||Array.from(out.children).some(a=>a.getAttribute('href')===entry.url))continue;
   const a=document.createElement('a'),item=items.find(i=>i.url===entry.url&&i.url.includes('#'))||items.find(i=>entry.url==='discourse.html'&&i.url.startsWith('discourse.html#'));
   if(item){const img=new Image();img.src=item.src;img.alt='';a.append(img)}
-  a.href=entry.url;a.append(entry.title+' ↗');out.append(a)
+  a.href=entry.url;
+  if(/^https?:\/\//i.test(entry.url)){a.target='_blank';a.rel='noopener noreferrer'}
+  a.append(entry.title+' ↗');out.append(a)
  }
  input.value='';input.placeholder='Ask a follow-up…';
  out.scrollIntoView({block:'nearest'})
