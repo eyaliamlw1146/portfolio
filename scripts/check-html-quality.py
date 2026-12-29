@@ -207,14 +207,12 @@ def audit(root):
     print(f"Checked {css_count} stylesheets for insecure active resources.")
     print(f"External navigation origins for separate availability review: {len(external_origins)}.")
     print("External active HTML/CSS origins: " + (", ".join(sorted(active_origins)) or "none"))
-    if duplicate_ids:
-        print(f"REVIEW: {len(duplicate_ids)} duplicate IDs (may affect dynamic controls).")
-        for path, name in duplicate_ids[:20]:
-            print(f"  {path}: {name}")
+    for path, name in duplicate_ids:
+        errors.append(f"{path}: duplicate id {name!r}")
     for error in errors:
         print("FAIL:", error)
     if errors:
-        print(f"FAIL: {len(errors)} fragment or insecure-resource defect(s).")
+        print(f"FAIL: {len(errors)} HTML quality defect(s).")
         return 1
     print("PASS: Static HTML fragment targets and active-resource HTTPS checks.")
     return 0

@@ -1,30 +1,11 @@
 (() => {
- const get=id=>document.getElementById(id), query=get('query'),answer=get('answer'),reply=get('reply'),intro=get('ian-speech'),mic=get('mic'),status=get('heard'),stage=get('hologram');
- const clipLabel=get('clipLabel'),origin=get('origin');
- // Only bind a recording after reviewing it against this exact prompt.
- const recordings=new Map();
- const promptKey=q=>q.trim().toLowerCase().replace(/[?.!]+$/,'').replace(/\s+/g,' ');
+ const get=id=>document.getElementById(id), query=get('query'),answer=get('answer'),intro=get('ian-speech'),mic=get('mic'),status=get('heard'),stage=get('hologram');
+ const origin=get('origin');
  let active=null,sequence=0,abort;
  function cancel(){if(active){const prev=active;active=null;prev.abort();micState(false)}}
- const pause=()=>{reply.pause();intro.pause()};
- function clearClip(){
-   reply.pause();reply.hidden=true;clipLabel.hidden=true;
- }
- function playClip(q){
-   const clip=recordings.get(promptKey(q));
-   if(!clip)return;
-   clipLabel.textContent=clip.question;
-   reply.setAttribute('aria-label','Ian answers '+clip.question);
-   reply.src=clip.src;
-   reply.hidden=false;clipLabel.hidden=false;
-   if(get('aloud').checked)reply.play().catch(()=>{});
- }
-  for(const a of [intro,reply]){
-   a.onplay=()=>{cancel();(a===reply?intro:reply).pause();stage.classList.add('speaking')};
-   a.onpause=()=>{if(reply.paused&&intro.paused)stage.classList.remove('speaking')};
- }
- get('aloud').parentElement.hidden=!recordings.size;
- get('aloud').onchange=()=>{if(!get('aloud').checked)reply.pause()};
+ const pause=()=>{intro.pause()};
+ intro.onplay=()=>{cancel();stage.classList.add('speaking')};
+ intro.onpause=()=>{stage.classList.remove('speaking')};
  function renderLinks(items){
    const nav=document.createElement('div');nav.className='sources';
    for(const f of items.length?items:[IanSearch.byId.contact]){
@@ -149,7 +130,7 @@ modelButton.onclick=startWriter;
    history.querySelector('summary').textContent='Earlier questions ('+previous.children.length+')';
  }
  function reset(){
-   sequence++;cancel();pause();clearClip();abort?.abort();dialogue.reset();IanSearch.reset();
+   sequence++;cancel();pause();abort?.abort();dialogue.reset();IanSearch.reset();
    lastQuestion.hidden=history.hidden=get('reset').hidden=true;
    history.open=false;previous.replaceChildren();answer.replaceChildren();query.placeholder='What did you do at DEI?';
    query.value=lastQuestion.textContent=origin.textContent=status.textContent='';
@@ -165,13 +146,12 @@ modelButton.onclick=startWriter;
    query.value='';query.placeholder='Ask a follow-up or change the subject';
 
    const n=++sequence;
-   cancel();pause();clearClip();abort?.abort();status.textContent='';
+   cancel();pause();abort?.abort();status.textContent='';
    const result=dialogue.compose(q);
    suggest(nextQuestions(result,q));
    const p=document.createElement('p');p.textContent=result.text;
    answer.replaceChildren(p);renderLinks(result.items);
    origin.textContent=result.items.length?'From my portfolio':'';
-   if(result.items.length)playClip(q);
    phrase(q,result,p,n);
    if(matchMedia('(max-width:740px)').matches)query.blur();else query.focus({preventScroll:true});
    get('faq').scrollIntoView({block:'nearest',behavior:'instant'});
