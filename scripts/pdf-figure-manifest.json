@@ -1,0 +1,1996 @@
+{
+  "description": "Curated accessibility classifications and human-authored /Alt descriptions for /Figure structure elements across repository PDFs (WCAG 2.2 SC 1.1.1, PDF1, PDF4).",
+  "replacements": {
+    "galleries/dei-ecosystem/d-e-i-annual-report-2017.pdf": "media/collections/9fc611de07a67c28/original.pdf"
+  },
+  "pdfs": [
+    {
+      "path": "galleries/dei-ecosystem/alibi-ad-fall-mission-2018.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "informative",
+          "alt": "RMS Foods sponsor logo"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Artichoke Cafe sponsor logo"
+        },
+        {
+          "index": 10,
+          "page": 1,
+          "classification": "informative",
+          "alt": "The Catholic Foundation of the Archdiocese of Santa Fe sponsor logo"
+        },
+        {
+          "index": 11,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Universal Advisory Services sponsor logo"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/catholic-schools-poster.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 10,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 11,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 12,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Illustration of a family enjoying an outdoor concert together"
+        },
+        {
+          "index": 13,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Illustration of a picnic basket on a red-and-white checkered blanket"
+        },
+        {
+          "index": 14,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 15,
+          "page": 1,
+          "classification": "informative",
+          "alt": "QR code linking to Fall Mission event details at DEIabq.org"
+        },
+        {
+          "index": 16,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Artichoke Cafe sponsor logo"
+        },
+        {
+          "index": 17,
+          "page": 1,
+          "classification": "informative",
+          "alt": "The Catholic Foundation of the Archdiocese of Santa Fe sponsor logo"
+        },
+        {
+          "index": 18,
+          "page": 1,
+          "classification": "informative",
+          "alt": "RMS Foods sponsor logo"
+        },
+        {
+          "index": 19,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Universal Advisory Services sponsor logo"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/charity-report-image.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "GuideStar Charity Report 2018 circular gray badge with document icon"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/copy-of-fall-mission-fb.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Sponsor and partner emblem for the 2018 D+E+I Fall Mission"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-2017-membership-season-flyers.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with Latin motto Laudare, Benedicere, Praedicare"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-and-catholic-radio.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with Latin motto Laudare, Benedicere, Praedicare"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Line illustration of a studio broadcast microphone on a stand"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-annual-report-2017.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with Latin motto Laudare, Benedicere, Praedicare"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Portrait photograph of Mary McLeod, Chair of the Board of Directors"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Handwritten signature of Mary McLeod, Ed.D."
+        },
+        {
+          "index": 8,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 9,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Portrait photograph of Ian A. Wood, Chief Administrator"
+        },
+        {
+          "index": 10,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Pie chart of FY 2016-17 Income: 46% Annual Events, 38% Contributions, 9% Membership, 6% CBFN, and 1% Programs"
+        },
+        {
+          "index": 11,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Pie chart of FY 2016-17 Expenses: 72% Personnel, 13% Office, 11% Annual Events, 3% Programs, and 1% CBFN"
+        },
+        {
+          "index": 12,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Non-profit U.S. Postage Paid indicia box for Albuquerque, New Mexico Permit No. 1165"
+        },
+        {
+          "index": 13,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute 20th Anniversary and Dominican Order 800th Anniversary commemorative vertical banner emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-brochure-2018.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with Latin motto Laudare, Benedicere, Praedicare"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Architectural illustration of the Catholic Center of the Archdiocese of Santa Fe"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Stained-glass window diagram illustrating DEI core values: Ecumenical, Catholic, Interfaith, Celebratory, Hopeful, Joyful, and Participatory"
+        },
+        {
+          "index": 9,
+          "page": 3,
+          "classification": "decorative"
+        },
+        {
+          "index": 10,
+          "page": 3,
+          "classification": "decorative"
+        },
+        {
+          "index": 11,
+          "page": 3,
+          "classification": "decorative"
+        },
+        {
+          "index": 12,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Portrait photograph of testimonial contributor Evelyn Pilcher"
+        },
+        {
+          "index": 13,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Portrait photograph of testimonial contributor Ms. Marie Levy Ryan, O.P."
+        },
+        {
+          "index": 14,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute 20th Anniversary and Dominican Order 800th Anniversary commemorative vertical banner emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-envelope-2017-w_indicia.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Non-profit U.S. Postage Paid indicia box for Albuquerque, New Mexico Permit No. 1165"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-envelope-2017.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-envelope-6x9-2017.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-fall-mission-2018-poster.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Universal Advisory Services sponsor logo"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "informative",
+          "alt": "RMS Foods sponsor logo"
+        },
+        {
+          "index": 10,
+          "page": 1,
+          "classification": "informative",
+          "alt": "The Catholic Foundation of the Archdiocese of Santa Fe sponsor logo"
+        },
+        {
+          "index": 11,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Artichoke Cafe sponsor logo"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-fall-mission-2018-poster_1.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "informative",
+          "alt": "RMS Foods sponsor logo"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "informative",
+          "alt": "The Catholic Foundation of the Archdiocese of Santa Fe sponsor logo"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/d-e-i-fall-mission-2018-poster_2.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute Fall Mission promotional emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/fall-mission-2018-poster.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Sponsor and partner emblem for the 2018 D+E+I Fall Mission"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/fall-mission-fb.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 8,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 9,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Sponsor and partner emblem for the 2018 D+E+I Fall Mission"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/fall-mission-poster-music.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of Dominican preacher Fr. Jimmy Marchionda, O.P."
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician Steve Herrera"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 1,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/fb-event-poster.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Old Town Plaza gazebo in Albuquerque, New Mexico, venue for Praise in the Plaza"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Photograph of the historic Old Town Plaza gazebo in Albuquerque, New Mexico"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of special guest Archbishop John C. Wester"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular portrait of musician and speaker John Angotti"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute Fall Mission promotional emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/dei-ecosystem/seeing-jesus_an-advent-story-in-icons.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Soft-focus photograph of lit Advent candles glowing in warm light"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Sacred Christian icon painted by Fr. Bill McNichols depicting Jesus"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/greeting-cards/d-e-i-business-card-2017.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute 20th Anniversary and Dominican Order 800th Anniversary commemorative vertical banner emblem"
+        }
+      ]
+    },
+    {
+      "path": "galleries/greeting-cards/happy-birthday-gift-card.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Colorful cluster of festive birthday balloons"
+        }
+      ]
+    },
+    {
+      "path": "galleries/greeting-cards/sample-invite-diy-host.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "galleries/greeting-cards/seeing-jesus-postcard.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Soft-focus photograph of lit Advent candles glowing in warm light"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Sacred Christian icon painted by Fr. Bill McNichols depicting Jesus"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/1c85fd14e7aebabf/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Illustration of two workers painting and repairing inside a house silhouette representing IW HomeSource services"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Person wearing red cleaning gloves spraying and wiping a glass window"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Wooden directional signpost labeled Mission, Vision, and Values against a blue sky"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/21397291c5dfd46a/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a black house outline enclosing a wrench with red I and W lettering"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/446435bda565995d/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Gold Congregation of Holy Cross cross-and-anchors emblem of St. André Bessette Catholic Church"
+        },
+        {
+          "index": 1,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Wire shelves stocked with donated snack bags and groceries in the St. André Bessette food pantry"
+        },
+        {
+          "index": 2,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Volunteers preparing and serving hot coffee and beverages during hospitality ministry"
+        },
+        {
+          "index": 3,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Indoor seating area and clothing racks in the St. André Bessette hospitality space"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Table lined with packed white paper sack lunches ready for distribution to guests"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/761dbcd1abf85853/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Circular black Hosting Tools emblem showing a hand holding a cross above a heart"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute circular cross-and-shield emblem"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "D+E+I Dialogues circular Dominican seal emblem"
+        },
+        {
+          "index": 8,
+          "page": 2,
+          "classification": "informative",
+          "alt": "ABQ Theology on Tap program emblem"
+        },
+        {
+          "index": 9,
+          "page": 2,
+          "classification": "informative",
+          "alt": "D+E+I Discourse newsletter masthead emblem"
+        },
+        {
+          "index": 10,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Generating Discussions Across Generations headphones emblem"
+        },
+        {
+          "index": 11,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Sample BBQ fundraiser house party invitation with red plaid border"
+        },
+        {
+          "index": 12,
+          "page": 5,
+          "classification": "informative",
+          "alt": "Circular Dominican Ecclesial Institute mission badge: To Pray, To Study, To Serve, To Celebrate"
+        },
+        {
+          "index": 13,
+          "page": 6,
+          "classification": "informative",
+          "alt": "Twitter social media icon"
+        },
+        {
+          "index": 14,
+          "page": 6,
+          "classification": "informative",
+          "alt": "LinkedIn social media icon"
+        },
+        {
+          "index": 15,
+          "page": 6,
+          "classification": "informative",
+          "alt": "Google Plus social media icon"
+        },
+        {
+          "index": 16,
+          "page": 6,
+          "classification": "informative",
+          "alt": "Facebook social media icon"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/7b327be5ff1ab872/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a house outline enclosing a wrench"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/852f98dab0a3942e/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a house outline enclosing a wrench"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/8f1fca24e6ca2aef/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/9fc611de07a67c28/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with Latin motto Laudare, Benedicere, Praedicare"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Portrait photograph of Mary McLeod, Chair of the Board of Directors"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Handwritten signature of Mary McLeod, Ed.D."
+        },
+        {
+          "index": 8,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Intertwined black, silver, and teal Dominican Ecclesial Institute ribbon motif"
+        },
+        {
+          "index": 9,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Portrait photograph of Ian A. Wood, Chief Administrator"
+        },
+        {
+          "index": 10,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Pie chart of FY 2016-17 Income: 46% Annual Events, 38% Contributions, 9% Membership, 6% CBFN, and 1% Programs"
+        },
+        {
+          "index": 11,
+          "page": 3,
+          "classification": "informative",
+          "alt": "Pie chart of FY 2016-17 Expenses: 72% Personnel, 13% Office, 11% Annual Events, 3% Programs, and 1% CBFN"
+        },
+        {
+          "index": 12,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Non-profit U.S. Postage Paid indicia box for Albuquerque, New Mexico Permit No. 1165"
+        },
+        {
+          "index": 13,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute 20th Anniversary and Dominican Order 800th Anniversary commemorative vertical banner emblem"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/ac5b94e01bcaf8b1/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a house outline enclosing a wrench on a red square"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Banner collage of hands holding home maintenance tools including paintbrushes, rollers, wrenches, and color swatches"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Better Business Bureau accredited business seal and QR code"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/add166c07991d3f3/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a house outline enclosing a wrench"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/b3eff5710a80f62a/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Ecclesial Institute 20th Anniversary and Dominican Order 800th Anniversary vertical banner emblem"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem with D+E+I wordmark"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Vertical collage of photographs from the 2016 Lumen Awards ceremony"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Portrait photograph of Kristine J. Coffey, Chair of the Board and Acting CEO"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Handwritten signature of Kristine J. Coffey"
+        },
+        {
+          "index": 6,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Lumen Ecclesiae Award glass flame trophy presented to Rev. Michael Demkovich, O.P."
+        },
+        {
+          "index": 7,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Lumen Gentium Award glass flame trophy recognizing adult faith formation leaders"
+        },
+        {
+          "index": 8,
+          "page": 4,
+          "classification": "informative",
+          "alt": "Faint Dominican Order heraldic shield watermark on the Lumen Awards page"
+        },
+        {
+          "index": 9,
+          "page": 5,
+          "classification": "informative",
+          "alt": "Group photograph of 2016 Lumen Gentium Award honorees standing together"
+        },
+        {
+          "index": 10,
+          "page": 6,
+          "classification": "informative",
+          "alt": "Faint Dominican Order heraldic shield watermark behind financial statements"
+        },
+        {
+          "index": 11,
+          "page": 7,
+          "classification": "informative",
+          "alt": "Photograph of Dominican friars and community members celebrating the Jubilee"
+        },
+        {
+          "index": 12,
+          "page": 7,
+          "classification": "informative",
+          "alt": "Jubilee 800 Order of Preachers 1216-2016 commemorative logo"
+        },
+        {
+          "index": 13,
+          "page": 8,
+          "classification": "informative",
+          "alt": "Portrait photograph of Ian A. Wood, Chief Administrator"
+        },
+        {
+          "index": 14,
+          "page": 8,
+          "classification": "informative",
+          "alt": "Handwritten signature of Ian A. Wood"
+        },
+        {
+          "index": 15,
+          "page": 10,
+          "classification": "informative",
+          "alt": "QR code linking to the Dominican Ecclesial Institute website at DEIabq.org"
+        },
+        {
+          "index": 16,
+          "page": 10,
+          "classification": "informative",
+          "alt": "Dominican Order heraldic shield emblem and D+E+I wordmark on the back cover"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/b427808cf71d7655/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Gold Congregation of Holy Cross cross-and-anchors emblem of St. André Bessette Catholic Church"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Hand ladling hot soup into a bowl held by a guest in the St. André Bessette hospitality ministry"
+        },
+        {
+          "index": 8,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 9,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Three smartphone screens displaying online volunteer shift sign-up schedules"
+        },
+        {
+          "index": 10,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 11,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 12,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 13,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 14,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 15,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 16,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 17,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 18,
+          "page": 2,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "media/collections/e2e80316a5747bc7/original.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Trained in COVID-Safe Practices badge"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Better Business Bureau accredited business seal and QR code"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "informative",
+          "alt": "IW HomeSource logo featuring a house outline enclosing a wrench"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Banner collage of hands holding home maintenance tools including paintbrushes, rollers, wrenches, and color swatches"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Full-length portrait photograph of Ian Wood in an IW HomeSource shirt"
+        },
+        {
+          "index": 8,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 9,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 10,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 11,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 12,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 13,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Technician trimming tree branches overhead with a pole saw"
+        },
+        {
+          "index": 14,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Illustration of two workers painting and repairing inside a house silhouette representing IW HomeSource services"
+        }
+      ]
+    },
+    {
+      "path": "media/exploring-the-crust-of-4-vesta.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Four backscattered electron (BSE) micrographs of equilibrated eucrite clasts (Clast 7, Clast 1B, Clast 1A, and Clast 2) in howardite NWA 6817 labeling low-Ca pyroxene, high-Ca pyroxene, plagioclase, and silica phases with 100-micrometer scale bars"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Backscattered electron (BSE) micrograph of large individual pyroxene fragments in NWA 6817 labeling Mg-rich eucrite pyroxene (PYX 1B) with exsolution lamellae and diogenite orthopyroxene (OPX 1A), with a 100-micrometer scale bar"
+        },
+        {
+          "index": 2,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Two pyroxene quadrilateral diagrams (A and B, spanning En, Di, Hd, and Fs) plotting eucrite clast pyroxenes (red), diogenite orthopyroxenes (green), and adjacent large pyroxenes (blue) in NWA 6817, with 1100 and 800 degrees Celsius solvi in panel B"
+        },
+        {
+          "index": 3,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Scatter plot of Ti wt.% versus Al wt.% for orthopyroxenes from NWA 6817 (green circles) compared with main-group diogenites (open circles), Ibbenburen (squares), LEW 88679 (yellow circles), and Roda (triangles)"
+        }
+      ]
+    },
+    {
+      "path": "media/issues/ambassador-news-november-2024.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Gold Congregation of Holy Cross cross-and-anchors emblem of St. André Bessette Catholic Church"
+        },
+        {
+          "index": 1,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Wire shelves stocked with donated snack bags and groceries in the St. André Bessette food pantry"
+        },
+        {
+          "index": 2,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Volunteers preparing and serving hot coffee and beverages during hospitality ministry"
+        },
+        {
+          "index": 3,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Indoor seating area and clothing racks in the St. André Bessette hospitality space"
+        },
+        {
+          "index": 4,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Table lined with packed white paper sack lunches ready for distribution to guests"
+        },
+        {
+          "index": 5,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "decorative"
+        }
+      ]
+    },
+    {
+      "path": "media/issues/andre-bessette-chronicle-september-2025.pdf",
+      "figures": [
+        {
+          "index": 0,
+          "page": 1,
+          "classification": "informative",
+          "alt": "Gold Congregation of Holy Cross cross-and-anchors emblem of St. André Bessette Catholic Church"
+        },
+        {
+          "index": 1,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 2,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 3,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 4,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 5,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 6,
+          "page": 1,
+          "classification": "decorative"
+        },
+        {
+          "index": 7,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Hand ladling hot soup into a bowl held by a guest in the St. André Bessette hospitality ministry"
+        },
+        {
+          "index": 8,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 9,
+          "page": 2,
+          "classification": "informative",
+          "alt": "Three smartphone screens displaying online volunteer shift sign-up schedules"
+        },
+        {
+          "index": 10,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 11,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 12,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 13,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 14,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 15,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 16,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 17,
+          "page": 2,
+          "classification": "decorative"
+        },
+        {
+          "index": 18,
+          "page": 2,
+          "classification": "decorative"
+        }
+      ]
+    }
+  ]
+}

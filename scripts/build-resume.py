@@ -22,12 +22,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = REPO_ROOT / "scripts" / "resume-template.html"
 OUTPUT_PATH = REPO_ROOT / "Ian-Wood" / "Ian-Wood-Resume.pdf"
 
-DOCUMENT_TITLE = "Ian Wood — Résumé"
+DOCUMENT_TITLE = "Ian Wood | Resume V13.0"
 DOCUMENT_LANG = "en-US"
-QR_ALT_TEXT = (
-    "QR code linking to Ian Wood's employer portfolio at "
-    "https://eyaliamlw1146.github.io/portfolio/Ian-Wood/employers.html"
-)
+DOCUMENT_SUBJECT = "Résumé of Ian Wood — Nonprofit operations, community programs and communications"
 
 
 def _find_chrome() -> str | None:
@@ -35,21 +32,6 @@ def _find_chrome() -> str | None:
         if Path(candidate).is_file():
             return candidate
     return shutil.which("google-chrome") or shutil.which("chromium")
-
-
-def _ensure_figure_alt(node: pikepdf.Object, alt_text: str) -> None:
-    """Recursively ensure every /Figure structure element has a non-empty /Alt attribute."""
-    if isinstance(node, pikepdf.Dictionary):
-        if node.get("/S") == pikepdf.Name("/Figure"):
-            existing = str(node.get("/Alt", "")).strip()
-            if not existing:
-                node["/Alt"] = pikepdf.String(alt_text)
-        children = node.get("/K")
-        if isinstance(children, pikepdf.Array):
-            for child in children:
-                _ensure_figure_alt(child, alt_text)
-        elif isinstance(children, pikepdf.Dictionary):
-            _ensure_figure_alt(children, alt_text)
 
 
 def build_resume(template: Path = TEMPLATE_PATH, output: Path = OUTPUT_PATH) -> None:
@@ -90,23 +72,14 @@ def build_resume(template: Path = TEMPLATE_PATH, output: Path = OUTPUT_PATH) -> 
             for page in pdf.pages:
                 page["/Tabs"] = pikepdf.Name("/S")
 
-            if "/StructTreeRoot" in root:
-                struct_root = root["/StructTreeRoot"]
-                k = struct_root.get("/K")
-                if isinstance(k, pikepdf.Array):
-                    for child in k:
-                        _ensure_figure_alt(child, QR_ALT_TEXT)
-                elif isinstance(k, pikepdf.Dictionary):
-                    _ensure_figure_alt(k, QR_ALT_TEXT)
-
             pdf.docinfo["/Title"] = DOCUMENT_TITLE
             pdf.docinfo["/Author"] = "Ian Wood"
-            pdf.docinfo["/Subject"] = "Résumé of Ian Wood — Nonprofit operations and communications"
+            pdf.docinfo["/Subject"] = DOCUMENT_SUBJECT
 
             with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
                 meta["dc:title"] = DOCUMENT_TITLE
                 meta["dc:creator"] = ["Ian Wood"]
-                meta["dc:description"] = "Résumé of Ian Wood — Nonprofit operations and communications"
+                meta["dc:description"] = DOCUMENT_SUBJECT
                 meta["pdfuaid:part"] = "1"
 
             output.parent.mkdir(parents=True, exist_ok=True)

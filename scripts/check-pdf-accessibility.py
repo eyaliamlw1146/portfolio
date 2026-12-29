@@ -33,6 +33,25 @@ BAD_TITLE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"^(?:SESS|Untitled|Document\d*|Microsoft Word\s*-.*)$", re.IGNORECASE), "is a truncated or placeholder title"),
 ]
 
+# Reused placeholder and filename validation patterns from scripts/build-galleries.py
+BAD_ALT_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\.(?:png|jpe?g|svg|pdf|webp|mp4|gif|dpi)\b", re.IGNORECASE), "contains a file extension"),
+    (re.compile(r"\bcopy\s+of\b", re.IGNORECASE), "contains 'Copy of' prefix"),
+    (re.compile(r"\b\d{6,}\b"), "contains a numeric stock ID"),
+    (
+        re.compile(
+            r"(?:2000px|dpi_\d+|xmasivytrans|wri12|rd4print|300x148|250x250|139x300|10801080|--\d+-)",
+            re.IGNORECASE,
+        ),
+        "contains raw filename artifact",
+    ),
+    (re.compile(r"\bphotograph\s+or\s+graphic\b", re.IGNORECASE), "uses generic 'photograph or graphic' placeholder"),
+    (
+        re.compile(r"^(?:image|figure|graphic|photo|picture|icon|logo|untitled|placeholder)(?:\s*\d+)?$", re.IGNORECASE),
+        "is a generic placeholder description",
+    ),
+]
+
 
 def _deref(obj: object) -> object:
     if isinstance(obj, IndirectObject):
@@ -71,13 +90,15 @@ def _boolean_true(value: object) -> bool:
     return value is True
 
 
-def _structure_review(struct_root: DictionaryObject) -> list[str]:
-    """Flag semantic concerns for human review without claiming PDF/UA conformance."""
-    notes = []
+def _audit_structure_tree(struct_root: DictionaryObject) -> tuple[list[str], list[str]]:
+    """Audit /StructTreeRoot for blocking /Figure alternative-text errors and advisory review notes."""
+    errors: list[str] = []
+    notes: list[str] = []
     stack = [struct_root.get("/K")]
     visited = set()
     roles = 0
     figures_without_alternative = 0
+    bad_alt_errors: list[str] = []
     role_map = _deref(struct_root.get("/RoleMap"))
     while stack:
         raw = stack.pop()
@@ -87,7 +108,7 @@ def _structure_review(struct_root: DictionaryObject) -> list[str]:
             notes.append("unreadable structure child")
             continue
         if isinstance(element, (list, ArrayObject)):
-            stack.extend(element)
+            stack.extend(reversed(element))
         elif isinstance(element, DictionaryObject):
             key = id(element)
             if key in visited:
@@ -98,15 +119,30 @@ def _structure_review(struct_root: DictionaryObject) -> list[str]:
                 role = str(_deref(role_map.get(role, role)))
             if role:
                 roles += 1
-            if role == "/Figure" and not any(str(_deref(element.get(key, ""))).strip() for key in ("/Alt", "/ActualText")):
-                figures_without_alternative += 1
+            if role == "/Figure":
+                alt = str(_deref(element.get("/Alt", ""))).strip()
+                actual = str(_deref(element.get("/ActualText", ""))).strip()
+                text_alt = alt or actual
+                if not text_alt:
+                    figures_without_alternative += 1
+                else:
+                    for pattern, reason in BAD_ALT_PATTERNS:
+                        if pattern.search(text_alt):
+                            bad_alt_errors.append(
+                                f"Figure /Alt {text_alt!r} {reason}"
+                            )
+                            break
             if "/K" in element:
                 stack.append(element["/K"])
     if not roles:
         notes.append("no semantic structure roles detected")
     if figures_without_alternative:
-        notes.append(f"{figures_without_alternative} Figure tag(s) lack explicit /Alt or /ActualText")
-    return notes
+        errors.append(
+            f"{figures_without_alternative} Figure tag(s) lack explicit /Alt or /ActualText "
+            "(update scripts/pdf-figure-manifest.json and run scripts/remediate-pdf-figures.py)"
+        )
+    errors.extend(bad_alt_errors)
+    return errors, notes
 
 
 def audit_pdf(pdf_path: Path, review: list[str] | None = None) -> list[str]:
@@ -128,8 +164,11 @@ def audit_pdf(pdf_path: Path, review: list[str] | None = None) -> list[str]:
         children = _deref(struct_root.get("/K"))
         if children is None or isinstance(children, NullObject) or (isinstance(children, (list, ArrayObject)) and not children):
             errors.append("/StructTreeRoot has no non-empty /K structure children")
-        elif review is not None:
-            review.extend(_structure_review(struct_root))
+        else:
+            struct_errors, struct_notes = _audit_structure_tree(struct_root)
+            errors.extend(struct_errors)
+            if review is not None:
+                review.extend(struct_notes)
 
     # 2. /MarkInfo << /Marked true >>
     mark_info = _deref(root.get("/MarkInfo"))
