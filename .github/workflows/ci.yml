@@ -83,6 +83,9 @@ jobs:
           find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.js' -o -name '*.cjs' \) -type f -print0 \
             | xargs -0 -n1 node --check
 
+      - name: Verify recruiter Q&A routing and guardrails
+        run: node scripts/check-qa-recruiter.cjs
+
       - name: Install pinned test-only packages in runner temp
         run: npm install --prefix "$RUNNER_TEMP/portfolio-checks" --no-save --no-package-lock --ignore-scripts puppeteer-core@26.3.0 axe-core@4.14.1
 

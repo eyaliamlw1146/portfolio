@@ -10,7 +10,9 @@
    const nav=document.createElement('div');nav.className='sources';
    for(const f of items.length?items:[IanSearch.byId.contact]){
      if([...nav.children].some(a=>a.getAttribute('href')===f.url))continue;
-     const link=document.createElement('a');link.href=f.url;link.textContent=f.title+' ↗';nav.append(link);
+     const link=document.createElement('a');link.href=f.url;
+     if(/^https?:\/\//i.test(f.url)){link.target='_blank';link.rel='noopener noreferrer'}
+     link.textContent=f.title+' ↗';nav.append(link);
    }
    answer.append(nav);
  }

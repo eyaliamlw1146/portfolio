@@ -42,6 +42,9 @@ python3 -m py_compile scripts/*.py
 # JavaScript syntax check across all .js and .cjs files
 find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.js' -o -name '*.cjs' \) -type f -print0 | xargs -0 -n1 node --check
 
+# Recruiter Q&A routing and guardrails check
+node scripts/check-qa-recruiter.cjs
+
 # PDF accessibility structure and metadata audit (requires pypdf)
 python3 scripts/check-pdf-accessibility.py
 
