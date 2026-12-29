@@ -33,11 +33,24 @@ Before publishing updates, run the repository verification suite (also enforced 
 ```bash
 # Zero-dependency standard-library checks
 python3 scripts/check-references.py
+python3 scripts/check-html-quality.py
 python3 scripts/check-image-budgets.py
 python3 scripts/sync_social_meta.py --check
+python3 scripts/sync_structured_data.py --check
+python3 scripts/build-galleries.py --check
+python3 -m py_compile scripts/*.py
+
+# JavaScript syntax check across all .js and .cjs files
+find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.js' -o -name '*.cjs' \) -type f -print0 | xargs -0 -n1 node --check
+
+# Recruiter Q&A routing and guardrails check
+node scripts/check-qa-recruiter.cjs
 
 # PDF accessibility structure and metadata audit (requires pypdf)
 python3 scripts/check-pdf-accessibility.py
+
+# Browser runtime, reflow, axe accessibility, and transfer budget checks (requires Chrome, puppeteer-core, and axe-core)
+node scripts/check-browser.cjs
 ```
 
 When updating the curated gallery manifest, regenerate the static gallery pages and verify metadata sync:

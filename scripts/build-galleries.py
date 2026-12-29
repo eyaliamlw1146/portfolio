@@ -17,6 +17,12 @@ from pathlib import Path
 
 from PIL import Image
 
+SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import sync_structured_data
+
 ALLOWED_BACKDROPS = {"light", "dark"}
 TRANSPARENT_RATIO_THRESHOLD = 0.05
 DARK_INK_LUMINANCE_THRESHOLD = 120.0
@@ -248,7 +254,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
 
     rendered_items = "\n".join(render_item(item, gallery_dir) for item in items)
 
-    rendered_html = (
+    rendered = (
         "<!doctype html>\n"
         '<html lang="en">\n'
         "<head>\n"
@@ -335,12 +341,10 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "</body>\n"
         "</html>\n"
     )
-    import sync_structured_data
-
     rel_path = f"galleries/{slug}/index.html"
-    head_info = sync_structured_data.parse_head_info(rendered_html)
+    head_info = sync_structured_data.parse_head_info(rendered)
     jsonld = sync_structured_data.build_structured_data(rel_path, head_info)
-    return sync_structured_data.sync_html_jsonld(rendered_html, jsonld)
+    return sync_structured_data.sync_html_jsonld(rendered, jsonld)
 
 
 def validate_generated_html(slug: str, rendered: str, expected_count: int) -> list[str]:
