@@ -1641,12 +1641,12 @@
     },
     {
       "slug": "iw-community",
-      "title": "IW Home Community — Portfolio Gallery",
-      "description": "Community engagement graphics and logo variants created by Ian Alen Wood for IW Home Community.",
+      "title": "IW HomeCommunity — Portfolio Gallery",
+      "description": "Community engagement graphics and logo variants created by Ian Alen Wood for IW HomeCommunity.",
       "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-community/index.html",
       "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/iw-community/building-a-strong-community.jpg",
-      "heading_html": "IW Home Community",
-      "intro_text": "Community engagement graphics and logo variants for IW Home Community.",
+      "heading_html": "IW HomeCommunity",
+      "intro_text": "Community engagement graphics and logo variants for IW HomeCommunity.",
       "items": [
         {
           "type": "image",
@@ -1660,35 +1660,35 @@
           "src": "community-engagement--2-.png",
           "title": "Community Engagement Outreach Banner",
           "thumb": "thumbs/2e1520d0a97f8a74.webp",
-          "alt": "Promotional banner artwork designed for IW Home Community engagement initiatives"
+          "alt": "Promotional banner artwork designed for IW HomeCommunity engagement initiatives"
         },
         {
           "type": "image",
           "src": "copy-of-copy-of-copy-of-copy-of-iw-homecommunity-logo.png",
-          "title": "IW Home Community Primary Logo",
+          "title": "IW HomeCommunity Primary Logo",
           "thumb": "thumbs/4a0842901d8cbb8f.webp",
-          "alt": "Finalized brand emblem for IW Home Community with clean geometric typography"
+          "alt": "Finalized brand emblem for IW HomeCommunity with clean geometric typography"
         },
         {
           "type": "image",
           "src": "copy-of-iw-homecommunity.png",
-          "title": "IW Home Community Brand Mark — Alternate Layout",
+          "title": "IW HomeCommunity Brand Mark — Alternate Layout",
           "thumb": "thumbs/08e25f61298ad019.webp",
-          "alt": "Alternate lockup of the IW Home Community logo on a clean backdrop"
+          "alt": "Alternate lockup of the IW HomeCommunity logo on a clean backdrop"
         },
         {
           "type": "image",
           "src": "copy-of-iw-homecommunity--1-.png",
-          "title": "IW Home Community Brand Mark — Secondary Variant",
+          "title": "IW HomeCommunity Brand Mark — Secondary Variant",
           "thumb": "thumbs/a97cd97a2c9c4032.webp",
-          "alt": "Secondary color and spacing variant of the IW Home Community brand mark"
+          "alt": "Secondary color and spacing variant of the IW HomeCommunity brand mark"
         },
         {
           "type": "image",
           "src": "iw-homecommunity.png",
-          "title": "IW Home Community Emblem",
+          "title": "IW HomeCommunity Emblem",
           "thumb": "thumbs/ce0e6d29b00da51c.webp",
-          "alt": "Standard square emblem for the IW Home Community nonprofit initiative"
+          "alt": "Standard square emblem for the IW HomeCommunity nonprofit initiative"
         },
         {
           "type": "image",
@@ -1817,47 +1817,47 @@
     },
     {
       "slug": "st-andre",
-      "title": "St. Andre Bessette Catholic Church — Portfolio Gallery",
-      "description": "Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.",
+      "title": "St. André Bessette Catholic Church — Portfolio Gallery",
+      "description": "Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church by Ian Alen Wood.",
       "canonical": "https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/index.html",
       "og_image": "https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/st-andre-bessette-stained-glass-portrait.jpg",
-      "heading_html": "St. Andre Bessette Catholic Church (6 items)",
-      "intro_text": null,
+      "heading_html": "St. André Bessette Catholic Church",
+      "intro_text": "Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church.",
       "items": [
         {
           "type": "image",
           "src": "st.-andre-barber-new-hours.png",
-          "title": "St. Andre Barber Service New Hours",
+          "title": "St. André Barber Service New Hours",
           "thumb": "thumbs/08beecdd6c6e5893.webp",
-          "alt": "Informational outreach graphic announcing updated barber service hours for St. Andre Bessette Catholic Church"
+          "alt": "Informational outreach graphic announcing updated barber service hours for St. André Bessette Catholic Church"
         },
         {
           "type": "image",
           "src": "st.-andre-bessette--2-.png",
-          "title": "St. Andre Bessette Parish Graphic",
+          "title": "St. André Bessette Parish Graphic",
           "thumb": "thumbs/ec88382acccd002b.webp",
-          "alt": "Parish identity graphic featuring St. Andre Bessette Catholic Church branding"
+          "alt": "Parish identity graphic featuring St. André Bessette Catholic Church branding"
         },
         {
           "type": "image",
           "src": "st.-andre-bessette-outside-front.jpg",
-          "title": "St. Andre Bessette Exterior Front View",
+          "title": "St. André Bessette Exterior Front View",
           "thumb": "thumbs/94e673f34f26c850.jpg",
-          "alt": "Street-level photograph of the front entrance of St. Andre Bessette Catholic Church in downtown Portland"
+          "alt": "Street-level photograph of the front entrance of St. André Bessette Catholic Church in downtown Portland"
         },
         {
           "type": "image",
           "src": "st-andre-bessette-stained-glass-portrait.jpg",
-          "title": "St. Andre Bessette Stained Glass Portrait",
+          "title": "St. André Bessette Stained Glass Portrait",
           "thumb": "thumbs/2087246520b25c4e.jpg",
-          "alt": "Photograph of a stained-glass window depicting St. Andre Bessette"
+          "alt": "Photograph of a stained-glass window depicting St. André Bessette"
         },
         {
           "type": "image",
           "src": "st-andre-bessette-with-house.jpg",
-          "title": "St. Andre Bessette Church and Hospitality House",
+          "title": "St. André Bessette Church and Hospitality House",
           "thumb": "thumbs/aa7c605e080adadd.jpg",
-          "alt": "Exterior photograph showing St. Andre Bessette Catholic Church alongside the adjacent hospitality house"
+          "alt": "Exterior photograph showing St. André Bessette Catholic Church alongside the adjacent hospitality house"
         },
         {
           "type": "image",
