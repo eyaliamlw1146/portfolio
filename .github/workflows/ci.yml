@@ -40,6 +40,12 @@ jobs:
       - name: Verify Schema.org structured data (JSON-LD)
         run: python3 scripts/sync_structured_data.py --check
 
+      - name: Verify generated gallery pages are in sync
+        run: python3 scripts/build-galleries.py --check
+
+      - name: Verify Python script syntax
+        run: python3 -m py_compile scripts/*.py
+
   pdf-accessibility:
     name: PDF Accessibility Audit
     runs-on: ubuntu-latest
@@ -74,6 +80,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+
+      - name: Verify JavaScript syntax
+        run: |
+          find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.js' -o -name '*.cjs' \) -type f -print0 \
+            | xargs -0 -n1 node --check
 
       - name: Verify recruiter Q&A routing and guardrails
         run: node scripts/check-qa-recruiter.cjs
