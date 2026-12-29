@@ -60,3 +60,28 @@ window.connections = [
     ids: ['mag', 'dei']
   }
 ];
+
+window.connectionSources = {
+  science: { title: 'Vesta', url: 'research.html#vesta-paper' },
+  lab: { title: 'Inside the meteorite', url: 'research.html#vesta-paper' },
+  poster: { title: 'Conference paper', url: 'research.html#vesta-paper' },
+  mars: { title: 'University of New Mexico', url: 'experience.html#unm' },
+  balance: { title: 'From research to service', url: 'about.html' },
+  urban: { title: 'Urban Immersion', url: 'community.html#program-operations' },
+  scheduling: { title: 'Volunteer scheduling', url: 'experience.html#portland' },
+  meals: { title: 'Hospitality results', url: 'community.html#program-operations' },
+  sites: { title: 'DEI websites', url: 'experience.html' },
+  design: { title: 'Visual design', url: 'design.html' },
+  cbf: { title: 'CBF Network', url: 'experience.html#cbf' },
+  breadth: { title: 'Programs at DEI', url: 'experience.html#dei' },
+  intern: { title: 'Archdiocese of Santa Fe', url: 'experience.html#cchd' },
+  article0: { title: 'Poverty Awareness Month: Hear The Cry Of The Poor.', url: 'writing-hear-the-cry.html' },
+  write: { title: 'Writing', url: 'editorial.html#writing' },
+  brochures: { title: 'Brochures', url: 'design.html' },
+  clients: { title: 'Client service', url: 'experience.html#homesource' },
+  finance: { title: 'Financial stewardship', url: 'editorial.html#annual-reports' },
+  annual: { title: 'Annual reports', url: 'editorial.html#annual-reports' },
+  mag: { title: 'Discourse', url: 'discourse.html' },
+  dei: { title: 'Dominican Ecclesial Institute', url: 'experience.html#institute' }
+};
+
