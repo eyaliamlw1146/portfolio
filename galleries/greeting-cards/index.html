@@ -24,64 +24,76 @@
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
   <style>
+    :root{color-scheme:dark;--bg:#100d0b;--surface:#171512;--surface-alt:#24201a;--text:#f5ebdf;--muted:#c9b29a;--gold:#e3b681;--line:#504538;--parchment:#f7f4eb}
     *{box-sizing:border-box}
-    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:clamp(1.25rem,4vw,2rem)}
-    a{color:#79c0ff}
-    h1{text-wrap:balance}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
-    figure,.doc-card{margin:0;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:.75rem}
-    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#0b0d10;border-radius:4px;display:block}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+    a{color:var(--gold)}
+    header.iw-return{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px clamp(12px,3vw,36px);padding:12px 5%;background:#100d0b;border-bottom:1px solid var(--line);color:#f6dfbc;font:11px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    header.iw-return a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+    header.iw-return a:first-child{margin-right:auto;font:italic 26px/1 Georgia,serif;letter-spacing:-.08em;text-transform:none}
+    header.iw-return a:hover{color:var(--gold);text-decoration:underline}
+    main,.gallery-footer{max-width:1440px;margin:0 auto;padding:clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,4vw,2.5rem)}
+    .gallery-footer{padding-top:0}
+    h1{margin:0 0 .5rem;font:400 clamp(1.9rem,3.5vw,2.75rem)/1.12 Georgia,Cambria,'Times New Roman',serif;letter-spacing:-.025em;color:var(--text);text-wrap:balance}
+    .gallery-intro{margin:0;color:var(--muted);font-size:.95rem;max-width:72ch}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-top:1.75rem}
+    figure,.doc-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem;transition:border-color .18s ease,background-color .18s ease}
+    figure:hover,.doc-card:hover{border-color:var(--gold);background:var(--surface-alt)}
+    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#100d0b;border-radius:4px;display:block}
+    img.tile-light{background:var(--parchment);padding:.65rem}
     .card-link{display:block;color:inherit;text-decoration:none}
-    .card-link:hover .card-caption{text-decoration:underline}
-    .card-caption,figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}
-    .doc-card a{margin-top:0;min-height:24px}
-    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:#8b949e}
-    .gallery-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #30363d}
-    .gallery-loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem}
-    .gallery-loop-group{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;list-style:none;margin:0;padding:0}
-    .gallery-loop-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8b949e}
-    .gallery-loop a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid #30363d;border-radius:6px;background:#161b22;color:#79c0ff;text-decoration:none;font-size:.875rem;font-weight:500}
-    .gallery-loop a:hover{border-color:#79c0ff;background:#1f2733;color:#e6edf3}
-    .gallery-loop a.gallery-loop-primary{border-color:#58a6ff;color:#e6edf3;background:#1c2a3a}
-    .gallery-loop a.gallery-loop-primary:hover{background:#243850}
+    .card-link:hover .card-caption{color:var(--gold);text-decoration:underline}
+    .card-caption,figcaption,.doc-card a{display:block;margin-top:.65rem;font-size:.85rem;line-height:1.4;color:var(--text);word-break:break-word;overflow-wrap:anywhere}
+    .doc-card a{margin-top:0;min-height:24px;color:var(--gold);text-decoration:none}
+    .doc-card a:hover{color:var(--text);text-decoration:underline}
+    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:var(--muted)}
+    @media(max-width:420px){header.iw-return{padding:8px 3%;gap:4px 10px;font-size:10px;letter-spacing:.04em}header.iw-return a:first-child{font-size:21px}}
+    @media(prefers-reduced-motion:reduce){figure,.doc-card{transition:none}}
   </style>
   <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/#imagegallery","url":"https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/","name":"Standalone Greetings — Portfolio Gallery","description":"Independent holiday, birthday, and invitation card designs by Ian Alen Wood outside the web-ecosystem galleries.","inLanguage":"en","isPartOf":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website"},"author":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg"},"breadcrumb":{"@id":"https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ian Alen Wood","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"ListItem","position":2,"name":"Selected Work","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html"},{"@type":"ListItem","position":3,"name":"Standalone Greetings Gallery","item":"https://eyaliamlw1146.github.io/portfolio/galleries/greeting-cards/"}]}]}</script>
 </head>
 <body>
 <a class="iw-skip" href="#iw-main-content">Skip to main content</a>
-  <nav aria-label="Portfolio navigation"><p><a href="../../index.html">← Back to Portfolio</a></p></nav>
+  <header class="iw-return">
+    <nav aria-label="Portfolio navigation">
+      <a href="../../Ian-Wood/index.html#portrait" aria-label="IW — Return to portrait"><i>IW</i></a>
+      <a href="../../Ian-Wood/index.html#sphere">Collections</a>
+      <a href="../../Ian-Wood/conversation.html">Meet Ian</a>
+      <a href="../../Ian-Wood/contact.html">Contact</a>
+    </nav>
+  </header>
   <main id="iw-main-content" tabindex="-1">
   <h1>Standalone Greetings</h1>
-  <p>Independent holiday, birthday, and invitation cards outside the web-ecosystem galleries. (39 items)</p>
+  <p class="gallery-intro">Independent holiday, birthday, and invitation cards outside the web-ecosystem galleries. (39 items)</p>
   <div class="grid">
     <figure><a class="card-link" href="0d956b4b09995bd89d674f3f2b8ad355--christmas-doodles-merry-christmas.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/7d7af1f7d1e7d512.jpg" alt="Holiday greeting card design featuring playful hand-drawn Christmas doodles" decoding="async"><span class="card-caption">Merry Christmas Hand-Drawn Doodles Card</span></a></figure>
     <figure><a class="card-link" href="180th-birthday-celebration--1-.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/f3e450907afe8064.webp" alt="Commemorative birthday celebration graphic with festive typography" decoding="async"><span class="card-caption">180th Birthday Celebration Invitation</span></a></figure>
     <figure><a class="card-link" href="50386987-three-purple-candles-on-gray-background-christmas-decoration-advent-mood-.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/3a5d7f6c037697a6.jpg" alt="Seasonal Advent card photograph showing three lit purple candles against a neutral gray backdrop" decoding="async"><span class="card-caption">Advent Three Purple Candles Card</span></a></figure>
-    <figure><a class="card-link" href="68032-full_pin-by-amy-on-christmas-ornaments-pinterest-christmas.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/91fa4607e4cee640.webp" alt="Decorative holiday illustration of hanging Christmas tree ornaments" decoding="async"><span class="card-caption">Hanging Christmas Ornaments Card Art</span></a></figure>
+    <figure><a class="card-link" href="68032-full_pin-by-amy-on-christmas-ornaments-pinterest-christmas.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/91fa4607e4cee640.webp" alt="Decorative holiday illustration of hanging Christmas tree ornaments" decoding="async"><span class="card-caption">Hanging Christmas Ornaments Card Art</span></a></figure>
     <figure><a class="card-link" href="86300663-merry-christmas-background-with-golden-frame-black-and-gold-christmas-background-card-shiny-design-f.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/bb648973e6b2f37e.jpg" alt="Formal holiday greeting card with a shimmering gold frame on a black background" decoding="async"><span class="card-caption">Black and Gold Framed Merry Christmas Card</span></a></figure>
     <figure><a class="card-link" href="a9ec405c1f0dfc29d9c3a5deca9e7986--vinyl-christmas-ornaments-cottage-christmas.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/23949432184c7730.jpg" alt="Rustic cottage-style Christmas card displaying patterned holiday ornaments" decoding="async"><span class="card-caption">Cottage Christmas Ornaments Card</span></a></figure>
-    <figure><a class="card-link" href="black-box-birthday-present-png-transparent-images--5.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/cc80e4bf7a4d1777.webp" alt="Cutout illustration of a black-wrapped birthday present with a ribbon bow" decoding="async"><span class="card-caption">Black Gift Box Birthday Graphic</span></a></figure>
+    <figure><a class="card-link" href="black-box-birthday-present-png-transparent-images--5.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/cc80e4bf7a4d1777.webp" alt="Cutout illustration of a black-wrapped birthday present with a ribbon bow" decoding="async"><span class="card-caption">Black Gift Box Birthday Graphic</span></a></figure>
     <figure><a class="card-link" href="black-christmas-pictures-120044-8942137.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/51f9dbc31631ce71.jpg" alt="Festive dark-toned Christmas card background with seasonal light accents" decoding="async"><span class="card-caption">Dark Winter Holiday Card Background</span></a></figure>
     <figure><a class="card-link" href="black-christmas-pictures-120044-8942137.jpg_1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/59924b86188fa60c.jpg" alt="Alternate framing of the dark winter Christmas greeting card backdrop" decoding="async"><span class="card-caption">Dark Winter Holiday Card Background — Alternate Crop</span></a></figure>
     <figure><a class="card-link" href="catholic-gospel-justice-in-action-beginning-with-forgiveness-postcard.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/c6c97b2e76d54a0c.webp" alt="Outreach postcard highlighting Gospel justice and forgiveness themes" decoding="async"><span class="card-caption">Catholic Gospel Justice in Action Postcard</span></a></figure>
     <figure><a class="card-link" href="christmas_presents.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/1ebaec751fb2559b.jpg" alt="Seasonal holiday visual showing brightly wrapped Christmas gifts" decoding="async"><span class="card-caption">Wrapped Christmas Presents Card</span></a></figure>
     <figure><a class="card-link" href="christmas-cards-sq.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/332e4f2546e5c86d.webp" alt="Square-format Christmas greeting card composition with seasonal lettering" decoding="async"><span class="card-caption">Square Christmas Greeting Card Layout</span></a></figure>
-    <figure><a class="card-link" href="christmas-meal.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/e5afb7cf4a3923e3.webp" alt="Holiday event graphic inviting guests to a festive Christmas meal" decoding="async"><span class="card-caption">Christmas Community Meal Invitation</span></a></figure>
-    <figure><a class="card-link" href="christmas-ornaments-picture-images-hd-8.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/f3c0cba681ea5270.webp" alt="Detailed cutout artwork of glossy holiday ornaments for card layouts" decoding="async"><span class="card-caption">Cluster of Christmas Ornaments Graphic</span></a></figure>
+    <figure><a class="card-link" href="christmas-meal.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/e5afb7cf4a3923e3.webp" alt="Holiday event graphic inviting guests to a festive Christmas meal" decoding="async"><span class="card-caption">Christmas Community Meal Invitation</span></a></figure>
+    <figure><a class="card-link" href="christmas-ornaments-picture-images-hd-8.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/f3c0cba681ea5270.webp" alt="Detailed cutout artwork of glossy holiday ornaments for card layouts" decoding="async"><span class="card-caption">Cluster of Christmas Ornaments Graphic</span></a></figure>
     <figure><a class="card-link" href="christmas-ribbon-tree.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/1f9a1abefbe68719.jpg" alt="Stylized Christmas tree formed from curving holiday ribbons" decoding="async"><span class="card-caption">Christmas Ribbon Tree Card</span></a></figure>
-    <figure><a class="card-link" href="christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/4e3bd9c114f8ff9b.webp" alt="Silhouette Christmas tree accented with small stars for greeting card use" decoding="async"><span class="card-caption">Starry Silhouette Christmas Tree Graphic</span></a></figure>
-    <figure><a class="card-link" href="christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png_1.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/be0df2869d67fb69.webp" alt="Alternate export of the starry Christmas tree silhouette illustration" decoding="async"><span class="card-caption">Starry Silhouette Christmas Tree — Alternate Edition</span></a></figure>
+    <figure><a class="card-link" href="christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/4e3bd9c114f8ff9b.webp" alt="Silhouette Christmas tree accented with small stars for greeting card use" decoding="async"><span class="card-caption">Starry Silhouette Christmas Tree Graphic</span></a></figure>
+    <figure><a class="card-link" href="christmas-tree-png-clipart-starry-silhouette-remarkable-treeing-structural-steelchristmas.png_1.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/be0df2869d67fb69.webp" alt="Alternate export of the starry Christmas tree silhouette illustration" decoding="async"><span class="card-caption">Starry Silhouette Christmas Tree — Alternate Edition</span></a></figure>
     <figure><a class="card-link" href="comfy-christmas-line-break.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/61f64879c3916c6e.jpg" alt="Warm seasonal horizontal divider artwork for holiday newsletters and cards" decoding="async"><span class="card-caption">Cozy Christmas Decorative Divider</span></a></figure>
     <div class="doc-card"><a href="d-e-i-business-card-2017.pdf" target="_blank" rel="noopener">Dominican Ecclesial Institute 2017 Business Card <span class="doc-type">(PDF)</span></a></div>
     <figure><a class="card-link" href="dei-christmas-001-barcode.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/8495c4557be41b48.webp" alt="Back-panel Christmas card graphic incorporating a DEI barcode emblem" decoding="async"><span class="card-caption">DEI Christmas Card Barcode Graphic</span></a></figure>
     <figure><a class="card-link" href="donor-email-invite-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/6a4a555f7a295b7b.jpg" alt="Formal donor invitation banner formatted for email outreach" decoding="async"><span class="card-caption">Donor Appreciation Email Invitation</span></a></figure>
     <figure><a class="card-link" href="football-christmas-image-01.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/8e08f7b02c00c7b4.webp" alt="Playful holiday greeting combining football imagery with Christmas motifs" decoding="async"><span class="card-caption">Football-Themed Christmas Greeting Graphic</span></a></figure>
     <figure><a class="card-link" href="glittery-yellow-christmas-background-eps-vector-file-included-38121313.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/1d6d224521e562f1.jpg" alt="Sparkling golden-yellow festive background designed for holiday cards" decoding="async"><span class="card-caption">Gold Glitter Christmas Card Background</span></a></figure>
-    <figure><a class="card-link" href="hanging_green_christmas_ball_png_clipart-27.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/8258fd833b4a9b70.webp" alt="Single green glass Christmas ornament suspended from a ribbon" decoding="async"><span class="card-caption">Hanging Green Christmas Ornament</span></a></figure>
+    <figure><a class="card-link" href="hanging_green_christmas_ball_png_clipart-27.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/8258fd833b4a9b70.webp" alt="Single green glass Christmas ornament suspended from a ribbon" decoding="async"><span class="card-caption">Hanging Green Christmas Ornament</span></a></figure>
     <div class="doc-card"><a href="happy-birthday-gift-card.pdf" target="_blank" rel="noopener">Happy Birthday Gift Card <span class="doc-type">(PDF)</span></a></div>
     <figure><a class="card-link" href="marketplace-gift-card.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/dd9fadd316c4873d.jpg" alt="Branded gift card layout created for the DEI Marketplace" decoding="async"><span class="card-caption">DEI Marketplace Gift Card Design</span></a></figure>
-    <figure><a class="card-link" href="membership-card-250x250.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/12d48ae2e93f6e80.webp" alt="Square membership card graphic with institutional typography" decoding="async"><span class="card-caption">Square Membership Card Emblem</span></a></figure>
+    <figure><a class="card-link" href="membership-card-250x250.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/12d48ae2e93f6e80.webp" alt="Square membership card graphic with institutional typography" decoding="async"><span class="card-caption">Square Membership Card Emblem</span></a></figure>
     <figure><a class="card-link" href="merry-christmas-hd-images.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/19c89c334d2381e8.jpg" alt="Bright seasonal holiday card displaying Merry Christmas lettering" decoding="async"><span class="card-caption">Merry Christmas Festive Greeting Card</span></a></figure>
     <figure><a class="card-link" href="red_style_christmas_background_art_vector_526792.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/c0f08e837789f748.jpg" alt="Rich red decorative holiday backdrop with stylized seasonal motifs" decoding="async"><span class="card-caption">Crimson Christmas Background Pattern</span></a></figure>
     <figure><a class="card-link" href="red-bow-and-bells-transparent-png-clip-art-image-red-christmas-corner-clipart-bow-and-bells-transparent-png-clip-art-image-border.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/9f343e4ce3e5edbd.jpg" alt="Holiday corner border illustration featuring a red ribbon bow and festive bells" decoding="async"><span class="card-caption">Red Bow and Bells Corner Border</span></a></figure>
@@ -89,23 +101,23 @@
     <div class="doc-card"><a href="sample-invite-diy-host.pdf" target="_blank" rel="noopener">DIY Event Host Sample Invitation <span class="doc-type">(PDF)</span></a></div>
     <div class="doc-card"><a href="seeing-jesus-postcard.pdf" target="_blank" rel="noopener">Seeing Jesus Advent Postcard <span class="doc-type">(PDF)</span></a></div>
     <figure><a class="card-link" href="silver-christmas-background.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/b44a59d71bf95944.jpg" alt="Cool silver-toned festive card backdrop with subtle winter sparkle" decoding="async"><span class="card-caption">Silver Winter Christmas Background</span></a></figure>
-    <figure><a class="card-link" href="silver-christmas-tree-png-1.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/97e9588a401cd13e.webp" alt="Metallic silver stylized Christmas tree illustration on a clean canvas" decoding="async"><span class="card-caption">Silver Christmas Tree Cutout</span></a></figure>
+    <figure><a class="card-link" href="silver-christmas-tree-png-1.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/97e9588a401cd13e.webp" alt="Metallic silver stylized Christmas tree illustration on a clean canvas" decoding="async"><span class="card-caption">Silver Christmas Tree Cutout</span></a></figure>
     <figure><a class="card-link" href="silver-christmas-tree-vector-684234.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/45a5c27a186008b5.jpg" alt="Illustrated silver Christmas tree composition on a seasonal background" decoding="async"><span class="card-caption">Silver Christmas Tree Card Artwork</span></a></figure>
     <figure><a class="card-link" href="snowflakes-on-a-black-background-christmas-vector-22329977.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/a6c63bee649ba05a.jpg" alt="Crisp white snowflakes scattered across a deep black holiday backdrop" decoding="async"><span class="card-caption">Snowflakes on Black Winter Background</span></a></figure>
     <figure><a class="card-link" href="thanksgiving-2-cor-9-15.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/bafa579ee37f3657.jpg" alt="Autumn Thanksgiving card pairing seasonal imagery with scripture from 2 Corinthians 9:15" decoding="async"><span class="card-caption">Thanksgiving Greeting Card — 2 Corinthians 9:15</span></a></figure>
-    <figure><a class="card-link" href="xmasivytrans.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/26a33dfd995bb3e8.webp" alt="Decorative holiday ivy border illustration rendered on a transparent background" decoding="async"><span class="card-caption">Christmas Ivy Garland Overlay</span></a></figure>
+    <figure><a class="card-link" href="xmasivytrans.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/26a33dfd995bb3e8.webp" alt="Decorative holiday ivy border illustration rendered on a transparent background" decoding="async"><span class="card-caption">Christmas Ivy Garland Overlay</span></a></figure>
   </div>
   </main>
   <footer class="gallery-footer">
-    <nav class="gallery-loop" aria-label="Continue exploring">
-      <ul class="gallery-loop-group">
-        <li class="gallery-loop-label">Next / Related</li>
-        <li><a class="gallery-loop-primary" href="../dei-ecosystem/index.html">Next gallery: Dominican Ecclesial Institute &rarr;</a></li>
-      </ul>
-      <ul class="gallery-loop-group">
-        <li><a href="../../Ian-Wood/work.html">&larr; Back to Work</a></li>
-        <li><a href="../../Ian-Wood/contact.html">Contact</a></li>
-      </ul>
+    <nav class="iw-browse-loop" aria-label="Continue exploring">
+      <div class="iw-loop-group">
+        <span class="iw-loop-label">Next / Related</span>
+        <a class="iw-loop-primary" href="../dei-ecosystem/index.html">Next gallery: Dominican Ecclesial Institute &rarr;</a>
+      </div>
+      <div class="iw-loop-group">
+        <a href="../../Ian-Wood/work.html">&larr; Back to Work</a>
+        <a href="../../Ian-Wood/contact.html">Contact</a>
+      </div>
     </nav>
   </footer>
 </body>

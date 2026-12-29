@@ -3,75 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>St. Andre Bessette Catholic Church — Portfolio Gallery</title>
-  <meta name="description" content="Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.">
+  <title>St. André Bessette Catholic Church — Portfolio Gallery</title>
+  <meta name="description" content="Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church by Ian Alen Wood.">
   <link rel="canonical" href="https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ian Alen Wood | Portfolio">
-  <meta property="og:title" content="St. Andre Bessette Catholic Church — Portfolio Gallery">
-  <meta property="og:description" content="Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.">
+  <meta property="og:title" content="St. André Bessette Catholic Church — Portfolio Gallery">
+  <meta property="og:description" content="Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church by Ian Alen Wood.">
   <meta property="og:url" content="https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/">
   <meta property="og:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portrait of Ian Alen Wood against a dark studio background — Nonprofit Leadership, Communications, Design &amp; Technology">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="St. Andre Bessette Catholic Church — Portfolio Gallery">
-  <meta name="twitter:description" content="Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.">
+  <meta name="twitter:title" content="St. André Bessette Catholic Church — Portfolio Gallery">
+  <meta name="twitter:description" content="Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church by Ian Alen Wood.">
   <meta name="twitter:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg">
   <meta name="twitter:image:alt" content="Portrait of Ian Alen Wood against a dark studio background — Nonprofit Leadership, Communications, Design &amp; Technology">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
   <style>
+    :root{color-scheme:dark;--bg:#100d0b;--surface:#171512;--surface-alt:#24201a;--text:#f5ebdf;--muted:#c9b29a;--gold:#e3b681;--line:#504538;--parchment:#f7f4eb}
     *{box-sizing:border-box}
-    body{margin:0;background:#0e1116;color:#e6edf3;font-family:system-ui,sans-serif;padding:clamp(1.25rem,4vw,2rem)}
-    a{color:#79c0ff}
-    h1{text-wrap:balance}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.5rem}
-    figure,.doc-card{margin:0;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:.75rem}
-    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#0b0d10;border-radius:4px;display:block}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+    a{color:var(--gold)}
+    header.iw-return{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px clamp(12px,3vw,36px);padding:12px 5%;background:#100d0b;border-bottom:1px solid var(--line);color:#f6dfbc;font:11px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    header.iw-return a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+    header.iw-return a:first-child{margin-right:auto;font:italic 26px/1 Georgia,serif;letter-spacing:-.08em;text-transform:none}
+    header.iw-return a:hover{color:var(--gold);text-decoration:underline}
+    main,.gallery-footer{max-width:1440px;margin:0 auto;padding:clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,4vw,2.5rem)}
+    .gallery-footer{padding-top:0}
+    h1{margin:0 0 .5rem;font:400 clamp(1.9rem,3.5vw,2.75rem)/1.12 Georgia,Cambria,'Times New Roman',serif;letter-spacing:-.025em;color:var(--text);text-wrap:balance}
+    .gallery-intro{margin:0;color:var(--muted);font-size:.95rem;max-width:72ch}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-top:1.75rem}
+    figure,.doc-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem;transition:border-color .18s ease,background-color .18s ease}
+    figure:hover,.doc-card:hover{border-color:var(--gold);background:var(--surface-alt)}
+    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#100d0b;border-radius:4px;display:block}
+    img.tile-light{background:var(--parchment);padding:.65rem}
     .card-link{display:block;color:inherit;text-decoration:none}
-    .card-link:hover .card-caption{text-decoration:underline}
-    .card-caption,figcaption,.doc-card a{display:block;margin-top:.5rem;font-size:.85rem;word-break:break-word;overflow-wrap:anywhere}
-    .doc-card a{margin-top:0;min-height:24px}
-    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:#8b949e}
-    .gallery-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #30363d}
-    .gallery-loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem}
-    .gallery-loop-group{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;list-style:none;margin:0;padding:0}
-    .gallery-loop-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8b949e}
-    .gallery-loop a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid #30363d;border-radius:6px;background:#161b22;color:#79c0ff;text-decoration:none;font-size:.875rem;font-weight:500}
-    .gallery-loop a:hover{border-color:#79c0ff;background:#1f2733;color:#e6edf3}
-    .gallery-loop a.gallery-loop-primary{border-color:#58a6ff;color:#e6edf3;background:#1c2a3a}
-    .gallery-loop a.gallery-loop-primary:hover{background:#243850}
+    .card-link:hover .card-caption{color:var(--gold);text-decoration:underline}
+    .card-caption,figcaption,.doc-card a{display:block;margin-top:.65rem;font-size:.85rem;line-height:1.4;color:var(--text);word-break:break-word;overflow-wrap:anywhere}
+    .doc-card a{margin-top:0;min-height:24px;color:var(--gold);text-decoration:none}
+    .doc-card a:hover{color:var(--text);text-decoration:underline}
+    .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:var(--muted)}
+    @media(max-width:420px){header.iw-return{padding:8px 3%;gap:4px 10px;font-size:10px;letter-spacing:.04em}header.iw-return a:first-child{font-size:21px}}
+    @media(prefers-reduced-motion:reduce){figure,.doc-card{transition:none}}
   </style>
   <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#imagegallery","url":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/","name":"St. Andre Bessette Catholic Church — Portfolio Gallery","description":"Selected photography, outreach graphics, and visual archive items for St. Andre Bessette Catholic Church by Ian Alen Wood.","inLanguage":"en","isPartOf":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website"},"author":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg"},"breadcrumb":{"@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ian Alen Wood","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"ListItem","position":2,"name":"Selected Work","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html"},{"@type":"ListItem","position":3,"name":"St. Andre Bessette Gallery","item":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#imagegallery","url":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/","name":"St. André Bessette Catholic Church — Portfolio Gallery","description":"Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church by Ian Alen Wood.","inLanguage":"en","isPartOf":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website"},"author":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg"},"breadcrumb":{"@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ian Alen Wood","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"ListItem","position":2,"name":"Selected Work","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html"},{"@type":"ListItem","position":3,"name":"St. André Bessette Gallery","item":"https://eyaliamlw1146.github.io/portfolio/galleries/st-andre/"}]}]}</script>
 </head>
 <body>
 <a class="iw-skip" href="#iw-main-content">Skip to main content</a>
-  <nav aria-label="Portfolio navigation"><p><a href="../../index.html">← Back to Portfolio</a></p></nav>
+  <header class="iw-return">
+    <nav aria-label="Portfolio navigation">
+      <a href="../../Ian-Wood/index.html#portrait" aria-label="IW — Return to portrait"><i>IW</i></a>
+      <a href="../../Ian-Wood/index.html#sphere">Collections</a>
+      <a href="../../Ian-Wood/conversation.html">Meet Ian</a>
+      <a href="../../Ian-Wood/contact.html">Contact</a>
+    </nav>
+  </header>
   <main id="iw-main-content" tabindex="-1">
-  <h1>St. Andre Bessette Catholic Church (6 items)</h1>
+  <h1>St. André Bessette Catholic Church</h1>
+  <p class="gallery-intro">Selected photography, outreach graphics, and visual archive items for St. André Bessette Catholic Church. (6 items)</p>
   <div class="grid">
-    <figure><a class="card-link" href="st.-andre-barber-new-hours.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/08beecdd6c6e5893.webp" alt="Informational outreach graphic announcing updated barber service hours for St. Andre Bessette Catholic Church" decoding="async"><span class="card-caption">St. Andre Barber Service New Hours</span></a></figure>
-    <figure><a class="card-link" href="st.-andre-bessette--2-.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/ec88382acccd002b.webp" alt="Parish identity graphic featuring St. Andre Bessette Catholic Church branding" decoding="async"><span class="card-caption">St. Andre Bessette Parish Graphic</span></a></figure>
-    <figure><a class="card-link" href="st.-andre-bessette-outside-front.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/94e673f34f26c850.jpg" alt="Street-level photograph of the front entrance of St. Andre Bessette Catholic Church in downtown Portland" decoding="async"><span class="card-caption">St. Andre Bessette Exterior Front View</span></a></figure>
-    <figure><a class="card-link" href="st-andre-bessette-stained-glass-portrait.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/2087246520b25c4e.jpg" alt="Photograph of a stained-glass window depicting St. Andre Bessette" decoding="async"><span class="card-caption">St. Andre Bessette Stained Glass Portrait</span></a></figure>
-    <figure><a class="card-link" href="st-andre-bessette-with-house.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/aa7c605e080adadd.jpg" alt="Exterior photograph showing St. Andre Bessette Catholic Church alongside the adjacent hospitality house" decoding="async"><span class="card-caption">St. Andre Bessette Church and Hospitality House</span></a></figure>
-    <figure><a class="card-link" href="wri12_andrew_signature_bk.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/c1d4ed83ec1c4d74.webp" alt="Black-ink handwritten signature graphic on a light background" decoding="async"><span class="card-caption">Andrew Calligraphy Signature Mark</span></a></figure>
+    <figure><a class="card-link" href="st.-andre-barber-new-hours.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/08beecdd6c6e5893.webp" alt="Informational outreach graphic announcing updated barber service hours for St. André Bessette Catholic Church" decoding="async"><span class="card-caption">St. André Barber Service New Hours</span></a></figure>
+    <figure><a class="card-link" href="st.-andre-bessette--2-.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/ec88382acccd002b.webp" alt="Parish identity graphic featuring St. André Bessette Catholic Church branding" decoding="async"><span class="card-caption">St. André Bessette Parish Graphic</span></a></figure>
+    <figure><a class="card-link" href="st.-andre-bessette-outside-front.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/94e673f34f26c850.jpg" alt="Street-level photograph of the front entrance of St. André Bessette Catholic Church in downtown Portland" decoding="async"><span class="card-caption">St. André Bessette Exterior Front View</span></a></figure>
+    <figure><a class="card-link" href="st-andre-bessette-stained-glass-portrait.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/2087246520b25c4e.jpg" alt="Photograph of a stained-glass window depicting St. André Bessette" decoding="async"><span class="card-caption">St. André Bessette Stained Glass Portrait</span></a></figure>
+    <figure><a class="card-link" href="st-andre-bessette-with-house.jpg" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/aa7c605e080adadd.jpg" alt="Exterior photograph showing St. André Bessette Catholic Church alongside the adjacent hospitality house" decoding="async"><span class="card-caption">St. André Bessette Church and Hospitality House</span></a></figure>
+    <figure><a class="card-link" href="wri12_andrew_signature_bk.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/c1d4ed83ec1c4d74.webp" alt="Black-ink handwritten signature graphic on a light background" decoding="async"><span class="card-caption">Andrew Calligraphy Signature Mark</span></a></figure>
   </div>
   </main>
   <footer class="gallery-footer">
-    <nav class="gallery-loop" aria-label="Continue exploring">
-      <ul class="gallery-loop-group">
-        <li class="gallery-loop-label">Next / Related</li>
-        <li><a class="gallery-loop-primary" href="../greeting-cards/index.html">Next gallery: Standalone Greetings &rarr;</a></li>
-      </ul>
-      <ul class="gallery-loop-group">
-        <li><a href="../../Ian-Wood/work.html">&larr; Back to Work</a></li>
-        <li><a href="../../Ian-Wood/contact.html">Contact</a></li>
-      </ul>
+    <nav class="iw-browse-loop" aria-label="Continue exploring">
+      <div class="iw-loop-group">
+        <span class="iw-loop-label">Next / Related</span>
+        <a class="iw-loop-primary" href="../greeting-cards/index.html">Next gallery: Standalone Greetings &rarr;</a>
+      </div>
+      <div class="iw-loop-group">
+        <a href="../../Ian-Wood/work.html">&larr; Back to Work</a>
+        <a href="../../Ian-Wood/contact.html">Contact</a>
+      </div>
     </nav>
   </footer>
 </body>

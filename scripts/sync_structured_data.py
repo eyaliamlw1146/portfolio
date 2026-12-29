@@ -112,9 +112,9 @@ UNCOVERED_PAGE_CONFIG: dict[str, tuple[str, str, str | None, str]] = {
     # Galleries
     "galleries/dei-ecosystem/index.html": ("ImageGallery", "author", "work", "Dominican Ecclesial Institute Gallery"),
     "galleries/greeting-cards/index.html": ("ImageGallery", "author", "work", "Standalone Greetings Gallery"),
-    "galleries/iw-community/index.html": ("ImageGallery", "author", "work", "IW Home Community Gallery"),
+    "galleries/iw-community/index.html": ("ImageGallery", "author", "work", "IW HomeCommunity Gallery"),
     "galleries/iw-homesource/index.html": ("ImageGallery", "author", "work", "IW HomeSource Gallery"),
-    "galleries/st-andre/index.html": ("ImageGallery", "author", "work", "St. Andre Bessette Gallery"),
+    "galleries/st-andre/index.html": ("ImageGallery", "author", "work", "St. André Bessette Gallery"),
     # Policy pages
     "Ian-Wood/privacy.html": ("WebPage", "author", None, "Privacy Notice"),
     "Ian-Wood/cookies.html": ("WebPage", "author", None, "Cookies & Site Preferences"),

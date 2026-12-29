@@ -89,6 +89,8 @@ async function run() {
       ['galleries/dei-ecosystem/index.html',1440,900],
       ['galleries/greeting-cards/index.html',1440,900],
       ['Ian-Wood/collection.html#dei',390,844],
+      ['Ian-Wood/discourse.html',1440,900],
+      ['Ian-Wood/discourse.html',390,844],
       ['Ian-Wood/discourse.html#jan18',390,844],
       ['Ian-Wood/discourse.html#apr18',390,844],
       ['Ian-Wood/scholarship-accessible.html',320,640],
@@ -130,6 +132,18 @@ async function run() {
         await page.keyboard.press('Tab');
         const skip=await page.evaluate(()=>document.activeElement?.getAttribute('href')==='#transcript-main');
         if(!skip)failures.push(label+': transcript skip link not reachable as first Tab stop');
+      }
+      if(file==='Ian-Wood/discourse.html'){
+        const covers=await page.evaluate(()=>[...document.querySelectorAll('.cover img')].map(img=>{
+          const r=img.getBoundingClientRect();
+          return {src:img.getAttribute('src'),width:r.width,height:r.height,ratio:r.height?r.width/r.height:0};
+        }));
+        const expected=560/725;
+        if(covers.length<6)failures.push(label+': expected 6 Discourse covers, found '+covers.length);
+        for(const c of covers){
+          if(!c.width||!c.height||Math.abs(c.ratio-expected)>0.03)
+            failures.push(label+': cover '+c.src+' aspect ratio '+c.ratio.toFixed(3)+' ('+Math.round(c.width)+'x'+Math.round(c.height)+') outside 560/725 tolerance');
+        }
       }
       if(file==='Ian-Wood/index.html'){
         const state=()=>page.evaluate(()=>{

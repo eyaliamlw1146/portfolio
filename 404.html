@@ -73,6 +73,17 @@
       text-transform: none;
     }
     header.iw-return a:hover { text-decoration: underline; }
+    @media (max-width: 420px) {
+      header.iw-return {
+        padding: 8px 3%;
+        gap: 4px 8px;
+        font-size: 9.5px;
+        letter-spacing: .03em;
+      }
+      header.iw-return a:first-child {
+        font-size: 20px;
+      }
+    }
     main {
       flex: 1 0 auto;
       width: min(820px, 90%);
