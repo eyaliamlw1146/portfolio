@@ -248,7 +248,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
 
     rendered_items = "\n".join(render_item(item, gallery_dir) for item in items)
 
-    return (
+    rendered_html = (
         "<!doctype html>\n"
         '<html lang="en">\n'
         "<head>\n"
@@ -335,6 +335,12 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "</body>\n"
         "</html>\n"
     )
+    import sync_structured_data
+
+    rel_path = f"galleries/{slug}/index.html"
+    head_info = sync_structured_data.parse_head_info(rendered_html)
+    jsonld = sync_structured_data.build_structured_data(rel_path, head_info)
+    return sync_structured_data.sync_html_jsonld(rendered_html, jsonld)
 
 
 def validate_generated_html(slug: str, rendered: str, expected_count: int) -> list[str]:
