@@ -36,6 +36,7 @@ python3 scripts/check-references.py
 python3 scripts/check-html-quality.py
 python3 scripts/check-image-budgets.py
 python3 scripts/sync_social_meta.py --check
+python3 scripts/sync_structured_data.py --check
 python3 scripts/build-galleries.py --check
 python3 -m py_compile scripts/*.py
 

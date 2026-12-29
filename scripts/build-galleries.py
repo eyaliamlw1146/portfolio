@@ -15,6 +15,12 @@ import re
 import sys
 from pathlib import Path
 
+SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import sync_structured_data
+
 FORBIDDEN_EXT_RE = re.compile(r"\.(?:png|jpe?g|svg|pdf|webp|mp4|gif|dpi)\b", re.IGNORECASE)
 FORBIDDEN_COPY_RE = re.compile(r"\bcopy\s+of\b", re.IGNORECASE)
 FORBIDDEN_STOCK_ID_RE = re.compile(r"\b\d{6,}\b")
@@ -211,7 +217,7 @@ def render_gallery_html(gallery: dict) -> str:
 
     rendered_items = "\n".join(render_item(item) for item in items)
 
-    return (
+    rendered = (
         "<!doctype html>\n"
         '<html lang="en">\n'
         "<head>\n"
@@ -286,6 +292,10 @@ def render_gallery_html(gallery: dict) -> str:
         "</body>\n"
         "</html>\n"
     )
+    rel_path = f"galleries/{slug}/index.html"
+    head_info = sync_structured_data.parse_head_info(rendered)
+    jsonld = sync_structured_data.build_structured_data(rel_path, head_info)
+    return sync_structured_data.sync_html_jsonld(rendered, jsonld)
 
 
 def validate_generated_html(slug: str, rendered: str, expected_count: int) -> list[str]:
