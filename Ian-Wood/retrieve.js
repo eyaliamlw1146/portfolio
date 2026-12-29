@@ -1,6 +1,6 @@
 const IanSearch=(()=>{
  const facts=portfolioFacts,byId=Object.fromEntries(facts.map(f=>[f.id,f]));
- const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\b(k )?d e (i|eye)\b/g,(_,k)=>k?'kdei':'dei').replace(/\bc b f\b/g,'cbf').replace(/\ba i\b/g,'ai').replace(/\bhome (source|community)\b/g,'home$1').replace(/\bi w\b/g,'iw').replace(/\bsaint\b/g,'st').replace(/\bthe ology\b/g,'theology');
+ const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\b(k )?d e (i|eye)\b/g,(_,k)=>k?'kdei':'dei').replace(/\bc b f\b/g,'cbf').replace(/\ba i\b/g,'ai').replace(/\bc v\b/g,'cv').replace(/\blinked in\b/g,'linkedin').replace(/\bhome (source|community)\b/g,'home$1').replace(/\bi w\b/g,'iw').replace(/\bsaint\b/g,'st').replace(/\bthe ology\b/g,'theology');
  const stop=new Set('a an the or in of you your yours yourself our to for have been can with it all i me my us some to does is had at did what how when why where do on about that this an these those they which as would and are were who was will be could should tell say more give please there he his him from by any has like much many out help make made their also up into through during before after do work worked working experience role project projects talk know want show most now then here compare between both take get name'.split(' '));
  function tokens(t){return [...new Set(clean(t).split(' ').filter(w=>w&&!stop.has(w)).map(w=>w.length>4?w.replace(/ies$/,'y').replace(/s$/,''):w))]}
  const has=(text,tag)=>(' '+text+' ').includes(' '+tag+' ');
@@ -61,7 +61,11 @@ const IanSearch=(()=>{
    if(/\b(nonprofit administration|nonprofit experience|nonprofit work|nonprofit leadership|experience in nonprofits)\b/.test(q))return pick('portland','dei');
    if(q==="what have you done")return pick("career","skills");
    if(/\b(who are you|last name|first name|middle name|full name|your name|ians name|ian s name)\b/.test(q))return pick('intro');
-   if(/\b(looking for work|how can i hire|how do i hire|open to work|looking for a job|are you hiring|can i hire)\b/.test(q))return result([byId.contact],'Please contact me directly about availability. '+byId.contact.body,false);
+   if(/\b(resume|cv|curriculum vitae)\b/.test(q)&&!/\b(scholarships?|fellowships?|grants?|awards?)\b/.test(q))return result([byId.resume,byId.employers],byId.resume.body,false);
+   if(/\blinkedin\b/.test(q))return result([byId.linkedin,byId.employers],byId.linkedin.body,false);
+   if(/\b(employers? page|for employers|recruiter|recruiters|hiring manager|hiring page|hiring packet|hiring overview)\b/.test(q)||(/\bhiring\b/.test(q)&&!/\bare you hiring\b/.test(q)))return result([byId.employers,byId.resume],byId.employers.body,false);
+   if(/\b(skills? (page|directory|index|list)|all skills|full skills|searchable skills|291 skills)\b/.test(q))return result([byId.skillsDirectory,byId.skills],byId.skillsDirectory.body,false);
+   if(/\b(looking for work|how can i hire|how do i hire|open to work|looking for a job|are you hiring|can i hire)\b/.test(q))return result([byId.contact,byId.employers],'Please contact me directly about availability. '+byId.contact.body,false);
    if(/\b(see your work|find your work|view your work|your website|see the portfolio|see your portfolio)\b/.test(q))return result([{id:'work',title:'Explore my work',url:'index.html#circle'}],'Open the rotating collection to explore my work by subject, from design and film to research and writing.',false);
    if(/\b(what is dei|what does dei stand for|what was dei)\b/.test(q)&&/\b(marketplace|market place|dialogues|missions|book club|bookclub|retreats)\b/.test(q))return pick(/market/.test(q)?'market':/dialog/.test(q)?'dialogues':/missions/.test(q)?'missions':/retreat/.test(q)?'retreats':'book');
    if(/\b(code|programming|coding|computer languages)\b/.test(q))return pick('web');
@@ -137,7 +141,7 @@ const IanSearch=(()=>{
    }
    if(/\b(what programs|which programs|programs at dei|dei programs|programs did you|what events)\b/.test(q))return pick('breadth');
    if(/\b(cbf|business forum)\b/.test(q)&&/\btap\b/.test(q))return result([byId.cbf,byId.tap],'I scheduled the events, recruited speakers and opened each gathering for both programs. CBF Network brought business professionals together to discuss faith and work. Theology on Tap was our outreach to younger generations in Albuquerque.');
-   if(/\b(how can you help|how can you contribute|what can you offer|why hire|why should|what can you bring|strongest skills|what are your skills|what can you do|good at|skill set|strengths|unique|sets you apart)\b/.test(q))return result([byId.skills,byId.urban,byId.cbf],sentence(byId.skills)+' '+sentence(byId.urban)+' '+sentence(byId.cbf));
+   if(/\b(how can you help|how can you contribute|what can you offer|why hire|why should|what can you bring|strongest skills|what are your skills|what can you do|good at|skill set|strengths|unique|sets you apart)\b/.test(q)||q==='skills')return result([byId.skillsDirectory,byId.skills,byId.urban,byId.cbf],sentence(byId.skills)+' '+sentence(byId.skillsDirectory)+' '+sentence(byId.urban));
    if(/\b(what did you do|what was your job|responsibilities|your role|job title|what skills|did you work)\b/.test(q)&&employers.length&&!/lumen|network|tap|market|mission|dialogue|radio|cbf|book club/.test(q))return pick(employers[0].id);
    if(/\b(leadership style|type of leader|kind of leader|manage people|lead a team)\b/.test(q))return pick('style');
    if(/\b(impact|outcomes|results|achievement|achievements|accomplishment|accomplishments|proud of)\b/.test(q)&&!q.includes('scholarship'))return result([byId.meals,byId.urban],byId.meals.body+' '+sentence(byId.urban));

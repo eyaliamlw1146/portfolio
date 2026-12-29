@@ -251,7 +251,7 @@ const portfolioFacts = [
   "id": "career",
   "title": "Experience",
   "url": "experience.html#roles",
-  "terms": "work,experience,career,employment,jobs,worked,resume,nonprofit,leadership,work history,career path,professional background,professional experience,previous roles,nonprofits,responsibilities,employers,employment history,places of employment,professional history",
+  "terms": "work,experience,career,employment,jobs,worked,nonprofit,leadership,work history,career path,professional background,professional experience,previous roles,nonprofits,responsibilities,employers,employment history,places of employment,professional history",
   "body": "My experience spans nonprofit leadership, research, retail, and operations. You can explore the responsibilities I held at each organization in my work history.",
   "kind": "topic"
  },
@@ -261,6 +261,38 @@ const portfolioFacts = [
   "url": "contact.html",
   "terms": "contact,reach you,email,collaborate,collaboration,get in touch,available,hire,reach out,connect with you,work with you,work together,email address,e mail,book you,speaking engagement,contact information,professional opportunities",
   "body": "You can reach me at eyaliamlw@gmail.com for professional inquiries, creative collaborations, research or speaking invitations.",
+  "kind": "topic"
+ },
+ {
+  "id": "resume",
+  "title": "Résumé (PDF)",
+  "url": "Ian-Wood-Resume.pdf?v=13.0",
+  "terms": "resume,résumé,cv,curriculum vitae,download resume,download cv,pdf resume,resume pdf,two page resume,hiring packet",
+  "body": "You can download my two-page résumé as a PDF directly from this portfolio. It summarizes my work in nonprofit leadership, volunteer coordination, communications, operations and research.",
+  "kind": "topic"
+ },
+ {
+  "id": "employers",
+  "title": "For employers",
+  "url": "employers.html",
+  "terms": "employers page,for employers,hiring page,hiring manager,recruiter,recruiters,recruiter page,selected work for employers,employer overview,hiring overview",
+  "body": "My employers page highlights selected work in volunteer programs, editorial direction, public programs and business operations, along with my résumé download and LinkedIn profile.",
+  "kind": "topic"
+ },
+ {
+  "id": "skillsDirectory",
+  "title": "Skills & competencies directory",
+  "url": "skills.html",
+  "terms": "skills directory,skills index,skills page,full skills,searchable skills,competencies,291 skills,all skills,skill list",
+  "body": "My searchable skills directory indexes 291 professional, technical and academic competencies across 12 fields, each linked to related portfolio evidence.",
+  "kind": "topic"
+ },
+ {
+  "id": "linkedin",
+  "title": "LinkedIn profile",
+  "url": "https://www.linkedin.com/in/iamlw/",
+  "terms": "linkedin,linked in,linkedin profile,linkedin url,social profile,professional profile",
+  "body": "You can view my professional profile and connect with me on LinkedIn at linkedin.com/in/iamlw.",
   "kind": "topic"
  },
  {
