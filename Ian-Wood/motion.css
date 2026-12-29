@@ -51,6 +51,6 @@
 #chapters a:nth-child(even){animation-delay:-4s}
 #chapters a:nth-child(3n){animation-delay:-2s}
 #chapters a:is(:hover,:focus-visible){animation-play-state:paused}
-@keyframes float{from{top:-3px}to{top:3px}}
+@keyframes float{from{translate:0 -3px}to{translate:0 3px}}
 }
 @media(max-width:350px){.header{gap:9px}.header .quiet-link,.header .welcome-sound-toggle{font-size:8px}}

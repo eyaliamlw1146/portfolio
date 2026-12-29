@@ -1,7 +1,12 @@
 (()=>{
 const $=id=>document.getElementById(id),orb=$('orbit'),items=window.sphereItems,tiles=[],tau=2*Math.PI;
 let angle=0,speed=0,goal=null,drag=null,hover=-1,selected=-1,paused=false,visible=false,last=0,frame=0,block=false;
+let orbWidth=0,orbR=0,hotIndex=-1,litIndex=-1,lastAngle=NaN,lastR=NaN,lastFront=0;
 const still=()=>document.documentElement.classList.contains('still');
+function measureOrbit(){
+ const w=orb.clientWidth||orb.getBoundingClientRect().width;
+ if(w>0&&w!==orbWidth){orbWidth=w;orbR=w*.43}
+}
 function select(i){
  if(i===selected)return;
  if(selected>=0)tiles[selected].el.tabIndex=-1;
@@ -30,7 +35,7 @@ for(const [row,count] of [5,8,11,11,8,5].entries()){
   const i=tiles.length,item=items[i],el=document.createElement('a'),img=new Image();
   img.dataset.src=item.src;img.loading='lazy';img.decoding='async';img.alt=item.title;el.href=item.url;el.className='tile';el.draggable=false;el.tabIndex=-1;
   el.append(img);orb.append(el);
-  tiles.push({el,a:tau*(k+(row%2)*.45)/count,y:Math.sin(lat),r:Math.cos(lat)});
+  tiles.push({el,a:tau*(k+(row%2)*.45)/count,y:Math.sin(lat),r:Math.cos(lat),z:0,zIndex:'',opacity:'',pointerEvents:''});
   el.onpointerenter=e=>{if(e.pointerType==='mouse'&&!drag&&goal===null){hover=i;speed=0;select(i);wake()}};
   el.onpointerleave=()=>{if(hover===i){hover=-1;wake()}};
   el.onfocus=()=>{if(el.matches(':focus-visible'))choose(i)};
@@ -46,22 +51,44 @@ function draw(now){
  }else if(!drag&&hover<0&&!still()){
   angle+=dt*(speed+(paused?0:.000085));speed*=Math.exp(-dt/320);
  }
- const box=orb.getBoundingClientRect(),R=box.width*.43;
-
- let best=-2,front=0;
- tiles.forEach(({el,a,y,r},i)=>{
-  const x=Math.sin(a+angle)*r,z=Math.cos(a+angle)*r;
-  const u=x*.983+y*.18,v=y*.983-x*.18;
-  if(z>best){front=i;best=z}
+ const R=orbR;
+ if(!R)return;
+ const geomChanged=angle!==lastAngle||R!==lastR;
+ let best=-2,front=lastFront,nextHot=-1,nextLit=-1;
+ for(let i=0;i<tiles.length;i++){
+  const tile=tiles[i],{el,a,y,r}=tile;
+  let z=tile.z;
+  if(geomChanged){
+   const x=Math.sin(a+angle)*r;
+   z=Math.cos(a+angle)*r;
+   tile.z=z;
+   const u=x*.983+y*.18,v=y*.983-x*.18;
+   if(z>best){front=i;best=z}
+   const size=.81+z*.34;
+   el.style.transform='translate(-50%,-50%) translate3d('+u*R+'px,'+v*R+'px,0) perspective(550px) rotateY('+(-x*46)+'deg) rotateX('+(y*32)+'deg) scale('+size+')';
+  }
   const hot=hover===i||(paused&&selected===i&&!drag&&goal===null);
-  const size=.81+z*.34,space=R;
-  el.classList.toggle('hot',hot);
-  el.classList.toggle('lit',i===selected&&!hot&&!drag&&hover<0);
-  el.style.transform='translate(-50%,-50%) translate3d('+u*space+'px,'+v*space+'px,0) perspective(550px) rotateY('+(-x*46)+'deg) rotateX('+(y*32)+'deg) scale('+size+')';
-  el.style.zIndex=hot?300:Math.round(110+z*100);
-  el.style.opacity=hot?1:Math.min(1,.53+z*.74);
-  el.style.pointerEvents=z<-.03?'none':'auto';
- });
+  const lit=i===selected&&!hot&&!drag&&hover<0;
+  if(hot)nextHot=i;
+  if(lit)nextLit=i;
+  const zIndex=String(hot?300:Math.round(110+z*100));
+  if(zIndex!==tile.zIndex){tile.zIndex=zIndex;el.style.zIndex=zIndex}
+  const opacity=(hot?1:Math.min(1,.53+z*.74)).toFixed(2);
+  if(opacity!==tile.opacity){tile.opacity=opacity;el.style.opacity=opacity}
+  const pointerEvents=z<-.03?'none':'auto';
+  if(pointerEvents!==tile.pointerEvents){tile.pointerEvents=pointerEvents;el.style.pointerEvents=pointerEvents}
+ }
+ if(geomChanged){lastAngle=angle;lastR=R;lastFront=front;orb._sphereAngle=angle}
+ if(nextHot!==hotIndex){
+  if(hotIndex>=0)tiles[hotIndex].el.classList.remove('hot');
+  if(nextHot>=0)tiles[nextHot].el.classList.add('hot');
+  hotIndex=nextHot;
+ }
+ if(nextLit!==litIndex){
+  if(litIndex>=0)tiles[litIndex].el.classList.remove('lit');
+  if(nextLit>=0)tiles[nextLit].el.classList.add('lit');
+  litIndex=nextLit;
+ }
  if(hover<0&&goal===null&&(!paused||drag||Math.abs(speed)>.00001||selected<0))select(front);
  if(goal!==null||(!still()&&!drag&&hover<0&&(!paused||Math.abs(speed)>.00001)))wake()
 }
@@ -73,8 +100,9 @@ orb.onpointermove=e=>{
  if(!drag||e.pointerId!==drag.id)return;
  const dx=e.clientX-drag.x;
  if(!block&&Math.abs(dx)<5)return;
+ if(!orbWidth)return;
  block=true;hover=-1;orb.setPointerCapture(e.pointerId);
- const step=dx*3/orb.clientWidth;
+ const step=dx*3/orbWidth;
  speed=still()||paused?0:Math.max(-.006,Math.min(.006,step/Math.max(12,e.timeStamp-drag.t)));
  angle+=step;drag.x=e.clientX;drag.t=e.timeStamp;wake()
 };
@@ -91,13 +119,41 @@ $('sphere').onkeydown=e=>{
 function sync(){pause(still());speed=0;wake()}
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 select(13);
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){loadTiles();wake()}}).observe(orb);
+if(typeof ResizeObserver!=='undefined'){
+ new ResizeObserver(entries=>{
+  const w=entries[0]?.contentRect?.width;
+  if(w>0&&w!==orbWidth){orbWidth=w;orbR=w*.43;wake()}
+ }).observe(orb);
+}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){if(!orbWidth)measureOrbit();loadTiles();wake()}}).observe(orb);
 new MutationObserver(()=>{if(!orb.classList.contains('assembling'))wake()}).observe(orb,{attributes:true,attributeFilter:['class']});
-addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});sync();
-const dialog=IanDialogue.create(),form=$('quick'),input=form.querySelector('input');
-function ask(q){
+addEventListener('resize',()=>{measureOrbit();wake()},{passive:true});sync();
+const form=$('quick'),input=form.querySelector('input');
+let dialog=null,dialogPromise=null,askToken=0;
+function ensureDialogue(){
+ if(dialog)return Promise.resolve(dialog);
+ if(typeof IanDialogue!=='undefined'){dialog=IanDialogue.create();return Promise.resolve(dialog)}
+ if(!dialogPromise){
+  const load=window.iwLoadScript;
+  const loadKnowledge=window.iwLoadKnowledge||(()=>typeof portfolioFacts!=='undefined'?Promise.resolve():load('knowledge.js?v=editorial4'));
+  dialogPromise=(async()=>{
+   await loadKnowledge();
+   if(typeof IanSearch==='undefined')await load('retrieve.js?v=presence14');
+   if(typeof IanDialogue==='undefined')await load('dialogue.js?v=chapters');
+   dialog=IanDialogue.create();
+   return dialog;
+  })().catch(err=>{dialogPromise=null;throw err});
+ }
+ return dialogPromise;
+}
+async function ask(q){
  if(!q.trim())return;
- const result=dialog.compose(q),out=$('response');
+ const token=++askToken,out=$('response');
+ if(!dialog)out.textContent='Loading conversation…';
+ let d;
+ try{d=await ensureDialogue()}catch{if(token===askToken)out.textContent='Unable to load the conversation index right now. Please try your question again.';return}
+ if(token!==askToken)return;
+ const result=d.compose(q);
  out.textContent=result.text;
  for(const entry of result.items.slice(0,2)){
   if(!entry.url||Array.from(out.children).some(a=>a.getAttribute('href')===entry.url))continue;
@@ -108,6 +164,7 @@ function ask(q){
  input.value='';input.placeholder='Ask a follow-up…';
  out.scrollIntoView({block:'nearest'})
 }
+input.addEventListener('focus',()=>{if(!dialog)ensureDialogue().catch(()=>{})});
 form.onsubmit=e=>{e.preventDefault();ask(input.value)};
 $('ideas').onclick=e=>{if(e.target.matches('button'))ask(e.target.textContent)};
 for(const id of ['original','voice'])$(id).addEventListener('play',()=>$(id==='voice'?'original':'voice').pause());

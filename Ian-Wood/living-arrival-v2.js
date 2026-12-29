@@ -42,8 +42,22 @@ voice.addEventListener('ended',()=>{phase='music';if(!joined&&isFinite(bed.durat
 $('original').addEventListener('play',()=>stop());
 if(eligible){setTimeout(()=>{autoReady=true;if(!userStopped&&voice.paused)start(true)},5000);const unlock=e=>{if(!autoReady||userStopped||!voice.paused||phase!=='welcome'||e.target.closest('a,button,input,select,textarea,audio,video'))return;start(false)};document.addEventListener('click',unlock,{capture:true});voice.addEventListener('playing',()=>document.removeEventListener('click',unlock,true),{once:true})}
 sync();
-const records=portfolioFacts.filter(r=>!r.url.includes('cards/')&&!r.url.includes('greeting-cards')&&r.id!=='format');
-const byId=new Map(records.map(x=>[x.id,x]));
+const loadedScripts=new Map();
+function loadScript(src){
+ if(loadedScripts.has(src))return loadedScripts.get(src);
+ const promise=new Promise((resolve,reject)=>{
+  const el=document.createElement('script');
+  el.src=src;el.async=false;
+  el.onload=()=>resolve();
+  el.onerror=()=>{el.remove();loadedScripts.delete(src);reject(new Error('Failed to load '+src))};
+  document.head.append(el);
+ });
+ loadedScripts.set(src,promise);
+ return promise;
+}
+function loadKnowledge(){return typeof portfolioFacts!=='undefined'?Promise.resolve():loadScript('knowledge.js?v=editorial4')}
+window.iwLoadScript=loadScript;window.iwLoadKnowledge=loadKnowledge;
+const byId=new Map(Object.entries(window.connectionSources||{}));
 const fields={science:['Science',340,67],technology:['Technology',544,151],design:['Design',544,342],business:['Business',340,433],community:['Community',136,342],editorial:['Editorial',136,151]};
 const name=k=>fields[k][0],links=window.connections,buttons={},lines=[];
 let field='science',selected=0;
@@ -103,14 +117,36 @@ choose('science');
 const dialog=$('archive'),search=$('search'),kinds={all:'All',topic:'Overview',job:'Experience',program:'Programs',reference:'Endorsements',writing:'Writing',broadcast:'Broadcasts',project:'Projects'};
 let kind='all';
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let searchable=null,filterTimer;
+let records=null,searchable=null,filterTimer,archivePending=false;
+function getRecords(){
+ if(!records&&typeof portfolioFacts!=='undefined')records=portfolioFacts.filter(r=>!r.url.includes('cards/')&&!r.url.includes('greeting-cards')&&r.id!=='format');
+ return records;
+}
+function ensureArchive(){
+ if(getRecords()){filter();return}
+ if(archivePending)return;
+ archivePending=true;
+ $('results').textContent='Loading work index…';
+ $('entries').replaceChildren();
+ loadKnowledge().then(()=>{
+  archivePending=false;
+  filter();
+ }).catch(()=>{
+  archivePending=false;
+  $('results').textContent='Unable to load the work index right now. Check your connection and try again.';
+  const retry=make('button','Try again');retry.type='button';retry.onclick=ensureArchive;
+  $('entries').replaceChildren(retry);
+ });
+}
 function filter(){
+ const list=getRecords();
+ if(!list){if(dialog.open)ensureArchive();return}
  const words=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
- searchable??=records.map(record=>({record,text:normalize([record.title,record.terms,record.body].join(' '))}));
+ searchable??=list.map(record=>({record,text:normalize([record.title,record.terms,record.body].join(' '))}));
  const skillLink=document.querySelector('#skills-match a');
  if(skillLink){const query=search.value.trim();skillLink.href='skills.html'+(query?'?q='+encodeURIComponent(query):'');skillLink.textContent=query?'Search skills for “'+query+'” ↗':'Search all 291 skills & competencies ↗';}
  const hits=searchable.filter(({record,text})=>(kind==='all'||kind===record.kind)&&words.every(w=>text.includes(w))).map(({record})=>record);
- $('results').textContent=hits.length+' of '+records.length+' records';const fragment=document.createDocumentFragment();
+ $('results').textContent=hits.length+' of '+list.length+' records';const fragment=document.createDocumentFragment();
  for(const r of hits){
   const row=make('details'),link=make('a','Explore the source');link.href=r.url;
   row.append(make('summary',r.title),make('p',r.body),link);fragment.append(row)
@@ -123,7 +159,7 @@ for(const [key,label] of Object.entries(kinds)){
 }
 search.oninput=()=>{clearTimeout(filterTimer);filterTimer=setTimeout(filter,90)};
 dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dialog.close()}});
-for(const b of document.querySelectorAll('.library'))b.onclick=()=>{filter();dialog.showModal();dialog.scrollTop=0;search.focus()};
+for(const b of document.querySelectorAll('.library'))b.onclick=()=>{dialog.showModal();dialog.scrollTop=0;search.focus();ensureArchive()};
 $('close').onclick=()=>dialog.close();
 function route(){
  if(location.hash==='#top')$('portrait').scrollIntoView({behavior:'instant'});
