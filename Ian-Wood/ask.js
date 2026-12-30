@@ -230,5 +230,4 @@ modelButton.onclick=startWriter;
      fail(e.name==='NotAllowedError'?'Microphone access is off. Allow it in your browser or type a question.':loading?'Speech files could not load. Try again or type a question.':'Microphone unavailable. Check your input device or type a question.');
    }
  };
- window.addEventListener('pagehide',()=>{cancel();pause();abort?.abort()});
 })();

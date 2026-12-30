@@ -155,8 +155,9 @@ async function ask(q){
  if(token!==askToken)return;
  const result=d.compose(q);
  out.textContent=result.text;
- for(const entry of result.items.slice(0,2)){
-  if(!entry.url||Array.from(out.children).some(a=>a.getAttribute('href')===entry.url))continue;
+ const seen=new Set();
+ const links=(result.items.length?result.items:[IanSearch.byId.contact]).filter(entry=>entry&&entry.url&&!seen.has(entry.url)&&seen.add(entry.url)).slice(0,2);
+ for(const entry of links){
   const a=document.createElement('a'),item=items.find(i=>i.url===entry.url&&i.url.includes('#'))||items.find(i=>entry.url==='discourse.html'&&i.url.startsWith('discourse.html#'));
   if(item){const img=new Image();img.src=item.src;img.alt='';a.append(img)}
   a.href=entry.url;
