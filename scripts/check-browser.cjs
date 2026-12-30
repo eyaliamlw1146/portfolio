@@ -12,7 +12,8 @@ const browserPath = process.env.BROWSER_PATH || (process.platform === 'win32'
   ? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
   : '/usr/bin/google-chrome');
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
-  '.js':'application/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml',
+  '.js':'application/javascript; charset=utf-8','.json':'application/json',
+  '.webmanifest':'application/manifest+json','.svg':'image/svg+xml',
   '.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg',
   '.gif':'image/gif','.ico':'image/x-icon','.mp3':'audio/mpeg','.mp4':'video/mp4',
   '.wav':'audio/wav','.vtt':'text/vtt; charset=utf-8','.pdf':'application/pdf',

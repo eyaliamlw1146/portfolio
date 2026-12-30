@@ -1,0 +1,21 @@
+{
+  "name": "Ian Alen Wood | Portfolio",
+  "short_name": "Ian Wood",
+  "description": "Professional portfolio of Ian Alen Wood — Nonprofit Leadership, Communications, Editorial Design & Applied Technology.",
+  "start_url": "./Ian-Wood/",
+  "display": "standalone",
+  "background_color": "#100e0c",
+  "theme_color": "#100e0c",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

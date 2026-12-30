@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import json
 import os
 import re
 import struct
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
@@ -32,6 +34,10 @@ SOCIAL_DIR_REL = "Ian-Wood/media/social"
 CARD_WIDTH = 1200
 CARD_HEIGHT = 630
 MAX_CARD_BYTES = 200 * 1024  # 200 KiB
+THEME_COLOR = "#100e0c"
+MANIFEST_FILENAME = "site.webmanifest"
+APPLE_TOUCH_ICON_REL = "apple-touch-icon.png"
+APPLE_TOUCH_ICON_SIZE = (180, 180)
 
 DEFAULT_CARD_REL = "Ian-Wood/media/social/portfolio-card.jpg"
 DEFAULT_CARD_ALT = (
@@ -45,7 +51,70 @@ EMPLOYERS_CARD_ALT = (
     "Nonprofit Operations, Outreach & Communications for Employers"
 )
 
+GALLERIES_CARD_REL = "Ian-Wood/media/social/galleries-card.jpg"
+GALLERIES_CARD_ALT = (
+    "Curated Galleries showcase card featuring institutional visual design, logos, "
+    "and print collateral by Ian Alen Wood"
+)
+
+WRITING_CARD_REL = "Ian-Wood/media/social/writing-card.jpg"
+WRITING_CARD_ALT = (
+    "Editorial & Published Writing showcase card featuring publication design, essays, "
+    "and Discourse editions by Ian Alen Wood"
+)
+
+BROADCAST_CARD_REL = "Ian-Wood/media/social/broadcast-card.jpg"
+BROADCAST_CARD_ALT = (
+    "Broadcast & Media showcase card featuring Archbishop's Hour radio broadcasts "
+    "and searchable interview transcripts with Ian Alen Wood"
+)
+
+DESIGN_CARD_REL = "Ian-Wood/media/social/design-card.jpg"
+DESIGN_CARD_ALT = (
+    "Identity & Visual Design showcase card featuring greeting cards, brand systems, "
+    "and print collateral by Ian Alen Wood"
+)
+
+WORK_CARD_REL = "Ian-Wood/media/social/work-card.jpg"
+WORK_CARD_ALT = (
+    "Selected Work showcase card highlighting Ian Alen Wood's nonprofit leadership, "
+    "operations, experience, skills, and applied technology"
+)
+
+REGISTERED_SOCIAL_CARDS: tuple[tuple[str, str], ...] = (
+    (DEFAULT_CARD_REL, DEFAULT_CARD_ALT),
+    (EMPLOYERS_CARD_REL, EMPLOYERS_CARD_ALT),
+    (GALLERIES_CARD_REL, GALLERIES_CARD_ALT),
+    (WRITING_CARD_REL, WRITING_CARD_ALT),
+    (BROADCAST_CARD_REL, BROADCAST_CARD_ALT),
+    (DESIGN_CARD_REL, DESIGN_CARD_ALT),
+    (WORK_CARD_REL, WORK_CARD_ALT),
+)
+
 EMPLOYERS_PAGES = {"Ian-Wood/employers.html"}
+WRITING_PAGES = {
+    "Ian-Wood/editorial.html",
+    "Ian-Wood/discourse.html",
+    "Ian-Wood/research.html",
+    "Ian-Wood/scholarship-accessible.html",
+}
+BROADCAST_PAGES = {"Ian-Wood/broadcast.html"}
+DESIGN_PAGES = {
+    "Ian-Wood/design.html",
+    "Ian-Wood/greeting-cards.html",
+    "Ian-Wood/collection.html",
+    "Ian-Wood/constellation.html",
+    "Ian-Wood/savories-sweets-back.html",
+}
+WORK_PAGES = {
+    "Ian-Wood/work.html",
+    "Ian-Wood/experience.html",
+    "Ian-Wood/skills.html",
+    "Ian-Wood/technology.html",
+    "Ian-Wood/community.html",
+    "Ian-Wood/confirmed-evidence.html",
+    "Ian-Wood/endorsements.html",
+}
 
 FORBIDDEN_SOCIAL_IMAGE_SUFFIXES = (
     "Ian-Wood/media/portrait-wide.webp",
@@ -116,9 +185,11 @@ class HeadParser(HTMLParser):
         self._in_title = False
         self.has_main = False
         self.has_apple_touch_icon = False
+        self.manifest_href = ""
         self.canonical = ""
         self.refresh_content = ""
         self.metas: dict[str, str] = {}
+        self.anchors: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
@@ -127,12 +198,18 @@ class HeadParser(HTMLParser):
             self._in_title = True
         elif t == "main":
             self.has_main = True
+        elif t == "a":
+            href = d.get("href", "").strip()
+            if href:
+                self.anchors.append(href)
         elif t == "link":
             rel_tokens = d.get("rel", "").lower().split()
             if "canonical" in rel_tokens:
                 self.canonical = d.get("href", "").strip()
             if "apple-touch-icon" in rel_tokens and d.get("href", "").strip():
                 self.has_apple_touch_icon = True
+            if "manifest" in rel_tokens and d.get("href", "").strip():
+                self.manifest_href = d.get("href", "").strip()
         elif t == "meta":
             if d.get("http-equiv", "").lower() == "refresh":
                 self.refresh_content = d.get("content", "").strip()
@@ -295,7 +372,22 @@ def default_canonical_for(rel_path: str) -> str:
 def select_card_for(rel_path: str) -> tuple[str, str]:
     if rel_path in EMPLOYERS_PAGES:
         return (f"{SITE_BASE_URL}{EMPLOYERS_CARD_REL}", EMPLOYERS_CARD_ALT)
+    if rel_path.startswith("galleries/"):
+        return (f"{SITE_BASE_URL}{GALLERIES_CARD_REL}", GALLERIES_CARD_ALT)
+    if rel_path in WRITING_PAGES or rel_path.startswith("Ian-Wood/writing-"):
+        return (f"{SITE_BASE_URL}{WRITING_CARD_REL}", WRITING_CARD_ALT)
+    if rel_path in BROADCAST_PAGES or rel_path.startswith("Ian-Wood/transcripts/"):
+        return (f"{SITE_BASE_URL}{BROADCAST_CARD_REL}", BROADCAST_CARD_ALT)
+    if rel_path in DESIGN_PAGES:
+        return (f"{SITE_BASE_URL}{DESIGN_CARD_REL}", DESIGN_CARD_ALT)
+    if rel_path in WORK_PAGES:
+        return (f"{SITE_BASE_URL}{WORK_CARD_REL}", WORK_CARD_ALT)
     return (f"{SITE_BASE_URL}{DEFAULT_CARD_REL}", DEFAULT_CARD_ALT)
+
+
+def relative_manifest_href(rel_path: str) -> str:
+    depth = len(Path(rel_path).parts) - 1
+    return ("../" * depth) + MANIFEST_FILENAME
 
 
 def build_content_meta(rel_path: str, parsed: HeadParser) -> PageMeta:
@@ -388,12 +480,12 @@ def parse_tag_attrs(tag_str: str) -> dict[str, str]:
 
 def is_managed_head_tag(tag_name: str, attrs: dict[str, str]) -> bool:
     t = tag_name.lower()
-    if t == "link" and attrs.get("rel", "").strip().lower() == "canonical":
+    if t == "link" and attrs.get("rel", "").strip().lower() in {"canonical", "manifest"}:
         return True
     if t == "meta":
         name = attrs.get("name", "").strip().lower()
         prop = attrs.get("property", "").strip().lower()
-        if name == "description":
+        if name in {"description", "theme-color"}:
             return True
         if prop.startswith("og:"):
             return True
@@ -402,7 +494,11 @@ def is_managed_head_tag(tag_name: str, attrs: dict[str, str]) -> bool:
     return False
 
 
-def render_meta_tags(meta: PageMeta, missing_refresh_url: str | None = None) -> list[str]:
+def render_meta_tags(
+    meta: PageMeta,
+    missing_refresh_url: str | None = None,
+    manifest_href: str | None = None,
+) -> list[str]:
     tags = [
         f'<meta name="description" content="{esc_attr(meta.description)}">',
         f'<link rel="canonical" href="{esc_attr(meta.canonical)}">',
@@ -421,6 +517,9 @@ def render_meta_tags(meta: PageMeta, missing_refresh_url: str | None = None) -> 
         f'<meta name="twitter:image" content="{esc_attr(meta.twitter_image)}">',
         f'<meta name="twitter:image:alt" content="{esc_attr(meta.twitter_image_alt)}">',
     ]
+    if manifest_href:
+        tags.append(f'<meta name="theme-color" content="{THEME_COLOR}">')
+        tags.append(f'<link rel="manifest" href="{esc_attr(manifest_href)}">')
     if missing_refresh_url:
         tags.append(f'<meta http-equiv="refresh" content="0;url={esc_attr(missing_refresh_url)}">')
     return tags
@@ -476,7 +575,10 @@ def strip_managed_tags_in_head(head_inner: str, multiline: bool) -> str:
 
 
 def sync_html_text(
-    original_text: str, meta: PageMeta, missing_refresh_url: str | None = None
+    original_text: str,
+    meta: PageMeta,
+    missing_refresh_url: str | None = None,
+    manifest_href: str | None = None,
 ) -> str:
     """Return updated HTML text with a single clean managed metadata block in <head>."""
     text = ensure_explicit_head(original_text)
@@ -488,7 +590,9 @@ def sync_html_text(
     multiline = "\n" in head_inner
     cleaned_inner = strip_managed_tags_in_head(head_inner, multiline=multiline)
 
-    tags = render_meta_tags(meta, missing_refresh_url=missing_refresh_url)
+    tags = render_meta_tags(
+        meta, missing_refresh_url=missing_refresh_url, manifest_href=manifest_href
+    )
 
     title_close_m = TITLE_CLOSE_RE.search(cleaned_inner)
     if multiline:
@@ -516,10 +620,136 @@ def sync_html_text(
     return text[: head_m.start()] + head_open + new_inner + head_close + text[head_m.end() :]
 
 
+def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
+    """Verify apple-touch-icon.png is 180x180 and has opaque corners using only stdlib."""
+    icon_path = repo_root / APPLE_TOUCH_ICON_REL
+    if not icon_path.is_file():
+        errors.append(f"Missing {APPLE_TOUCH_ICON_REL} at repository root")
+        return
+    data = icon_path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 33:
+        errors.append(f"{APPLE_TOUCH_ICON_REL}: not a valid PNG file")
+        return
+
+    w, h, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
+    if (w, h) != APPLE_TOUCH_ICON_SIZE:
+        errors.append(
+            f"{APPLE_TOUCH_ICON_REL}: dimensions {w}x{h} != required "
+            f"{APPLE_TOUCH_ICON_SIZE[0]}x{APPLE_TOUCH_ICON_SIZE[1]}"
+        )
+
+    pos = 8
+    has_trns = False
+    idat_chunks: list[bytes] = []
+    while pos + 8 <= len(data):
+        chunk_len = struct.unpack(">I", data[pos : pos + 4])[0]
+        chunk_type = data[pos + 4 : pos + 8]
+        chunk_data = data[pos + 8 : pos + 8 + chunk_len]
+        if chunk_type == b"tRNS":
+            has_trns = True
+        elif chunk_type == b"IDAT":
+            idat_chunks.append(chunk_data)
+        elif chunk_type == b"IEND":
+            break
+        pos += 12 + chunk_len
+
+    # Color types without alpha channel: 0 (grayscale) and 2 (RGB) with no tRNS chunk are fully opaque.
+    if color_type in (0, 2) and not has_trns:
+        return
+    if color_type not in (4, 6) or bit_depth != 8:
+        errors.append(
+            f"{APPLE_TOUCH_ICON_REL}: PNG color_type={color_type} bit_depth={bit_depth} "
+            "must be flattened onto an opaque background"
+        )
+        return
+
+    # For 8-bit RGBA (6) or Grayscale+Alpha (4), decode scanlines to verify opaque corners.
+    bpp = 4 if color_type == 6 else 2
+    stride = w * bpp
+    try:
+        raw = zlib.decompress(b"".join(idat_chunks))
+    except zlib.error as exc:
+        errors.append(f"{APPLE_TOUCH_ICON_REL}: failed to decompress PNG IDAT: {exc}")
+        return
+
+    prev_row = bytearray(stride)
+    rows: list[bytes] = []
+    offset = 0
+    for _ in range(h):
+        if offset >= len(raw):
+            break
+        filt = raw[offset]
+        offset += 1
+        scan = bytearray(raw[offset : offset + stride])
+        offset += stride
+        if filt == 1:
+            for i in range(bpp, stride):
+                scan[i] = (scan[i] + scan[i - bpp]) & 0xFF
+        elif filt == 2:
+            for i in range(stride):
+                scan[i] = (scan[i] + prev_row[i]) & 0xFF
+        elif filt == 3:
+            for i in range(stride):
+                left = scan[i - bpp] if i >= bpp else 0
+                scan[i] = (scan[i] + ((left + prev_row[i]) >> 1)) & 0xFF
+        elif filt == 4:
+            for i in range(stride):
+                a = scan[i - bpp] if i >= bpp else 0
+                b = prev_row[i]
+                c = prev_row[i - bpp] if i >= bpp else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                scan[i] = (scan[i] + pr) & 0xFF
+        rows.append(bytes(scan))
+        prev_row = scan
+
+    for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if cy < len(rows):
+            alpha = rows[cy][cx * bpp + (bpp - 1)]
+            if alpha < 255:
+                errors.append(
+                    f"{APPLE_TOUCH_ICON_REL}: transparent corner pixel at ({cx},{cy}) "
+                    f"(alpha={alpha}); flatten onto opaque {THEME_COLOR} background"
+                )
+                break
+
+
+def validate_web_manifest(repo_root: Path, errors: list[str]) -> None:
+    """Verify site.webmanifest exists and defines required PWA metadata."""
+    manifest_path = repo_root / MANIFEST_FILENAME
+    if not manifest_path.is_file():
+        errors.append(f"Missing {MANIFEST_FILENAME} at repository root")
+        return
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{MANIFEST_FILENAME}: invalid JSON: {exc}")
+        return
+    if not isinstance(data, dict):
+        errors.append(f"{MANIFEST_FILENAME}: root value must be a JSON object")
+        return
+    for field in ("name", "short_name", "start_url", "display", "theme_color", "background_color"):
+        if not data.get(field):
+            errors.append(f"{MANIFEST_FILENAME}: missing required field {field!r}")
+    if data.get("theme_color") != THEME_COLOR:
+        errors.append(f"{MANIFEST_FILENAME}: theme_color must be {THEME_COLOR!r}")
+    if data.get("background_color") != THEME_COLOR:
+        errors.append(f"{MANIFEST_FILENAME}: background_color must be {THEME_COLOR!r}")
+    icons = data.get("icons")
+    if not isinstance(icons, list) or not icons:
+        errors.append(f"{MANIFEST_FILENAME}: must declare at least one icon entry")
+    else:
+        for icon in icons:
+            src = icon.get("src", "") if isinstance(icon, dict) else ""
+            if not src or not (repo_root / src.lstrip("./")).is_file():
+                errors.append(f"{MANIFEST_FILENAME}: missing icon asset {src!r}")
+
+
 def validate_social_assets(repo_root: Path, errors: list[str]) -> dict[str, tuple[int, int, int]]:
-    """Validate committed JPEG social cards under Ian-Wood/media/social/."""
+    """Validate all committed JPEG social cards under Ian-Wood/media/social/."""
     validated: dict[str, tuple[int, int, int]] = {}
-    for rel in (DEFAULT_CARD_REL, EMPLOYERS_CARD_REL):
+    for rel, _alt in REGISTERED_SOCIAL_CARDS:
         path = repo_root / rel
         if not path.is_file():
             errors.append(f"Missing required social card asset: {rel}")
@@ -565,17 +795,24 @@ def compute_all_pages(
         if target_rel:
             immediate_redirects[rel] = (target_rel, raw_href or "")
 
-    # Resolve transitive redirect chains to final content pages
+    # Resolve transitive redirect chains and flag multi-hop redirects
     final_redirects: dict[str, tuple[str, str]] = {}
     for rel, (target_rel, raw_href) in immediate_redirects.items():
         cur = target_rel
         seen = {rel}
+        hops = 1
         while cur in immediate_redirects:
             if cur in seen:
                 errors.append(f"{rel}: circular redirect detected at {cur}")
                 break
             seen.add(cur)
             cur = immediate_redirects[cur][0]
+            hops += 1
+        if hops > 1:
+            errors.append(
+                f"{rel}: multi-hop redirect ({hops} hops via {target_rel!r}); "
+                f"point directly to {cur!r}"
+            )
         final_redirects[rel] = (cur, raw_href)
 
     # Build metadata for content pages first
@@ -625,10 +862,30 @@ def check_page_compliance(
     else:
         if not parser.has_apple_touch_icon:
             errors.append(f"{rel}: missing <link rel='apple-touch-icon'>")
+        if parser.metas.get("theme-color", "").lower() != THEME_COLOR:
+            errors.append(
+                f"{rel}: missing or mismatched <meta name='theme-color' content='{THEME_COLOR}'>"
+            )
+        expected_manifest = relative_manifest_href(rel)
+        if parser.manifest_href != expected_manifest:
+            errors.append(
+                f"{rel}: <link rel='manifest'> href {parser.manifest_href!r} != {expected_manifest!r}"
+            )
         if len(parser.title) > MAX_TITLE_LENGTH:
             errors.append(
                 f"{rel}: <title> length {len(parser.title)} exceeds {MAX_TITLE_LENGTH} chars: {parser.title!r}"
             )
+        for href in parser.anchors:
+            parsed_href = urlsplit(href)
+            if parsed_href.scheme in {"http", "https"} and not href.startswith(SITE_BASE_URL):
+                continue
+            if parsed_href.scheme in {"mailto", "tel", "javascript", "data"}:
+                continue
+            path_part = parsed_href.path
+            if path_part == "index.html" or path_part.endswith("/index.html"):
+                errors.append(
+                    f"{rel}: internal link {href!r} should use canonical directory path instead of index.html"
+                )
 
     for key in REQUIRED_OG_KEYS + REQUIRED_TWITTER_KEYS:
         if not parser.metas.get(key):
@@ -732,6 +989,8 @@ def validate_sitemap(
 def run_sync(repo_root: Path, *, write: bool) -> int:
     errors: list[str] = []
     valid_card_urls = validate_social_assets(repo_root, errors)
+    validate_apple_touch_icon(repo_root, errors)
+    validate_web_manifest(repo_root, errors)
 
     html_files = discover_html_files(repo_root)
     texts, parsed_map, final_redirects, meta_map, compute_errors = compute_all_pages(
@@ -747,9 +1006,13 @@ def run_sync(repo_root: Path, *, write: bool) -> int:
         missing_refresh_url: str | None = None
         if is_redirect and not parsed_map[rel].refresh_content:
             missing_refresh_url = final_redirects[rel][1]
+        manifest_href = None if is_redirect else relative_manifest_href(rel)
 
         expected_text = sync_html_text(
-            texts[rel], meta_map[rel], missing_refresh_url=missing_refresh_url
+            texts[rel],
+            meta_map[rel],
+            missing_refresh_url=missing_refresh_url,
+            manifest_href=manifest_href,
         )
 
         if write:
