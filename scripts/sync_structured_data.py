@@ -9,6 +9,7 @@ Uses only the Python 3.12 standard library for --write and --check so CI can run
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import json
 import os
 import re
@@ -37,7 +38,15 @@ PERSON_SAME_AS = ["https://www.linkedin.com/in/iamlw/"]
 VALID_SOCIAL_CARD_URLS = {
     f"{SITE_BASE_URL}Ian-Wood/media/social/portfolio-card.jpg",
     f"{SITE_BASE_URL}Ian-Wood/media/social/employers-card.jpg",
+    f"{SITE_BASE_URL}Ian-Wood/media/social/galleries-card.jpg",
+    f"{SITE_BASE_URL}Ian-Wood/media/social/writing-card.jpg",
+    f"{SITE_BASE_URL}Ian-Wood/media/social/broadcast-card.jpg",
+    f"{SITE_BASE_URL}Ian-Wood/media/social/design-card.jpg",
+    f"{SITE_BASE_URL}Ian-Wood/media/social/work-card.jpg",
 }
+
+MAX_GALLERY_ASSOCIATED_MEDIA = 12
+GALLERY_MANIFEST_PATH = Path(__file__).resolve().parent / "gallery-accessibility-manifest.json"
 
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 SKIP_DIRS = {".git", "scripts", "__pycache__", "node_modules"}
@@ -282,6 +291,66 @@ def build_person_entity(
     return person
 
 
+def build_person_stub() -> dict[str, Any]:
+    return {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": PERSON_NAME,
+        "url": PORTFOLIO_HOME_URL,
+    }
+
+
+def build_website_stub() -> dict[str, Any]:
+    return {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        "url": PORTFOLIO_HOME_URL,
+        "name": "Ian Alen Wood | Professional Portfolio",
+    }
+
+
+@lru_cache(maxsize=1)
+def load_gallery_manifest_by_rel() -> dict[str, dict[str, Any]]:
+    if not GALLERY_MANIFEST_PATH.is_file():
+        return {}
+    raw = json.loads(GALLERY_MANIFEST_PATH.read_text(encoding="utf-8"))
+    by_rel: dict[str, dict[str, Any]] = {}
+    for gallery in raw.get("galleries", []):
+        slug = gallery.get("slug")
+        if slug:
+            by_rel[f"galleries/{slug}/index.html"] = gallery
+    return by_rel
+
+
+def build_gallery_media(rel_path: str, canonical: str) -> tuple[str | None, list[dict[str, Any]]]:
+    gallery = load_gallery_manifest_by_rel().get(rel_path)
+    if not gallery:
+        return (None, [])
+    primary_url = gallery.get("og_image") or None
+    media_items: list[dict[str, Any]] = []
+    for item in gallery.get("items", []):
+        if item.get("type") != "image":
+            continue
+        src = item.get("src", "").strip()
+        thumb = item.get("thumb", "").strip()
+        if not src or not thumb:
+            continue
+        media_items.append(
+            {
+                "@type": "ImageObject",
+                "name": item.get("title", ""),
+                "description": item.get("alt", ""),
+                "contentUrl": f"{canonical}{src}",
+                "thumbnailUrl": f"{canonical}{thumb}",
+            }
+        )
+        if len(media_items) >= MAX_GALLERY_ASSOCIATED_MEDIA:
+            break
+    if not primary_url and media_items:
+        primary_url = media_items[0]["thumbnailUrl"]
+    return (primary_url, media_items)
+
+
 def build_website_entity(description: str) -> dict[str, Any]:
     return {
         "@type": "WebSite",
@@ -377,14 +446,17 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             "inLanguage": "en",
             "isPartOf": {"@id": WEBSITE_ID},
             "primaryImageOfPage": primary_image,
-            "mainEntity": person,
+            "mainEntity": {"@id": PERSON_ID},
             "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
         }
         breadcrumb = build_breadcrumb_node(
             canonical,
             [(PERSON_NAME, PORTFOLIO_HOME_URL), ("About Ian", canonical)],
         )
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumb]}
+        return {
+            "@context": "https://schema.org",
+            "@graph": [person, build_website_stub(), page_node, breadcrumb],
+        }
 
     if rel_path == "Ian-Wood/employers.html":
         person = build_person_entity(
@@ -410,14 +482,17 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             "inLanguage": "en",
             "isPartOf": {"@id": WEBSITE_ID},
             "primaryImageOfPage": primary_image,
-            "mainEntity": person,
+            "mainEntity": {"@id": PERSON_ID},
             "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
         }
         breadcrumb = build_breadcrumb_node(
             canonical,
             [(PERSON_NAME, PORTFOLIO_HOME_URL), ("For Employers", canonical)],
         )
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumb]}
+        return {
+            "@context": "https://schema.org",
+            "@graph": [person, build_website_stub(), page_node, breadcrumb],
+        }
 
     if rel_path == "Ian-Wood/contact.html":
         person = build_person_entity()
@@ -430,14 +505,17 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             "inLanguage": "en",
             "isPartOf": {"@id": WEBSITE_ID},
             "primaryImageOfPage": primary_image,
-            "mainEntity": person,
+            "mainEntity": {"@id": PERSON_ID},
             "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
         }
         breadcrumb = build_breadcrumb_node(
             canonical,
             [(PERSON_NAME, PORTFOLIO_HOME_URL), ("Contact", canonical)],
         )
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumb]}
+        return {
+            "@context": "https://schema.org",
+            "@graph": [person, build_website_stub(), page_node, breadcrumb],
+        }
 
     if rel_path == "Ian-Wood/work.html":
         page_node = {
@@ -457,16 +535,13 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             canonical,
             [(PERSON_NAME, PORTFOLIO_HOME_URL), ("Selected Work", canonical)],
         )
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumb]}
+        return {
+            "@context": "https://schema.org",
+            "@graph": [build_person_stub(), build_website_stub(), page_node, breadcrumb],
+        }
 
     if rel_path in ARTICLE_META:
         headline, date_published = ARTICLE_META[rel_path]
-        person_ref = {
-            "@type": "Person",
-            "@id": PERSON_ID,
-            "name": PERSON_NAME,
-            "url": PORTFOLIO_HOME_URL,
-        }
         article_node = {
             "@type": "Article",
             "@id": f"{canonical}#article",
@@ -477,8 +552,8 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             "inLanguage": "en",
             "datePublished": date_published,
             "image": og_image,
-            "author": person_ref,
-            "publisher": person_ref,
+            "author": {"@id": PERSON_ID},
+            "publisher": {"@id": PERSON_ID},
             "isPartOf": {"@id": WEBSITE_ID},
         }
         breadcrumb = build_breadcrumb_node(
@@ -490,12 +565,22 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
                 (headline, canonical),
             ],
         )
-        return {"@context": "https://schema.org", "@graph": [article_node, breadcrumb]}
+        return {
+            "@context": "https://schema.org",
+            "@graph": [build_person_stub(), build_website_stub(), article_node, breadcrumb],
+        }
 
     if rel_path in UNCOVERED_PAGE_CONFIG:
         schema_type, entity_rel, parent, label = UNCOVERED_PAGE_CONFIG[rel_path]
         fragment = schema_type.lower()
-        page_node = {
+        page_primary_image = primary_image
+        associated_media: list[dict[str, Any]] = []
+        if schema_type == "ImageGallery":
+            gallery_primary_url, associated_media = build_gallery_media(rel_path, canonical)
+            if gallery_primary_url:
+                page_primary_image = {"@type": "ImageObject", "url": gallery_primary_url}
+
+        page_node: dict[str, Any] = {
             "@type": schema_type,
             "@id": f"{canonical}#{fragment}",
             "url": canonical,
@@ -504,15 +589,27 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             "inLanguage": "en",
             "isPartOf": {"@id": WEBSITE_ID},
             entity_rel: {"@id": PERSON_ID},
-            "primaryImageOfPage": primary_image,
+            "primaryImageOfPage": page_primary_image,
             "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
         }
+        if associated_media:
+            page_node["associatedMedia"] = associated_media
+
         crumbs: list[tuple[str, str]] = [(PERSON_NAME, PORTFOLIO_HOME_URL)]
         if parent == "work":
             crumbs.append(("Selected Work", WORK_URL))
         crumbs.append((label, canonical))
         breadcrumb = build_breadcrumb_node(canonical, crumbs)
-        return {"@context": "https://schema.org", "@graph": [page_node, breadcrumb]}
+
+        person_node = (
+            build_person_entity()
+            if schema_type in {"ProfilePage", "ContactPage"}
+            else build_person_stub()
+        )
+        return {
+            "@context": "https://schema.org",
+            "@graph": [person_node, build_website_stub(), page_node, breadcrumb],
+        }
 
     raise ValueError(f"No structured data template configured for {rel_path}")
 
@@ -609,21 +706,52 @@ def validate_page_jsonld(
             f"{rel_path}: JSON-LD @id {primary.get('@id')!r} does not start with canonical {info.canonical!r}"
         )
 
-    # Validate Person entity on Person pages
-    if rel_path in PERSON_PAGES:
-        person_node: dict[str, Any] | None = None
-        for n in nodes:
-            if isinstance(n, dict) and n.get("@type") == "Person":
-                person_node = n
-                break
-        if person_node is None and isinstance(primary.get("mainEntity"), dict):
-            if primary["mainEntity"].get("@type") == "Person":
-                person_node = primary["mainEntity"]
-        if person_node is None:
-            errors.append(f"{rel_path}: missing Person entity in JSON-LD")
+    # Verify every local @id reference resolves to a typed node in the same @graph
+    defined_ids: dict[str, dict[str, Any]] = {}
+    referenced_ids: list[tuple[str, str]] = []
+
+    def walk_node(obj: Any, rel_key: str = "") -> None:
+        if isinstance(obj, dict):
+            obj_id = obj.get("@id")
+            obj_type = obj.get("@type")
+            if isinstance(obj_id, str) and obj_id:
+                if obj_type:
+                    defined_ids[obj_id] = obj
+                else:
+                    referenced_ids.append((rel_key or "@id", obj_id))
+            for k, v in obj.items():
+                if k in {"mainEntity", "author", "about", "publisher", "isPartOf", "breadcrumb"}:
+                    if isinstance(v, dict) and isinstance(v.get("@id"), str) and not v.get("@type"):
+                        referenced_ids.append((k, v["@id"]))
+                    else:
+                        walk_node(v, k)
+                elif isinstance(v, (dict, list)):
+                    walk_node(v, k)
+        elif isinstance(obj, list):
+            for item in obj:
+                walk_node(item, rel_key)
+
+    for node in nodes:
+        walk_node(node)
+
+    seen_unresolved: set[tuple[str, str]] = set()
+    for rel_key, ref_id in referenced_ids:
+        if ref_id not in defined_ids and (rel_key, ref_id) not in seen_unresolved:
+            seen_unresolved.add((rel_key, ref_id))
+            errors.append(
+                f"{rel_path}: unresolved JSON-LD @id reference {ref_id!r} in {rel_key!r} (no matching typed node in @graph)"
+            )
+
+    # Validate full Person entity on every ProfilePage and ContactPage
+    if primary.get("@type") in {"ProfilePage", "ContactPage"} or rel_path in PERSON_PAGES:
+        person_node: dict[str, Any] | None = defined_ids.get(PERSON_ID)
+        if person_node is None or person_node.get("@type") != "Person":
+            errors.append(f"{rel_path}: missing resolvable Person entity ({PERSON_ID!r}) in JSON-LD @graph")
         else:
             if person_node.get("@id") != PERSON_ID:
                 errors.append(f"{rel_path}: Person @id {person_node.get('@id')!r} != {PERSON_ID!r}")
+            if not person_node.get("name"):
+                errors.append(f"{rel_path}: Person missing name")
             if not person_node.get("jobTitle"):
                 errors.append(f"{rel_path}: Person missing jobTitle")
             home_loc = person_node.get("homeLocation")
@@ -631,6 +759,30 @@ def validate_page_jsonld(
                 errors.append(
                     f"{rel_path}: Person homeLocation.name != {PERSON_HOME_LOCATION!r}, got {home_loc!r}"
                 )
+
+    # Validate ImageGallery media and gallery-specific thumbnail
+    if primary.get("@type") == "ImageGallery":
+        assoc = primary.get("associatedMedia")
+        if not isinstance(assoc, list) or not assoc:
+            errors.append(f"{rel_path}: ImageGallery missing non-empty associatedMedia items")
+        else:
+            for idx, media in enumerate(assoc, start=1):
+                if (
+                    not isinstance(media, dict)
+                    or media.get("@type") != "ImageObject"
+                    or not media.get("contentUrl")
+                    or not media.get("thumbnailUrl")
+                ):
+                    errors.append(
+                        f"{rel_path}: ImageGallery associatedMedia[{idx}] must be an ImageObject with contentUrl and thumbnailUrl"
+                    )
+                    break
+        prim_img = primary.get("primaryImageOfPage")
+        prim_url = prim_img.get("url", "") if isinstance(prim_img, dict) else ""
+        if not prim_url or not prim_url.startswith(info.canonical):
+            errors.append(
+                f"{rel_path}: ImageGallery primaryImageOfPage must reference a gallery-specific image under {info.canonical!r}, got {prim_url!r}"
+            )
 
     # Validate Article entity on writing pages
     if rel_path in ARTICLE_META:

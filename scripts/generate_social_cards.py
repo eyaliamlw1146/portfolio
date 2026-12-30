@@ -281,14 +281,213 @@ def build_employers_card(repo_root: Path, dest: Path) -> int:
     return save_jpeg_under_budget(canvas, dest)
 
 
+def build_section_card(
+    repo_root: Path,
+    dest: Path,
+    *,
+    src_rel: str,
+    eyebrow: str,
+    title_lines: tuple[str, ...],
+    subtitle_lines: tuple[str, ...],
+    detail_line: str,
+    footer_url: str,
+    panel_size: tuple[int, int] = (430, 470),
+    crop_bias_y: float = 0.25,
+) -> int:
+    """Create a 1200x630 editorial section card featuring repository artwork on the right."""
+    src_path = repo_root / src_rel
+    artwork = Image.open(src_path).convert("RGB")
+
+    canvas = Image.new("RGBA", (CARD_WIDTH, CARD_HEIGHT), (19, 17, 15, 255))
+
+    # Subtle warm radial glow behind the right-side showcase panel
+    glow = Image.new("RGBA", (CARD_WIDTH, CARD_HEIGHT), (0, 0, 0, 0))
+    cx, cy = 910.0, 315.0
+    max_r = 430.0
+    glow_px = glow.load()
+    for y in range(CARD_HEIGHT):
+        dy = y - cy
+        dy2 = dy * dy
+        for x in range(480, CARD_WIDTH):
+            dx = x - cx
+            dist = (dx * dx + dy2) ** 0.5
+            if dist < max_r:
+                frac = 1.0 - (dist / max_r)
+                alpha = int(54 * (frac ** 2.1))
+                if alpha > 0:
+                    glow_px[x, y] = (148, 104, 58, alpha)
+    canvas = Image.alpha_composite(canvas, glow)
+    bg_draw = ImageDraw.Draw(canvas)
+
+    # Outer editorial inset border
+    bg_draw.rectangle([28, 28, CARD_WIDTH - 29, CARD_HEIGHT - 29], outline=(86, 68, 51, 220), width=1)
+
+    # Right-side framed artwork panel
+    frame_w, frame_h = panel_size
+    frame_x = CARD_WIDTH - frame_w - 68
+    frame_y = (CARD_HEIGHT - frame_h) // 2
+
+    scale = max(frame_w / artwork.width, frame_h / artwork.height)
+    pw = round(artwork.width * scale)
+    ph = round(artwork.height * scale)
+    art_resized = artwork.resize((pw, ph), Image.Resampling.LANCZOS)
+    px = (pw - frame_w) // 2
+    py = max(0, min(ph - frame_h, int((ph - frame_h) * crop_bias_y)))
+    art_crop = art_resized.crop((px, py, px + frame_w, py + frame_h)).convert("RGBA")
+
+    # Rounded rectangle mask for crisp editorial framing
+    mask = Image.new("L", (frame_w, frame_h), 0)
+    mask_draw = ImageDraw.Draw(mask)
+    mask_draw.rounded_rectangle([0, 0, frame_w - 1, frame_h - 1], radius=14, fill=255)
+    canvas.paste(art_crop, (frame_x, frame_y), mask)
+
+    # Warm gold frame outline
+    outline_draw = ImageDraw.Draw(canvas)
+    outline_draw.rounded_rectangle(
+        [frame_x, frame_y, frame_x + frame_w - 1, frame_y + frame_h - 1],
+        radius=14,
+        outline=(204, 168, 112, 180),
+        width=2,
+    )
+
+    # Left-side editorial typography
+    draw = ImageDraw.Draw(canvas)
+    eyebrow_font = load_font(SANS_BOLD_CANDIDATES, 17)
+    title_font = load_font(SERIF_REGULAR_CANDIDATES, 74 if len(title_lines) > 1 else 84)
+    subtitle_font = load_font(SANS_REGULAR_CANDIDATES, 26)
+    detail_font = load_font(SANS_REGULAR_CANDIDATES, 20)
+    footer_font = load_font(SANS_REGULAR_CANDIDATES, 18)
+
+    left_x = 74
+    draw.rectangle([left_x, 116, left_x + 34, 119], fill=(237, 193, 142, 240))
+    draw_tracked_text(
+        draw,
+        (left_x + 48, 107),
+        eyebrow,
+        eyebrow_font,
+        fill=(237, 193, 142, 255),
+        tracking=2.4,
+    )
+
+    y_cursor = 160
+    for idx, line in enumerate(title_lines):
+        color = (255, 245, 231, 255) if idx == 0 else (243, 209, 157, 255)
+        draw.text((left_x, y_cursor), line, font=title_font, fill=color)
+        y_cursor += 82
+
+    divider_y = y_cursor + 14
+    draw.rectangle([left_x, divider_y, left_x + 132, divider_y + 2], fill=(204, 168, 112, 210))
+
+    sub_y = divider_y + 26
+    for line in subtitle_lines:
+        draw.text((left_x, sub_y), line, font=subtitle_font, fill=(232, 222, 208, 255))
+        sub_y += 36
+
+    draw.text((left_x, sub_y + 16), detail_line, font=detail_font, fill=(204, 186, 162, 235))
+
+    draw.text((left_x, 540), footer_url, font=footer_font, fill=(196, 178, 154, 220))
+
+    return save_jpeg_under_budget(canvas, dest)
+
+
 def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
     social_dir = repo_root / "Ian-Wood/media/social"
-    portfolio_dest = social_dir / "portfolio-card.jpg"
-    employers_dest = social_dir / "employers-card.jpg"
+    results: list[tuple[Path, int]] = []
 
-    portfolio_bytes = build_portfolio_card(repo_root, portfolio_dest)
-    employers_bytes = build_employers_card(repo_root, employers_dest)
-    return [(portfolio_dest, portfolio_bytes), (employers_dest, employers_bytes)]
+    portfolio_dest = social_dir / "portfolio-card.jpg"
+    results.append((portfolio_dest, build_portfolio_card(repo_root, portfolio_dest)))
+
+    employers_dest = social_dir / "employers-card.jpg"
+    results.append((employers_dest, build_employers_card(repo_root, employers_dest)))
+
+    section_specs = [
+        (
+            "galleries-card.jpg",
+            dict(
+                src_rel="Ian-Wood/media/archival-dei/seeing-jesus-6.jpg",
+                eyebrow="VISUAL ARCHIVE  /  FIVE GALLERIES",
+                title_lines=("Curated", "Galleries"),
+                subtitle_lines=(
+                    "Logos, print collateral & greeting cards",
+                    "across five institutional archives",
+                ),
+                detail_line="Ian Alen Wood · Visual Design Archive",
+                footer_url="eyaliamlw1146.github.io/portfolio/galleries/",
+                panel_size=(480, 270),
+                crop_bias_y=0.5,
+            ),
+        ),
+        (
+            "writing-card.jpg",
+            dict(
+                src_rel="Ian-Wood/media/jun17.jpg",
+                eyebrow="EDITORIAL & PUBLISHED WRITING",
+                title_lines=("Essays &", "Publishing"),
+                subtitle_lines=(
+                    "Published essays, Discourse editions",
+                    "& original editorial direction",
+                ),
+                detail_line="Ian Alen Wood · Editorial & Research",
+                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/editorial.html",
+                panel_size=(390, 490),
+                crop_bias_y=0.0,
+            ),
+        ),
+        (
+            "broadcast-card.jpg",
+            dict(
+                src_rel="Ian-Wood/media/kob-interview.webp",
+                eyebrow="BROADCAST & TRANSCRIPTS",
+                title_lines=("Broadcast", "& Media"),
+                subtitle_lines=(
+                    "Archbishop’s Hour radio broadcasts",
+                    "& 14 searchable episode transcripts",
+                ),
+                detail_line="Ian Alen Wood · Public Communications",
+                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/broadcast.html",
+                panel_size=(460, 264),
+                crop_bias_y=0.5,
+            ),
+        ),
+        (
+            "design-card.jpg",
+            dict(
+                src_rel="Ian-Wood/media/lumen.webp",
+                eyebrow="IDENTITY & VISUAL DESIGN",
+                title_lines=("Visual", "Design"),
+                subtitle_lines=(
+                    "Brand systems, greeting cards,",
+                    "brochures & print collateral",
+                ),
+                detail_line="Ian Alen Wood · Design & Collection",
+                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/design.html",
+                panel_size=(350, 495),
+                crop_bias_y=0.0,
+            ),
+        ),
+        (
+            "work-card.jpg",
+            dict(
+                src_rel="Ian-Wood/media/unm-campus.webp",
+                eyebrow="EXPERIENCE, SKILLS & SYSTEMS",
+                title_lines=("Selected", "Work"),
+                subtitle_lines=(
+                    "Nonprofit leadership, operations,",
+                    "technology & documented impact",
+                ),
+                detail_line="Ian Alen Wood · Portfolio Hubs",
+                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html",
+                panel_size=(450, 370),
+                crop_bias_y=0.45,
+            ),
+        ),
+    ]
+
+    for filename, kwargs in section_specs:
+        dest = social_dir / filename
+        results.append((dest, build_section_card(repo_root, dest, **kwargs)))
+
+    return results
 
 
 def main() -> int:

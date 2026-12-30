@@ -11,15 +11,17 @@
   <meta property="og:title" content="IW HomeSource — Portfolio Gallery">
   <meta property="og:description" content="Brand marks, QR collateral, and web identity assets created by Ian Alen Wood for IW HomeSource.">
   <meta property="og:url" content="https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/">
-  <meta property="og:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg">
+  <meta property="og:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/galleries-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portrait of Ian Alen Wood against a dark studio background — Nonprofit Leadership, Communications, Design &amp; Technology">
+  <meta property="og:image:alt" content="Curated Galleries showcase card featuring institutional visual design, logos, and print collateral by Ian Alen Wood">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IW HomeSource — Portfolio Gallery">
   <meta name="twitter:description" content="Brand marks, QR collateral, and web identity assets created by Ian Alen Wood for IW HomeSource.">
-  <meta name="twitter:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg">
-  <meta name="twitter:image:alt" content="Portrait of Ian Alen Wood against a dark studio background — Nonprofit Leadership, Communications, Design &amp; Technology">
+  <meta name="twitter:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/galleries-card.jpg">
+  <meta name="twitter:image:alt" content="Curated Galleries showcase card featuring institutional visual design, logos, and print collateral by Ian Alen Wood">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="manifest" href="../../site.webmanifest">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
@@ -27,6 +29,7 @@
     :root{color-scheme:dark;--bg:#100d0b;--surface:#171512;--surface-alt:#24201a;--text:#f5ebdf;--muted:#c9b29a;--gold:#e3b681;--line:#504538;--parchment:#f7f4eb}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+    body:has(dialog[open]){overflow:hidden}
     a{color:var(--gold)}
     header.iw-return{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px clamp(12px,3vw,36px);padding:12px 5%;background:#100d0b;border-bottom:1px solid var(--line);color:#f6dfbc;font:11px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
     header.iw-return a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -39,7 +42,7 @@
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1.25rem;margin-top:1.75rem}
     figure,.doc-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem;transition:border-color .18s ease,background-color .18s ease}
     figure:hover,.doc-card:hover{border-color:var(--gold);background:var(--surface-alt)}
-    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#100d0b;border-radius:4px;display:block}
+    .grid img,.grid video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#100d0b;border-radius:4px;display:block}
     img.tile-light{background:var(--parchment);padding:.65rem}
     .card-link{display:block;color:inherit;text-decoration:none}
     .card-link:hover .card-caption{color:var(--gold);text-decoration:underline}
@@ -47,18 +50,34 @@
     .doc-card a{margin-top:0;min-height:24px;color:var(--gold);text-decoration:none}
     .doc-card a:hover{color:var(--text);text-decoration:underline}
     .doc-type{display:inline-block;margin-left:.25rem;font-size:.75rem;color:var(--muted)}
+    dialog.iw-lightbox{padding:0;width:min(1120px,96vw);max-width:none;max-height:94dvh;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);overflow-y:auto}
+    dialog.iw-lightbox::backdrop{background:rgba(8,6,5,.88)}
+    .iw-lb-panel{display:flex;flex-direction:column;gap:.85rem;padding:clamp(.85rem,2vw,1.25rem)}
+    .iw-lb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;border-bottom:1px solid var(--line);padding-bottom:.65rem}
+    .iw-lb-title{margin:0;font:400 clamp(1.05rem,2vw,1.35rem)/1.25 Georgia,Cambria,'Times New Roman',serif;color:var(--text);flex:1 1 220px}
+    .iw-lb-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+    .iw-lb-counter{font-size:.85rem;color:var(--muted);padding:0 .35rem;font-variant-numeric:tabular-nums}
+    .iw-lb-btn{appearance:none;border:1px solid var(--line);background:var(--surface-alt);color:var(--text);border-radius:6px;padding:.45rem .85rem;min-height:44px;min-width:44px;font:600 .875rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+    .iw-lb-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .iw-lb-stage{display:grid;place-items:center;min-height:220px;padding:clamp(.5rem,1.5vw,1rem);background:#100d0b;border:1px solid var(--line);border-radius:8px}
+    .iw-lb-stage[data-backdrop='light']{background:var(--parchment)}
+    .iw-lb-stage img{display:block;max-width:100%;max-height:70dvh;width:auto;height:auto;object-fit:contain;border-radius:4px}
+    .iw-lb-stage img.tile-light{background:var(--parchment);padding:clamp(.5rem,1.5vw,1rem)}
+    .iw-lb-foot{display:flex;align-items:center;justify-content:flex-end;gap:.75rem;flex-wrap:wrap}
+    .iw-lb-raw{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.9rem;text-decoration:none}
+    .iw-lb-raw:hover{color:var(--text);text-decoration:underline}
     @media(max-width:420px){header.iw-return{padding:8px 3%;gap:4px 10px;font-size:10px;letter-spacing:.04em}header.iw-return a:first-child{font-size:21px}}
-    @media(prefers-reduced-motion:reduce){figure,.doc-card{transition:none}}
+    @media(prefers-reduced-motion:reduce){figure,.doc-card,.iw-lb-btn{transition:none}}
   </style>
   <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#imagegallery","url":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/","name":"IW HomeSource — Portfolio Gallery","description":"Brand marks, QR collateral, and web identity assets created by Ian Alen Wood for IW HomeSource.","inLanguage":"en","isPartOf":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website"},"author":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg"},"breadcrumb":{"@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ian Alen Wood","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"ListItem","position":2,"name":"Selected Work","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html"},{"@type":"ListItem","position":3,"name":"IW HomeSource Gallery","item":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person","name":"Ian Alen Wood","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"WebSite","@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website","url":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/","name":"Ian Alen Wood | Professional Portfolio"},{"@type":"ImageGallery","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#imagegallery","url":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/","name":"IW HomeSource — Portfolio Gallery","description":"Brand marks, QR collateral, and web identity assets created by Ian Alen Wood for IW HomeSource.","inLanguage":"en","isPartOf":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#website"},"author":{"@id":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homesource.png"},"breadcrumb":{"@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#breadcrumb"},"associatedMedia":[{"@type":"ImageObject","name":"IW HomeHoldings Logo","description":"Corporate brand mark for IW HomeHoldings with architectural lettering","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/copy-of-iw-homeholdings-logo.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/c0a2c087391e9ca3.webp"},{"@type":"ImageObject","name":"IW HomeFresh Logo — Primary","description":"Primary brand logo for IW HomeFresh residential services","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homefresh-logo.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/b0cc2434a8b7be0d.webp"},{"@type":"ImageObject","name":"IW HomeFresh Logo — Alternate","description":"Alternate lockup version of the IW HomeFresh service emblem","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homefresh-logo--1-.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/971fb8bc680fcf15.webp"},{"@type":"ImageObject","name":"IW HomeSource Brand Identity","description":"Main brand identity artwork for IW HomeSource, Inc.","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homesource.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/bf839b742a90b83e.webp"},{"@type":"ImageObject","name":"IW HomeSource Registered Logo — Color","description":"Full-color IW HomeSource logo featuring the registered trademark symbol","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homesource-logo-b-r---registered-symbol-included.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/eba6b1914905988e.webp"},{"@type":"ImageObject","name":"IW HomeSource Registered Logo — Print Variant","description":"Print-ready edition of the registered IW HomeSource brand mark","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-homesource-logo-b-r---registered-symbol-included.png_1.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/ee508d6357863c95.webp"},{"@type":"ImageObject","name":"IW HomeSource QR Code Collateral","description":"Scannable QR code graphic linking clients to IW HomeSource web resources","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iwhomesource-qr-code.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/f40eaa1d8703651b.webp"},{"@type":"ImageObject","name":"IW HomeTech Logo — Primary","description":"Primary logotype for the IW HomeTech technical services division","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-hometech-logo.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/7e50387646f05862.webp"},{"@type":"ImageObject","name":"IW HomeTech Logo — Web Edition","description":"Web-formatted variant of the IW HomeTech division logo","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-hometech-logo.png_1.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/8678473576989df8.webp"},{"@type":"ImageObject","name":"IW HomeTech Logo — Alternate Lockup","description":"Alternate horizontal arrangement of the IW HomeTech emblem","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-hometech-logo--1-.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/37876edbe7cc7c37.webp"},{"@type":"ImageObject","name":"IW HomeTech Logo — Compact Variant","description":"Compact badge edition of the IW HomeTech brand mark","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-hometech-logo--1-.png_1.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/727eb915d257f9a0.webp"},{"@type":"ImageObject","name":"IW HomeTech Logo — Monochrome Study","description":"Simplified monochrome study of the IW HomeTech service logo","contentUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/iw-hometech-logo--2-.png","thumbnailUrl":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/thumbs/f2adfac90c725bbd.webp"}]},{"@type":"BreadcrumbList","@id":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ian Alen Wood","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/"},{"@type":"ListItem","position":2,"name":"Selected Work","item":"https://eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html"},{"@type":"ListItem","position":3,"name":"IW HomeSource Gallery","item":"https://eyaliamlw1146.github.io/portfolio/galleries/iw-homesource/"}]}]}</script>
 </head>
 <body>
 <a class="iw-skip" href="#iw-main-content">Skip to main content</a>
   <header class="iw-return">
     <nav aria-label="Portfolio navigation">
-      <a href="../../Ian-Wood/index.html#portrait" aria-label="IW — Return to portrait"><i>IW</i></a>
-      <a href="../../Ian-Wood/index.html#sphere">Collections</a>
+      <a href="../../Ian-Wood/#portrait" aria-label="IW — Return to portrait"><i>IW</i></a>
+      <a href="../../Ian-Wood/#sphere">Collections</a>
       <a href="../../Ian-Wood/conversation.html">Meet Ian</a>
       <a href="../../Ian-Wood/contact.html">Contact</a>
     </nav>
@@ -67,28 +86,28 @@
   <h1>IW HomeSource</h1>
   <p class="gallery-intro">Brand marks, QR collateral, and web identity assets for IW HomeSource. (15 items)</p>
   <div class="grid">
-    <figure><a class="card-link" href="copy-of-iw-homeholdings-logo.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/c0a2c087391e9ca3.webp" alt="Corporate brand mark for IW HomeHoldings with architectural lettering" decoding="async"><span class="card-caption">IW HomeHoldings Logo</span></a></figure>
-    <figure><a class="card-link" href="iw-homefresh-logo.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/b0cc2434a8b7be0d.webp" alt="Primary brand logo for IW HomeFresh residential services" decoding="async"><span class="card-caption">IW HomeFresh Logo — Primary</span></a></figure>
-    <figure><a class="card-link" href="iw-homefresh-logo--1-.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/971fb8bc680fcf15.webp" alt="Alternate lockup version of the IW HomeFresh service emblem" decoding="async"><span class="card-caption">IW HomeFresh Logo — Alternate</span></a></figure>
-    <figure><a class="card-link" href="iw-homesource.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/bf839b742a90b83e.webp" alt="Main brand identity artwork for IW HomeSource, Inc." decoding="async"><span class="card-caption">IW HomeSource Brand Identity</span></a></figure>
-    <figure><a class="card-link" href="iw-homesource-logo-b-r---registered-symbol-included.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/eba6b1914905988e.webp" alt="Full-color IW HomeSource logo featuring the registered trademark symbol" decoding="async"><span class="card-caption">IW HomeSource Registered Logo — Color</span></a></figure>
-    <figure><a class="card-link" href="iw-homesource-logo-b-r---registered-symbol-included.png_1.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/ee508d6357863c95.webp" alt="Print-ready edition of the registered IW HomeSource brand mark" decoding="async"><span class="card-caption">IW HomeSource Registered Logo — Print Variant</span></a></figure>
-    <figure><a class="card-link" href="iwhomesource-qr-code.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/f40eaa1d8703651b.webp" alt="Scannable QR code graphic linking clients to IW HomeSource web resources" decoding="async"><span class="card-caption">IW HomeSource QR Code Collateral</span></a></figure>
-    <figure><a class="card-link" href="iw-hometech-logo.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/7e50387646f05862.webp" alt="Primary logotype for the IW HomeTech technical services division" decoding="async"><span class="card-caption">IW HomeTech Logo — Primary</span></a></figure>
-    <figure><a class="card-link" href="iw-hometech-logo.png_1.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/8678473576989df8.webp" alt="Web-formatted variant of the IW HomeTech division logo" decoding="async"><span class="card-caption">IW HomeTech Logo — Web Edition</span></a></figure>
-    <figure><a class="card-link" href="iw-hometech-logo--1-.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/37876edbe7cc7c37.webp" alt="Alternate horizontal arrangement of the IW HomeTech emblem" decoding="async"><span class="card-caption">IW HomeTech Logo — Alternate Lockup</span></a></figure>
-    <figure><a class="card-link" href="iw-hometech-logo--1-.png_1.png" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/727eb915d257f9a0.webp" alt="Compact badge edition of the IW HomeTech brand mark" decoding="async"><span class="card-caption">IW HomeTech Logo — Compact Variant</span></a></figure>
-    <figure><a class="card-link" href="iw-hometech-logo--2-.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/f2adfac90c725bbd.webp" alt="Simplified monochrome study of the IW HomeTech service logo" decoding="async"><span class="card-caption">IW HomeTech Logo — Monochrome Study</span></a></figure>
-    <figure><a class="card-link" href="iwhs-b-w-transparent-logo.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/f326dcd0bbb4fa46.webp" alt="Black-and-white IW HomeSource emblem rendered on a transparent background" decoding="async"><span class="card-caption">IW HomeSource Black-and-White Transparent Logo</span></a></figure>
-    <figure><a class="card-link" href="iwhs-b-w-transparent-logo--1-.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/ecf5d09f8bb999fe.webp" alt="Alternate monochrome IW HomeSource mark on a transparent canvas" decoding="async"><span class="card-caption">IW HomeSource Black-and-White Transparent Logo — Alternate</span></a></figure>
-    <figure><a class="card-link" href="iwhs-transparent-logo.png" target="_blank" rel="noopener"><img class="tile-light" loading="lazy" src="thumbs/7927ed7dc80e1373.webp" alt="Color IW HomeSource brand mark formatted on a transparent background" decoding="async"><span class="card-caption">IW HomeSource Transparent Color Logo</span></a></figure>
+    <figure><a class="card-link" href="copy-of-iw-homeholdings-logo.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/c0a2c087391e9ca3.webp" alt="Corporate brand mark for IW HomeHoldings with architectural lettering" decoding="async"><span class="card-caption">IW HomeHoldings Logo</span></a></figure>
+    <figure><a class="card-link" href="iw-homefresh-logo.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/b0cc2434a8b7be0d.webp" alt="Primary brand logo for IW HomeFresh residential services" decoding="async"><span class="card-caption">IW HomeFresh Logo — Primary</span></a></figure>
+    <figure><a class="card-link" href="iw-homefresh-logo--1-.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/971fb8bc680fcf15.webp" alt="Alternate lockup version of the IW HomeFresh service emblem" decoding="async"><span class="card-caption">IW HomeFresh Logo — Alternate</span></a></figure>
+    <figure><a class="card-link" href="iw-homesource.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/bf839b742a90b83e.webp" alt="Main brand identity artwork for IW HomeSource, Inc." decoding="async"><span class="card-caption">IW HomeSource Brand Identity</span></a></figure>
+    <figure><a class="card-link" href="iw-homesource-logo-b-r---registered-symbol-included.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/eba6b1914905988e.webp" alt="Full-color IW HomeSource logo featuring the registered trademark symbol" decoding="async"><span class="card-caption">IW HomeSource Registered Logo — Color</span></a></figure>
+    <figure><a class="card-link" href="iw-homesource-logo-b-r---registered-symbol-included.png_1.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/ee508d6357863c95.webp" alt="Print-ready edition of the registered IW HomeSource brand mark" decoding="async"><span class="card-caption">IW HomeSource Registered Logo — Print Variant</span></a></figure>
+    <figure><a class="card-link" href="iwhomesource-qr-code.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/f40eaa1d8703651b.webp" alt="Scannable QR code graphic linking clients to IW HomeSource web resources" decoding="async"><span class="card-caption">IW HomeSource QR Code Collateral</span></a></figure>
+    <figure><a class="card-link" href="iw-hometech-logo.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/7e50387646f05862.webp" alt="Primary logotype for the IW HomeTech technical services division" decoding="async"><span class="card-caption">IW HomeTech Logo — Primary</span></a></figure>
+    <figure><a class="card-link" href="iw-hometech-logo.png_1.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/8678473576989df8.webp" alt="Web-formatted variant of the IW HomeTech division logo" decoding="async"><span class="card-caption">IW HomeTech Logo — Web Edition</span></a></figure>
+    <figure><a class="card-link" href="iw-hometech-logo--1-.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/37876edbe7cc7c37.webp" alt="Alternate horizontal arrangement of the IW HomeTech emblem" decoding="async"><span class="card-caption">IW HomeTech Logo — Alternate Lockup</span></a></figure>
+    <figure><a class="card-link" href="iw-hometech-logo--1-.png_1.png" target="_blank" rel="noopener" data-backdrop="dark"><img loading="lazy" src="thumbs/727eb915d257f9a0.webp" alt="Compact badge edition of the IW HomeTech brand mark" decoding="async"><span class="card-caption">IW HomeTech Logo — Compact Variant</span></a></figure>
+    <figure><a class="card-link" href="iw-hometech-logo--2-.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/f2adfac90c725bbd.webp" alt="Simplified monochrome study of the IW HomeTech service logo" decoding="async"><span class="card-caption">IW HomeTech Logo — Monochrome Study</span></a></figure>
+    <figure><a class="card-link" href="iwhs-b-w-transparent-logo.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/f326dcd0bbb4fa46.webp" alt="Black-and-white IW HomeSource emblem rendered on a transparent background" decoding="async"><span class="card-caption">IW HomeSource Black-and-White Transparent Logo</span></a></figure>
+    <figure><a class="card-link" href="iwhs-b-w-transparent-logo--1-.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/ecf5d09f8bb999fe.webp" alt="Alternate monochrome IW HomeSource mark on a transparent canvas" decoding="async"><span class="card-caption">IW HomeSource Black-and-White Transparent Logo — Alternate</span></a></figure>
+    <figure><a class="card-link" href="iwhs-transparent-logo.png" target="_blank" rel="noopener" data-backdrop="light"><img class="tile-light" loading="lazy" src="thumbs/7927ed7dc80e1373.webp" alt="Color IW HomeSource brand mark formatted on a transparent background" decoding="async"><span class="card-caption">IW HomeSource Transparent Color Logo</span></a></figure>
   </div>
   </main>
   <footer class="gallery-footer">
     <nav class="iw-browse-loop" aria-label="Continue exploring">
       <div class="iw-loop-group">
         <span class="iw-loop-label">Next / Related</span>
-        <a class="iw-loop-primary" href="../iw-community/index.html">Next gallery: IW HomeCommunity &rarr;</a>
+        <a class="iw-loop-primary" href="../iw-community/">Next gallery: IW HomeCommunity &rarr;</a>
       </div>
       <div class="iw-loop-group">
         <a href="../../Ian-Wood/work.html">&larr; Back to Work</a>
@@ -96,5 +115,86 @@
       </div>
     </nav>
   </footer>
+  <dialog class="iw-lightbox" id="iw-lightbox" aria-labelledby="iw-lb-title">
+    <div class="iw-lb-panel">
+      <div class="iw-lb-bar">
+        <h2 class="iw-lb-title" id="iw-lb-title">Artwork preview</h2>
+        <div class="iw-lb-controls">
+          <output class="iw-lb-counter" id="iw-lb-counter" aria-live="polite"></output>
+          <button type="button" class="iw-lb-btn" id="iw-lb-prev" aria-label="Previous artwork">&larr; Prev</button>
+          <button type="button" class="iw-lb-btn" id="iw-lb-next" aria-label="Next artwork">Next &rarr;</button>
+          <button type="button" class="iw-lb-btn" id="iw-lb-close" aria-label="Close lightbox">Close &times;</button>
+        </div>
+      </div>
+      <div class="iw-lb-stage" id="iw-lb-stage" data-backdrop="dark"></div>
+      <div class="iw-lb-foot">
+        <a class="iw-lb-raw" id="iw-lb-raw" href="#iw-main-content" target="_blank" rel="noopener">Open full-size file &#8599;</a>
+      </div>
+    </div>
+  </dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('iw-lightbox');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const links = Array.from(document.querySelectorAll('.grid a.card-link'));
+  if (!links.length) return;
+  const stage = document.getElementById('iw-lb-stage');
+  const titleEl = document.getElementById('iw-lb-title');
+  const counterEl = document.getElementById('iw-lb-counter');
+  const rawLink = document.getElementById('iw-lb-raw');
+  const prevBtn = document.getElementById('iw-lb-prev');
+  const nextBtn = document.getElementById('iw-lb-next');
+  const closeBtn = document.getElementById('iw-lb-close');
+  let currentIndex = 0;
+  let opener = null;
+  function render(index) {
+    currentIndex = (index + links.length) % links.length;
+    const link = links[currentIndex];
+    const thumb = link.querySelector('img');
+    const caption = link.querySelector('.card-caption');
+    const title = caption ? caption.textContent.trim() : '';
+    const alt = thumb ? (thumb.getAttribute('alt') || title) : title;
+    const backdrop = link.dataset.backdrop === 'light' ? 'light' : 'dark';
+    const href = link.getAttribute('href') || '';
+    titleEl.textContent = title;
+    counterEl.textContent = (currentIndex + 1) + ' of ' + links.length;
+    rawLink.setAttribute('href', href);
+    stage.dataset.backdrop = backdrop;
+    const img = document.createElement('img');
+    img.src = href;
+    img.alt = alt;
+    img.decoding = 'async';
+    if (backdrop === 'light') img.className = 'tile-light';
+    stage.replaceChildren(img);
+    dialog.scrollTop = 0;
+  }
+  links.forEach((link, idx) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      render(idx);
+      if (!dialog.open) dialog.showModal();
+      closeBtn.focus({ preventScroll: true });
+    });
+  });
+  prevBtn.addEventListener('click', () => render(currentIndex - 1));
+  nextBtn.addEventListener('click', () => render(currentIndex + 1));
+  closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); render(currentIndex - 1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); render(currentIndex + 1); }
+    else if (event.key === 'Home') { event.preventDefault(); render(0); }
+    else if (event.key === 'End') { event.preventDefault(); render(links.length - 1); }
+  });
+  dialog.addEventListener('close', () => {
+    stage.replaceChildren();
+    if (opener && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
+  });
+})();
+</script>
 </body>
 </html>
