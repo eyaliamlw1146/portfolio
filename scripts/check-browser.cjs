@@ -18,6 +18,37 @@ const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8
   '.wav':'audio/wav','.vtt':'text/vtt; charset=utf-8','.pdf':'application/pdf',
   '.woff':'font/woff','.woff2':'font/woff2'};
 
+function parseRgba(str) {
+  const m = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i.exec(str || '');
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+}
+function compositeOver(fg, bg) {
+  const a = fg[3];
+  return [
+    fg[0] * a + bg[0] * (1 - a),
+    fg[1] * a + bg[1] * (1 - a),
+    fg[2] * a + bg[2] * (1 - a),
+    1,
+  ];
+}
+function relLuminance([r, g, b]) {
+  const lin = v => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+function contrastRatio(c1, c2) {
+  const l1 = relLuminance(c1), l2 = relLuminance(c2);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+function stylesDiffer(a, b) {
+  if (!a || !b) return false;
+  return ['backgroundColor','color','borderTopColor','borderTopWidth','borderBottomColor','borderBottomWidth','outlineStyle','outlineColor','textDecorationLine']
+    .some(k => a[k] !== b[k]);
+}
+
 const server = http.createServer((req, res) => {
   try {
     let request = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -82,6 +113,11 @@ async function run() {
     const cases=[
       ['Ian-Wood/index.html',390,844],
       ['Ian-Wood/index.html',1440,900],
+      ['Ian-Wood/constellation.html',1440,900],
+      ['Ian-Wood/classic.html',1280,800],
+      ['Ian-Wood/community.html',1280,800],
+      ['Ian-Wood/design.html',1280,800],
+      ['Ian-Wood/contact.html',1440,900],
       ['Ian-Wood/broadcast.html',390,844],
       ['Ian-Wood/transcripts/2018-04-03.html',390,844],
       ['Ian-Wood/transcripts/2018-04-03.html',320,640],
@@ -157,6 +193,319 @@ async function run() {
         if(before.label!==before.text||after.label!==after.text||before.pressed===after.pressed)
           failures.push(label+': motion toggle accessible label/pressed state did not follow keyboard activation');
         await page.keyboard.press('Space');
+      }
+      if(file==='Ian-Wood/index.html'&&width===1440){
+        const placeholderInfo=await page.evaluate(()=>{
+          const getEffectiveBg=el=>{
+            const layers=[];
+            for(let cur=el;cur&&cur.nodeType===1;cur=cur.parentElement){
+              const bg=getComputedStyle(cur).backgroundColor;
+              if(bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){
+                layers.push(bg);
+                if(!bg.startsWith('rgba(')||/,\s*1\s*\)$/.test(bg))break;
+              }
+            }
+            return layers.length?layers:['rgb(16, 14, 13)'];
+          };
+          const resolveTrackColor=(container,selectorNeedle)=>{
+            let raw=null;
+            for(const sheet of [...document.styleSheets]){
+              let rules;
+              try{rules=[...sheet.cssRules];}catch{continue;}
+              for(const rule of rules){
+                if(rule.type===CSSRule.STYLE_RULE&&rule.selectorText&&rule.selectorText.includes(selectorNeedle)){
+                  const val=rule.style.backgroundColor||rule.style.background;
+                  if(val)raw=val;
+                }
+              }
+            }
+            if(!raw)return null;
+            const probe=document.createElement('span');
+            probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none';
+            probe.style.backgroundColor=raw;
+            container.appendChild(probe);
+            const resolved=getComputedStyle(probe).backgroundColor;
+            probe.remove();
+            return resolved;
+          };
+          const readPlaceholder=sel=>{
+            const el=document.querySelector(sel);
+            if(!el)return null;
+            const ps=getComputedStyle(el,'::placeholder');
+            return {sel,color:ps.color,opacity:Number(ps.opacity),bgLayers:getEffectiveBg(el)};
+          };
+          const quick=readPlaceholder('#quick > input');
+          const libBtn=document.querySelector('.library');
+          if(libBtn)libBtn.click();
+          const search=readPlaceholder('input#search');
+          const dlg=document.getElementById('archive');
+          if(dlg&&dlg.open)dlg.close();
+          const dock=document.querySelector('.iw-audio-dock');
+          let dockTrack=null;
+          if(dock){
+            const wasHidden=dock.hidden;
+            dock.hidden=false;
+            dockTrack={
+              webkit:resolveTrackColor(dock,'.iw-audio-dock input[type="range"]::-webkit-slider-runnable-track'),
+              dockBg:getComputedStyle(dock).backgroundColor
+            };
+            dock.hidden=wasHidden;
+          }
+          return {quick,search,dockTrack};
+        });
+        for(const item of [placeholderInfo.quick,placeholderInfo.search]){
+          if(!item){failures.push(label+': missing expected placeholder input');continue;}
+          let bg=[16,14,13,1];
+          for(let i=item.bgLayers.length-1;i>=0;i--){
+            const parsed=parseRgba(item.bgLayers[i]);
+            if(parsed)bg=compositeOver(parsed,bg);
+          }
+          const fg=parseRgba(item.color);
+          if(!fg){failures.push(label+': could not parse placeholder color for '+item.sel);continue;}
+          const effFg=compositeOver([fg[0],fg[1],fg[2],fg[3]*item.opacity],bg);
+          const ratio=contrastRatio(effFg,bg);
+          if(ratio<4.5)failures.push(label+': placeholder contrast on '+item.sel+' is '+ratio.toFixed(2)+':1 (< 4.5:1)');
+        }
+        if(placeholderInfo.dockTrack){
+          const dockBg=compositeOver(parseRgba(placeholderInfo.dockTrack.dockBg)||[23,20,18,1],[16,14,13,1]);
+          const track=parseRgba(placeholderInfo.dockTrack.webkit);
+          if(!track||contrastRatio(compositeOver(track,dockBg),dockBg)<3.0)
+            failures.push(label+': .iw-audio-dock slider track contrast below 3.0:1 ('+placeholderInfo.dockTrack.webkit+')');
+        }
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          await page.evaluate(()=>{const b=document.querySelector('.library');if(b)b.click();});
+          await page.waitForSelector('#archive[open] #filters button[aria-pressed="true"]',{timeout:5000});
+          const fc=await page.evaluate(()=>{
+            const snap=el=>{
+              if(!el)return null;
+              const s=getComputedStyle(el);
+              return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
+                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
+                outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
+            };
+            const choicesActive=snap(document.querySelector('#choices button[aria-pressed="true"]'));
+            const choicesInactive=snap(document.querySelector('#choices button[aria-pressed="false"]'));
+            const nodeActive=snap(document.querySelector('#constellation .node[aria-pressed="true"]'));
+            const nodeInactive=snap(document.querySelector('#constellation .node[aria-pressed="false"]'));
+            const nodeDotActive=snap(document.querySelector('#constellation .node[aria-pressed="true"] i'));
+            const nodeDotInactive=snap(document.querySelector('#constellation .node[aria-pressed="false"] i'));
+            const filtersActive=snap(document.querySelector('#filters button[aria-pressed="true"]'));
+            const filtersInactive=snap(document.querySelector('#filters button[aria-pressed="false"]'));
+            const dlg=document.getElementById('archive');
+            if(dlg&&dlg.open)dlg.close();
+            return {choicesActive,choicesInactive,nodeActive,nodeInactive,nodeDotActive,nodeDotInactive,filtersActive,filtersInactive};
+          });
+          if(!stylesDiffer(fc.choicesActive,fc.choicesInactive))
+            failures.push(label+': forced-colors active #choices button matches inactive sibling');
+          if(!stylesDiffer(fc.nodeActive,fc.nodeInactive)&&!stylesDiffer(fc.nodeDotActive,fc.nodeDotInactive))
+            failures.push(label+': forced-colors active #constellation .node matches inactive sibling');
+          if(!stylesDiffer(fc.filtersActive,fc.filtersInactive))
+            failures.push(label+': forced-colors active #filters button matches inactive sibling');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
+      if(file==='Ian-Wood/constellation.html'){
+        const ph=await page.evaluate(()=>{
+          const el=document.querySelector('input#query');
+          if(!el)return null;
+          const ps=getComputedStyle(el,'::placeholder');
+          return {color:ps.color,opacity:Number(ps.opacity),bg:getComputedStyle(el).backgroundColor};
+        });
+        if(!ph){failures.push(label+': missing input#query');}
+        else{
+          const bg=compositeOver(parseRgba(ph.bg)||[32,25,18,1],[16,14,11,1]);
+          const fg=parseRgba(ph.color);
+          const ratio=fg?contrastRatio(compositeOver([fg[0],fg[1],fg[2],fg[3]*ph.opacity],bg),bg):0;
+          if(ratio<4.5)failures.push(label+': input#query placeholder contrast '+ratio.toFixed(2)+':1 (< 4.5:1)');
+        }
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          await page.click('.nodes button:first-child');
+          const fc=await page.evaluate(()=>{
+            const snap=el=>{
+              if(!el)return null;
+              const s=getComputedStyle(el);
+              return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
+                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
+                outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
+            };
+            return {
+              active:snap(document.querySelector('.nodes button[aria-pressed="true"]')),
+              inactive:snap(document.querySelector('.nodes button[aria-pressed="false"]'))
+            };
+          });
+          if(!stylesDiffer(fc.active,fc.inactive))
+            failures.push(label+': forced-colors active .nodes button matches inactive sibling');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
+      if(file==='Ian-Wood/collection.html#dei'){
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          const fc=await page.evaluate(()=>{
+            const snap=el=>{
+              if(!el)return null;
+              const s=getComputedStyle(el);
+              return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
+                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
+                outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
+            };
+            return {
+              active:snap(document.querySelector('nav a[aria-current]')),
+              inactive:snap(document.querySelector('nav a:not([aria-current])'))
+            };
+          });
+          if(!stylesDiffer(fc.active,fc.inactive))
+            failures.push(label+': forced-colors active nav a[aria-current] matches inactive sibling');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
+      if(file==='Ian-Wood/classic.html'||file==='Ian-Wood/community.html'||file==='Ian-Wood/design.html'){
+        const incompleteLink=audit.incomplete.filter(i=>i.id==='link-in-text-block');
+        if(incompleteLink.length)failures.push(label+': axe incomplete link-in-text-block');
+        const linkCheck=await page.evaluate(pageFile=>{
+          const hasUnderline=el=>getComputedStyle(el).textDecorationLine.includes('underline');
+          if(pageFile==='Ian-Wood/classic.html'){
+            const links=[...document.querySelectorAll('p.voice-note a')];
+            return {ok:links.length>=2&&links.every(hasUnderline),utilityBad:false};
+          }
+          if(pageFile==='Ian-Wood/community.html'){
+            const prose=document.querySelector('section.research-paper p a[href="design.html"]');
+            const util=[...document.querySelectorAll('.casehero p[style*="display:flex"] a')];
+            return {ok:Boolean(prose&&hasUnderline(prose)),utilityBad:util.some(hasUnderline)};
+          }
+          const prose=document.querySelector('#credited-design p a[href="editorial.html#cookbook"]');
+          const util=[...document.querySelectorAll('.casehero p[style*="display:flex"] a')];
+          return {ok:Boolean(prose&&hasUnderline(prose)),utilityBad:util.some(hasUnderline)};
+        },file);
+        if(!linkCheck.ok)failures.push(label+': inline prose link missing visible underline');
+        if(linkCheck.utilityBad)failures.push(label+': standalone flex utility link row gained unintended underline');
+      }
+      if(file==='Ian-Wood/design.html'){
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          await page.click('.showcase-open');
+          await page.waitForSelector('#design-reader[open] #reader-rail button[aria-current="true"]',{timeout:5000});
+          await page.click('#reader-zoom');
+          const fc=await page.evaluate(()=>{
+            const snap=el=>{
+              if(!el)return null;
+              const s=getComputedStyle(el);
+              return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
+                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
+                outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
+            };
+            const res={
+              railActive:snap(document.querySelector('#reader-rail button[aria-current="true"]')),
+              railInactive:snap(document.querySelector('#reader-rail button:not([aria-current="true"])')),
+              zoomActive:snap(document.querySelector('#reader-zoom[aria-pressed="true"]')),
+              prevInactive:snap(document.querySelector('#reader-prev'))
+            };
+            const dlg=document.getElementById('design-reader');
+            if(dlg&&dlg.open)dlg.close();
+            return res;
+          });
+          if(!stylesDiffer(fc.railActive,fc.railInactive))
+            failures.push(label+': forced-colors active #reader-rail button matches inactive sibling');
+          if(!stylesDiffer(fc.zoomActive,fc.prevInactive))
+            failures.push(label+': forced-colors active #reader-zoom matches inactive control');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
+      if(file==='Ian-Wood/discourse.html'&&width===1440){
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          await page.click('.cover[data-issue="apr18"]');
+          await page.waitForSelector('#reader[open] #text-view',{timeout:5000});
+          await page.click('#text-view');
+          const fc=await page.evaluate(()=>{
+            const snap=el=>{
+              if(!el)return null;
+              const s=getComputedStyle(el);
+              return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
+                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
+                outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
+            };
+            const res={
+              textActive:snap(document.querySelector('#text-view[aria-pressed="true"]')),
+              zoomInactive:snap(document.querySelector('#zoom-page[aria-pressed="false"]'))
+            };
+            const dlg=document.getElementById('reader');
+            if(dlg&&dlg.open)dlg.close();
+            return res;
+          });
+          if(!stylesDiffer(fc.textActive,fc.zoomInactive))
+            failures.push(label+': forced-colors active #text-view matches inactive sibling');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
+      if(file==='Ian-Wood/contact.html'){
+        const controls=await page.evaluate(()=>{
+          return ['#sender-name','#sender-email','#sender-org','#sender-purpose','#sender-message'].map(sel=>{
+            const el=document.querySelector(sel);
+            const panel=el?.closest('.panel');
+            if(!el||!panel)return {sel,missing:true};
+            const s=getComputedStyle(el);
+            return {sel,border:s.borderTopColor,fill:s.backgroundColor,panel:getComputedStyle(panel).backgroundColor};
+          });
+        });
+        for(const c of controls){
+          if(c.missing){failures.push(label+': missing contact control '+c.sel);continue;}
+          const border=parseRgba(c.border),fill=parseRgba(c.fill),panel=parseRgba(c.panel);
+          if(!border||!fill||!panel){failures.push(label+': unparseable color on '+c.sel);continue;}
+          const rPanel=contrastRatio(compositeOver(border,panel),panel);
+          const rFill=contrastRatio(compositeOver(border,fill),fill);
+          if(rPanel<3.0||rFill<3.0)
+            failures.push(label+': '+c.sel+' border contrast '+rPanel.toFixed(2)+':1 (panel) / '+rFill.toFixed(2)+':1 (fill) < 3.0:1');
+        }
+      }
+      if(file==='Ian-Wood/broadcast.html'){
+        const sliders=await page.evaluate(()=>{
+          const resolveTrackColor=(container,selectorNeedle)=>{
+            let raw=null;
+            for(const sheet of [...document.styleSheets]){
+              let rules;
+              try{rules=[...sheet.cssRules];}catch{continue;}
+              for(const rule of rules){
+                if(rule.type===CSSRule.STYLE_RULE&&rule.selectorText&&rule.selectorText.includes(selectorNeedle)){
+                  const val=rule.style.backgroundColor||rule.style.background;
+                  if(val)raw=val;
+                }
+              }
+            }
+            if(!raw)return null;
+            const probe=document.createElement('span');
+            probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none';
+            probe.style.backgroundColor=raw;
+            container.appendChild(probe);
+            const resolved=getComputedStyle(probe).backgroundColor;
+            probe.remove();
+            return resolved;
+          };
+          const list=[...document.querySelectorAll('.player .seek')];
+          const firstPlayer=list[0]?.closest('.player');
+          return {
+            count:list.length,
+            webkit:firstPlayer?resolveTrackColor(firstPlayer,'.seek::-webkit-slider-runnable-track'):null,
+            playerBg:firstPlayer?getComputedStyle(firstPlayer).backgroundColor:null
+          };
+        });
+        if(sliders.count<14)failures.push(label+': expected 14 .seek sliders, found '+sliders.count);
+        const bg=parseRgba(sliders.playerBg);
+        const track=parseRgba(sliders.webkit);
+        if(!track||!bg||contrastRatio(compositeOver(track,bg),bg)<3.0)
+          failures.push(label+': .seek track contrast below 3.0:1 ('+sliders.webkit+' on '+sliders.playerBg+')');
       }
       console.log(JSON.stringify({label,...result,audioBytes,axeViolations:violations.length,externalRequestsBlocked:blocked}));
     }
