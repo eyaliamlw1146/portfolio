@@ -42,13 +42,73 @@ TRANSCRIPT_LOOP_PATTERNS = (
 )
 TRANSCRIPT_BLOCKED_PHRASES = (
     "Dominican Ecclesio",
+    "Dominican Eclizio",
+    "Dominican Eclizial",
+    "Dominican Acresio",
+    "Dominican ecclesia Institute",
     "Looman",
     "Luminoids",
     "deibq.org",
     "diaabq.org",
+    "deiadq.org",
     "Sompa Fe",
     "Salpafe",
     "teed.com",
+    "Sun buffet",
+    "Front-Bate",
+    "arts diocese",
+    "arts dias",
+    "Arts Bishop",
+    "Archbishops Out",
+    "Gallop Grant",
+    "Gallif-Grants",
+    "Socoa",
+    "Sofroderum",
+    "San Matei",
+    "Santave",
+    "Santa Tae",
+    "San Balfe",
+    "San Palfe",
+    "Saint-Thauffe",
+    "Saint-Bauffe",
+    "Saint-Pauphpeh",
+    "Salfa of Fe",
+    "Satsantape",
+    "Shabh Santate",
+    "Sampafe",
+    "Port-Dollis",
+    "Port-Dobbis",
+    "Port Gomis",
+    "Sun Tarrosa",
+    "allogene tap",
+    "Lumen, Jensium",
+    "St.clives",
+    "Bila Folk Lortico",
+    "the EI discourse",
+    "Vult of experience",
+    "X-quiz it",
+    "Vicar Vicar",
+    "Francis Cimedia",
+    "Francis Comedia",
+    "Francis Conmedia",
+    "Francis Commedia",
+)
+TRANSCRIPT_VERBATIM_CLAIM = "Complete verbatim transcript"
+TRANSCRIPT_DOUBLED_WORD = re.compile(
+    r"(?<![A-Za-z'])\b([A-Za-z]+)\s+\1\b(?![A-Za-z'])", re.I
+)
+TRANSCRIPT_DOUBLED_WORD_ALLOWLIST = {
+    "that", "had", "is", "very", "really", "many", "etc", "etcetera",
+}
+PARITY_DATA_FILES = (
+    "Ian-Wood/knowledge.js",
+    "Ian-Wood/sphere-items-v2.js",
+    "Ian-Wood/design-collections.json",
+)
+PARITY_PATTERNS = (
+    ("non-standard 'DEI Bookclub' naming (use 'DEI Book Club')", re.compile(r"\bDEI\s+Bookclub\b", re.I)),
+    ("British 'programme' spelling (use 'program')", re.compile(r"\bprogrammes?\b", re.I)),
+    ("unaccented 'Andre Bessette Chronicle' (use 'André Bessette Chronicle')", re.compile(r"\bAndre\s+Bessette\s+Chronicle\b", re.I)),
 )
 
 
@@ -269,11 +329,65 @@ def audit(root):
                             f"{src}:{line}: transcript ASR repetition loop ({label}): {sample!r}"
                         )
                 lower = text.lower()
+                if TRANSCRIPT_VERBATIM_CLAIM.lower() in lower:
+                    errors.append(
+                        f"{src}:{line}: misleading verbatim transcript claim {TRANSCRIPT_VERBATIM_CLAIM!r}; use an edited-transcript disclosure"
+                    )
                 for phrase in TRANSCRIPT_BLOCKED_PHRASES:
                     if phrase.lower() in lower:
                         errors.append(
                             f"{src}:{line}: blocked transcript ASR misspelling {phrase!r}"
                         )
+                for match in TRANSCRIPT_DOUBLED_WORD.finditer(text):
+                    if match.group(1).lower() not in TRANSCRIPT_DOUBLED_WORD_ALLOWLIST:
+                        errors.append(
+                            f"{src}:{line}: unintended transcript doubled word {match.group(0)!r}"
+                        )
+    # Cross-page copy parity checks (constellation static count, resume template link, spelling/diacritics).
+    constellation_path = root / "Ian-Wood/constellation.html"
+    if constellation_path.is_file():
+        constellation_html = constellation_path.read_text(encoding="utf-8-sig")
+        status_match = re.search(
+            r'<p[^>]*\bid="status"[^>]*>(\d+)\s+selected works\b', constellation_html
+        )
+        projects_match = re.search(
+            r'<div[^>]*\bclass="projects"[^>]*>(.*?)</div>', constellation_html, re.S
+        )
+        if status_match and projects_match:
+            static_count = int(status_match.group(1))
+            article_count = len(re.findall(r"<article\b", projects_match.group(1)))
+            if static_count != article_count:
+                errors.append(
+                    f"Ian-Wood/constellation.html: static #status count ({static_count} selected works) "
+                    f"does not match rendered .projects <article> count ({article_count})"
+                )
+    resume_tpl_path = root / "scripts/resume-template.html"
+    if resume_tpl_path.is_file():
+        resume_tpl = resume_tpl_path.read_text(encoding="utf-8-sig")
+        if re.search(
+            r'<a\s+[^>]*href="[^"]*employers\.html"[^>]*>\s*Selected work\s*</a>',
+            resume_tpl,
+            re.I,
+        ):
+            errors.append(
+                "scripts/resume-template.html: 'Selected work' footer link points to employers.html instead of work.html"
+            )
+    for src, page in pages.items():
+        if not src.startswith("Ian-Wood/"):
+            continue
+        raw_html = (root / src).read_text(encoding="utf-8-sig")
+        for line_no, raw_line in enumerate(raw_html.splitlines(), 1):
+            for desc, pat in PARITY_PATTERNS:
+                if pat.search(raw_line):
+                    errors.append(f"{src}:{line_no}: copy parity violation: {desc}")
+    for rel_data in PARITY_DATA_FILES:
+        data_path = root / rel_data
+        if not data_path.is_file():
+            continue
+        for line_no, raw_line in enumerate(data_path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            for desc, pat in PARITY_PATTERNS:
+                if pat.search(raw_line):
+                    errors.append(f"{rel_data}:{line_no}: copy parity violation: {desc}")
     css_count = 0
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)

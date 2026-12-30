@@ -101,7 +101,7 @@ const portfolioFacts = [
  },
  {
   "id": "book",
-  "title": "DEI Bookclub",
+  "title": "DEI Book Club",
   "url": "experience.html#bookclub",
   "terms": "book club,bookclub,dei book club",
   "body": "I created the DEI Book Club identity and graphics for the website, giving the reading program a recognizable place among the institute’s offerings.",
@@ -1722,7 +1722,7 @@ const portfolioFacts = [
  },
  {
   "id": "sab-news-2025-08",
-  "title": "Andre Bessette Chronicle August 2025",
+  "title": "André Bessette Chronicle August 2025",
   "url": "confirmed-evidence.html#sab-news-2025-08",
   "terms": "newsletter, ambassador news, chronicle, parish communications, editorial, publishing, visual layout, writing, st andre bessette, 2025-08",
   "body": "An issue of the St. André Bessette newsletter during my tenure. My contribution to both pages is confirmed, and the archived parish PDF lists me as author.",
@@ -1845,7 +1845,7 @@ const portfolioFacts = [
   "title": "Whatever Happened to Sin?",
   "url": "confirmed-evidence.html#dei-post-27",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Whatever Happened to Sin?",
-  "body": "A dated announcement for the DEI programme.",
+  "body": "A dated announcement for the DEI program.",
   "kind": "program"
  },
  {
@@ -1882,10 +1882,10 @@ const portfolioFacts = [
  },
  {
   "id": "dei-post-17",
-  "title": "DEI programme planning — healing theme",
+  "title": "DEI program planning — healing theme",
   "url": "confirmed-evidence.html#dei-post-17",
-  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI programme planning — healing theme",
-  "body": "A June 4 draft programme schedule announced prospective presenters and topics. It is a planning record, not proof Ian delivered events after his departure.",
+  "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI program planning — healing theme",
+  "body": "A June 4 draft program schedule announced prospective presenters and topics. It is a planning record, not proof Ian delivered events after his departure.",
   "kind": "program"
  },
  {
@@ -1901,7 +1901,7 @@ const portfolioFacts = [
   "title": "Advent Scripture Reflections",
   "url": "confirmed-evidence.html#advent-scripture-reflections",
   "terms": "DEI, promotional graphic, event promotion, religious education, typography, 2017",
-  "body": "2017 programme promotional design with Dr. Megan McKenna; original Canva design created November 7, 2017 and visually corroborated by recovered Facebook graphic. Facebook posting date unknown.",
+  "body": "2017 program promotional design with Dr. Megan McKenna; original Canva design created November 7, 2017 and visually corroborated by recovered Facebook graphic. Facebook posting date unknown.",
   "kind": "project"
  },
  {
