@@ -112,6 +112,8 @@ async function run() {
     });
     const cases=[
       ['Ian-Wood/index.html',390,844],
+      ['Ian-Wood/index.html',768,1024],
+      ['Ian-Wood/index.html',820,1180],
       ['Ian-Wood/index.html',1440,900],
       ['Ian-Wood/constellation.html',1440,900],
       ['Ian-Wood/constellation.html',390,844],
@@ -123,6 +125,7 @@ async function run() {
       ['Ian-Wood/work.html',390,844],
       ['Ian-Wood/skills.html',390,844],
       ['Ian-Wood/community.html',1280,800],
+      ['Ian-Wood/design.html',1440,900],
       ['Ian-Wood/design.html',1280,800],
       ['Ian-Wood/design.html',390,844],
       ['Ian-Wood/editorial.html',390,844],
@@ -195,7 +198,32 @@ async function run() {
             failures.push(label+': cover '+c.src+' aspect ratio '+c.ratio.toFixed(3)+' ('+Math.round(c.width)+'x'+Math.round(c.height)+') outside 560/725 tolerance');
         }
       }
+      if(file==='Ian-Wood/design.html'){
+        const covers=await page.evaluate(()=>[...document.querySelectorAll('.cover-scene img')].map(img=>{
+          const cw=img.clientWidth, ch=img.clientHeight;
+          const nw=img.naturalWidth, nh=img.naturalHeight;
+          return {
+            src:img.getAttribute('src'),
+            cw, ch, nw, nh,
+            ratio:ch?cw/ch:0,
+            expected:nh?nw/nh:0
+          };
+        }));
+        if(covers.length<2)failures.push(label+': expected 2 .cover-scene images, found '+covers.length);
+        for(const c of covers){
+          if(!c.cw||!c.ch||!c.nw||!c.nh||Math.abs(c.ratio-c.expected)>0.03)
+            failures.push(label+': hero cover '+c.src+' aspect ratio '+c.ratio.toFixed(3)+' ('+c.cw+'x'+c.ch+') outside natural '+c.expected.toFixed(3)+' tolerance');
+        }
+      }
       if(file==='Ian-Wood/index.html'){
+        const sphereNav=await page.evaluate(()=>{
+          const a=document.querySelector('header nav a[href="#sphere"]');
+          if(!a)return null;
+          const s=getComputedStyle(a), r=a.getBoundingClientRect();
+          return {display:s.display,width:r.width,height:r.height};
+        });
+        if(!sphereNav||sphereNav.display==='none'||sphereNav.width<=0||sphereNav.height<=0)
+          failures.push(label+': header nav a[href="#sphere"] not visible '+JSON.stringify(sphereNav));
         const state=()=>page.evaluate(()=>{
           const b=document.querySelector('#motion');
           return {label:b?.getAttribute('aria-label'),text:b?.querySelector('span')?.textContent,

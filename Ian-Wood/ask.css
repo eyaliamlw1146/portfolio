@@ -20,10 +20,8 @@
 .sources{display:flex;gap:.3rem 1rem;flex-wrap:wrap}
 #answer .sources a{font:14px/1.5 Georgia;color:#f4cc95;text-decoration:none;border-bottom:1px solid #f4cc9550}
 #query::placeholder{font-size:14px}
-#hologram.full .emitter{bottom:14%;width:35%;left:32.5%;transition:opacity .8s}
 #hologram .projection{background:radial-gradient(ellipse 52% 52% at 50% 55%,#73411755,transparent)}
 #hologram .projection:after{content:"";position:absolute;bottom:var(--floor,14%);left:var(--feet,50%);transform:translate(-50%,50%);width:31%;height:4%;background:radial-gradient(ellipse,#080503bb,transparent 71%);z-index:-1;pointer-events:none}
-#hologram.speaking .emitter{box-shadow:0 0 35px #ffbf7880}
 @media(max-width:740px){#hologram.full{width:min(100%,32vh,285px);scroll-margin-top:6px}.encounter .meet-links{order:4}#faq{margin-top:1rem}#faq #answer{font-size:16px}}
 
 #writingMode{order:3;width:100%;font:13px/1.55 system-ui;color:#d4c4ae;margin:.8rem 0;border:0;padding:0}#writingMode summary{color:#f4ce97;font:14px Georgia;cursor:pointer}#writingMode button{background:#f4ce97;color:#231911;cursor:pointer;padding:.6rem 1rem;border:0;border-radius:2rem}#modelStatus{display:block;margin-top:.35rem}
@@ -39,9 +37,5 @@
 #previous a{color:#f4ce97}#faq :focus-visible{outline:2px solid #ffe4b8;outline-offset:3px}
 #faq #origin:empty{display:none}#faq #answer{overflow-wrap:anywhere}
 
-#hologram #hearIan{display:block;width:fit-content;height:auto;min-height:44px;padding:.65rem 1.25rem;margin:.85rem auto .25rem;background:#f4ce97;color:#22150e;border:1px solid #efc589;border-radius:2rem;cursor:pointer;font:600 15px/1.4 system-ui}
-#hologram #hearIan:hover{background:#ffe2af}
-#hologram #hearIan:focus-visible{outline:2px solid #fff;outline-offset:4px}
-#voiceHint{display:block;color:#edcc9b;text-align:center;font:13px/1.4 system-ui}
 @media(min-width:741px){#hologram.full{width:min(100%,51vh,465px);position:sticky;top:6px;align-self:start}}
 @media(max-width:740px){#hologram.full{width:min(100%,37vh,305px)}.encounter .words #faq{margin-top:1rem}}
