@@ -95,6 +95,62 @@ const recruiterCases = [
     expectedUrl: 'skills.html',
     topTwo: true,
   },
+  {
+    prompt: 'Where can I see your work?',
+    expectedUrl: 'index.html#sphere',
+    forbiddenUrl: 'index.html#circle',
+    topTwo: true,
+  },
+  {
+    prompt: 'Can I see your portfolio?',
+    expectedUrl: 'index.html#sphere',
+    forbiddenUrl: 'index.html#circle',
+    topTwo: true,
+  },
+  {
+    prompt: 'What kind of roles are you looking for?',
+    expectedUrl: 'employers.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'What roles are you targeting?',
+    expectedUrl: 'employers.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'Are you open to relocation?',
+    expectedUrl: 'contact.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'Would you relocate?',
+    expectedUrl: 'contact.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'When can you start?',
+    expectedUrl: 'contact.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'What is your start date?',
+    expectedUrl: 'contact.html',
+    topTwo: true,
+  },
+  {
+    prompt: 'Show me your GitHub profile',
+    expectedUrl: 'technology.html',
+    alsoExpectedUrl: 'contact.html',
+    forbiddenUrl: 'https://www.linkedin.com/in/iamlw/',
+    topTwo: true,
+  },
+  {
+    prompt: 'Do you have a GitHub?',
+    expectedUrl: 'technology.html',
+    alsoExpectedUrl: 'contact.html',
+    forbiddenUrl: 'https://www.linkedin.com/in/iamlw/',
+    topTwo: true,
+  },
 ];
 
 const workHistoryCases = [
@@ -153,8 +209,35 @@ for (const tc of recruiterCases) {
       checkSlice.includes(tc.expectedUrl),
       `${engineName} for "${tc.prompt}" expected ${tc.expectedUrl} in ${JSON.stringify(checkSlice)} (all: ${JSON.stringify(urls)})`
     );
+    if (tc.alsoExpectedUrl) {
+      assert(
+        checkSlice.includes(tc.alsoExpectedUrl),
+        `${engineName} for "${tc.prompt}" expected ${tc.alsoExpectedUrl} in ${JSON.stringify(checkSlice)} (all: ${JSON.stringify(urls)})`
+      );
+    }
+    if (tc.forbiddenUrl) {
+      assert(
+        !urls.includes(tc.forbiddenUrl),
+        `${engineName} for "${tc.prompt}" must not return ${tc.forbiddenUrl}; got ${JSON.stringify(urls)}`
+      );
+    }
     passed++;
   }
+}
+
+// 2b. Verify #sphere anchor exists in Ian-Wood/index.html and retrieve.js does not return #circle.
+{
+  const indexHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
+  assert(
+    /id=["']sphere["']/.test(indexHtml),
+    'Ian-Wood/index.html must define id="sphere" for portfolio Q&A links'
+  );
+  const retrieveSrc = fs.readFileSync(path.join(siteDir, 'retrieve.js'), 'utf8');
+  assert(
+    !retrieveSrc.includes('index.html#circle'),
+    'Ian-Wood/retrieve.js must not reference broken index.html#circle anchor'
+  );
+  passed += 2;
 }
 
 // 3. Verify work-history and employer queries still return accurate job records.
@@ -215,4 +298,149 @@ for (const file of ['cinema.js', 'ask.js']) {
   passed++;
 }
 
-console.log(`PASS: Recruiter Q&A regression suite (${passed} assertions across IanSearch, IanDialogue, and UI link safety).`);
+// 6. Verify cinema.js Contact fallback on empty items and deduplication before slicing.
+async function verifyCinemaDom() {
+  function makeEl(tag) {
+    const attrs = new Map();
+    const el = {
+      tagName: tag.toUpperCase(),
+      children: [],
+      dataset: {},
+      style: {},
+      classList: {
+        _set: new Set(),
+        contains(c) { return this._set.has(c); },
+        add(c) { this._set.add(c); },
+        remove(c) { this._set.delete(c); },
+      },
+      _text: '',
+      get textContent() { return this._text; },
+      set textContent(v) { this._text = String(v); this.children = []; },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) {
+        if (k === 'href' && this.href !== undefined) return this.href;
+        return attrs.has(k) ? attrs.get(k) : null;
+      },
+      append(...nodes) {
+        for (const n of nodes) {
+          if (n && typeof n === 'object') this.children.push(n);
+        }
+      },
+      querySelector(sel) {
+        if (sel === 'img') return this.children.find((c) => c.tagName === 'IMG') || null;
+        if (sel === 'input') return this._input || null;
+        return null;
+      },
+      addEventListener() {},
+      scrollIntoView() {},
+      pause() {},
+      click() {},
+      matches() { return false; },
+      contains() { return false; },
+      getBoundingClientRect() { return { width: 400, height: 400 }; },
+      clientWidth: 400,
+    };
+    return el;
+  }
+
+  const ids = {};
+  for (const id of ['orbit', 'pick', 'serial', 'freeze', 'prevWork', 'nextWork', 'motion', 'sphere', 'quick', 'response', 'ideas', 'original', 'voice']) {
+    ids[id] = makeEl('div');
+  }
+  const inputEl = makeEl('input');
+  inputEl.value = '';
+  ids.quick._input = inputEl;
+
+  let nextResult = { items: [], text: '' };
+  const fakeWindow = {
+    sphereItems: Array.from({ length: 48 }, (_, i) => ({
+      title: `Item ${i}`,
+      url: `item-${i}.html`,
+      src: `item-${i}.jpg`,
+    })),
+  };
+
+  const sandbox = {
+    console,
+    window: fakeWindow,
+    document: {
+      documentElement: makeEl('html'),
+      getElementById: (id) => ids[id],
+      createElement: (tag) => makeEl(tag),
+    },
+    Image: function Image() { return makeEl('img'); },
+    MutationObserver: class { observe() {} },
+    IntersectionObserver: class { observe() {} },
+    ResizeObserver: class { observe() {} },
+    requestAnimationFrame: () => 0,
+    cancelAnimationFrame: () => {},
+    addEventListener: () => {},
+    setTimeout,
+    clearTimeout,
+    IanSearch: { byId: IanSearch.byId },
+    IanDialogue: {
+      create: () => ({
+        compose: () => nextResult,
+      }),
+    },
+  };
+  sandbox.document.documentElement.classList.add('still');
+
+  const cinemaSrc = fs.readFileSync(path.join(siteDir, 'cinema.js'), 'utf8');
+  vm.runInNewContext(cinemaSrc, sandbox, { filename: 'cinema.js' });
+
+  async function submit(query, mockResult) {
+    nextResult = mockResult;
+    inputEl.value = query;
+    ids.quick.onsubmit({ preventDefault() {} });
+    await new Promise((r) => setImmediate(r));
+    await new Promise((r) => setImmediate(r));
+    return ids.response.children.filter((c) => c.tagName === 'A');
+  }
+
+  // Case A: empty items -> Contact fallback link
+  const fallbackLinks = await submit('What is your salary?', {
+    items: [],
+    text: FALLBACK_SNIPPET,
+  });
+  assert.equal(fallbackLinks.length, 1, 'cinema.js must render 1 Contact fallback link when items is empty');
+  assert.equal(fallbackLinks[0].href, 'contact.html', 'cinema.js fallback link must point to contact.html');
+  passed++;
+
+  // Case B: duplicate URLs in first two items followed by distinct third item -> both unique URLs rendered
+  const dedupeLinks = await submit('Tell me about education', {
+    items: [
+      { id: 'school', title: 'Education', url: 'research.html#graduation' },
+      { id: 'faith', title: 'Theology', url: 'research.html#graduation' },
+      { id: 'portland', title: 'St. André Bessette', url: 'experience.html#portland' },
+    ],
+    text: 'Education and work history.',
+  });
+  assert.deepEqual(
+    dedupeLinks.map((a) => a.href),
+    ['research.html#graduation', 'experience.html#portland'],
+    'cinema.js must deduplicate URLs before slicing to 2 links'
+  );
+  passed++;
+
+  // Case C: missing url entry skipped, external link preserves target/rel
+  const extLinks = await submit('LinkedIn', {
+    items: [
+      { id: 'broken', title: 'No URL' },
+      { id: 'linkedin', title: 'LinkedIn profile', url: 'https://www.linkedin.com/in/iamlw/' },
+    ],
+    text: 'LinkedIn profile.',
+  });
+  assert.equal(extLinks.length, 1, 'cinema.js must skip entries without a url');
+  assert.equal(extLinks[0].href, 'https://www.linkedin.com/in/iamlw/');
+  assert.equal(extLinks[0].target, '_blank');
+  assert.equal(extLinks[0].rel, 'noopener noreferrer');
+  passed++;
+}
+
+verifyCinemaDom().then(() => {
+  console.log(`PASS: Recruiter Q&A regression suite (${passed} assertions across IanSearch, IanDialogue, and UI link safety).`);
+}).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

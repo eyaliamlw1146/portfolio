@@ -259,7 +259,7 @@ const portfolioFacts = [
   "id": "contact",
   "title": "Contact",
   "url": "contact.html",
-  "terms": "contact,reach you,email,collaborate,collaboration,get in touch,available,hire,reach out,connect with you,work with you,work together,email address,e mail,book you,speaking engagement,contact information,professional opportunities",
+  "terms": "contact,reach you,email,collaborate,collaboration,get in touch,available,availability,hire,reach out,connect with you,work with you,work together,email address,e mail,book you,speaking engagement,contact information,professional opportunities,start date,notice period,relocation,relocate,remote,hybrid",
   "body": "You can reach me at eyaliamlw@gmail.com for professional inquiries, creative collaborations, research or speaking invitations.",
   "kind": "topic"
  },
@@ -275,7 +275,7 @@ const portfolioFacts = [
   "id": "employers",
   "title": "For employers",
   "url": "employers.html",
-  "terms": "employers page,for employers,hiring page,hiring manager,recruiter,recruiters,recruiter page,selected work for employers,employer overview,hiring overview",
+  "terms": "employers page,for employers,hiring page,hiring manager,recruiter,recruiters,recruiter page,selected work for employers,employer overview,hiring overview,target roles,ideal role,next role,open roles",
   "body": "My employers page highlights selected work in volunteer programs, editorial direction, public programs and business operations, along with my résumé download and LinkedIn profile.",
   "kind": "topic"
  },

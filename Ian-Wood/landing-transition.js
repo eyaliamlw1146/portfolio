@@ -90,11 +90,11 @@ function cancel(){
  if(!flight)return;
  cancelAnimationFrame(flight); flight=0; progress=null; deactivate();
 }
-function assemble(clicked=false){
- if(flight||reduced()||document.hidden||(!clicked&&(scrollY>innerHeight*.10||!['','#top','#portrait'].includes(location.hash))))return;
+function assemble(){
+ if(flight||reduced()||document.hidden)return;
  const from=scrollY, to=from+sphere.getBoundingClientRect().top, begin=performance.now();
  if(to-from<innerHeight*.35)return;
- const duration=clicked?4200:6000;
+ const duration=4200;
  function step(now){
   if(reduced()||document.hidden){cancel();return}
   const u=clamp((now-begin)/duration,0,1);
@@ -102,16 +102,15 @@ function assemble(clicked=false){
   window.scrollTo({top:lerp(from,to,smooth(clamp((u-.38)/.59,0,1))),behavior:'instant'});
   paint();
   if(u<1)flight=requestAnimationFrame(step);
-  else {cancel(); if(clicked)history.pushState(null,'','#sphere')}
+  else {cancel(); history.pushState(null,'','#sphere')}
  }
  flight=requestAnimationFrame(step);
 }
 // A visitor controls the transition; never scroll the page on a timer.
-function disarm(){}
 for(const link of document.querySelectorAll('a[href="#sphere"]')){
  link.addEventListener('click',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||reduced()||sphere.getBoundingClientRect().top<innerHeight*.35)return;
-  e.preventDefault();disarm();assemble(true);
+  e.preventDefault();assemble();
  });
 }
 for(const type of ['wheel','pointerdown','touchstart','keydown','pagehide','hashchange'])addEventListener(type,cancel,{passive:true,capture:true});
