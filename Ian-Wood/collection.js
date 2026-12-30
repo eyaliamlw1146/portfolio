@@ -43,6 +43,9 @@ function open(w){
   const details=el(extra,'details','','film-transcript');
   el(details,'summary','Descriptive transcript');
   const body=el(details,'div','','transcript-body');
+  body.tabIndex=0;
+  body.setAttribute('role','region');
+  body.setAttribute('aria-label',w.title+' descriptive transcript');
   if(w.transcript.audio){const row=el(body,'p');el(row,'strong','Audio: ');row.append(document.createTextNode(w.transcript.audio));}
   if(w.transcript.visual){const row=el(body,'p');el(row,'strong','Visuals: ');row.append(document.createTextNode(w.transcript.visual));}
   if(w.transcript.onScreenText){const row=el(body,'p');el(row,'strong','On-screen text: ');row.append(document.createTextNode(w.transcript.onScreenText));}

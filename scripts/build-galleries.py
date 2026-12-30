@@ -183,6 +183,7 @@ def render_item(item: dict, gallery_dir: Path) -> str:
             parts.append(f'<p><strong>Visual description:</strong> {html.escape(visual_desc)}</p>')
         if on_screen:
             parts.append(f'<p><strong>On-screen text:</strong> {html.escape(on_screen)}</p>')
+        transcript_label = html.escape(f"Transcript for {item['title']}", quote=True)
         transcript_html = (
             '<details class="iw-transcript">'
             '<summary>'
@@ -191,7 +192,7 @@ def render_item(item: dict, gallery_dir: Path) -> str:
             '<svg class="iw-transcript-chevron" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">'
             '<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
             '</summary>'
-            f'<div class="iw-transcript-body">{"".join(parts)}</div>'
+            f'<div class="iw-transcript-body" tabindex="0" role="region" aria-label="{transcript_label}">{"".join(parts)}</div>'
             '</details>'
         )
         return (
@@ -291,9 +292,9 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "    header.iw-return a:hover{color:var(--gold);text-decoration:underline}\n"
         "    main,.gallery-footer{max-width:1440px;margin:0 auto;padding:clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,4vw,2.5rem)}\n"
         "    .gallery-footer{padding-top:0}\n"
-        "    h1{margin:0 0 .5rem;font:400 clamp(1.9rem,3.5vw,2.75rem)/1.12 Georgia,Cambria,'Times New Roman',serif;letter-spacing:-.025em;color:var(--text);text-wrap:balance}\n"
+        "    h1{margin:0 0 .5rem;font:400 clamp(1.9rem,3.5vw,2.75rem)/1.12 Georgia,Cambria,'Times New Roman',serif;letter-spacing:-.025em;color:var(--text);text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}\n"
         "    .gallery-intro{margin:0;color:var(--muted);font-size:.95rem;max-width:72ch}\n"
-        "    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-top:1.75rem}\n"
+        "    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1.25rem;margin-top:1.75rem}\n"
         "    figure,.doc-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem;transition:border-color .18s ease,background-color .18s ease}\n"
         "    figure:hover,.doc-card:hover{border-color:var(--gold);background:var(--surface-alt)}\n"
         "    img,video{width:100%;max-width:100%;height:180px;object-fit:contain;background:#100d0b;border-radius:4px;display:block}\n"
@@ -354,7 +355,7 @@ def validate_generated_html(slug: str, rendered: str, expected_count: int) -> li
     if rendered.count("</div>") != (
         1
         + rendered.count('<div class="doc-card">')
-        + rendered.count('<div class="iw-transcript-body">')
+        + rendered.count('<div class="iw-transcript-body"')
         + rendered.count('<div class="iw-loop-group">')
     ):
         errors.append(f"{slug}: unbalanced or stray </div> tags detected")

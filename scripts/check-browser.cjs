@@ -114,17 +114,31 @@ async function run() {
       ['Ian-Wood/index.html',390,844],
       ['Ian-Wood/index.html',1440,900],
       ['Ian-Wood/constellation.html',1440,900],
+      ['Ian-Wood/constellation.html',390,844],
+      ['Ian-Wood/confirmed-evidence.html',1280,800],
       ['Ian-Wood/classic.html',1280,800],
+      ['Ian-Wood/classic.html',390,844],
+      ['Ian-Wood/conversation.html',390,844],
+      ['Ian-Wood/work.html',1280,800],
+      ['Ian-Wood/work.html',390,844],
+      ['Ian-Wood/skills.html',390,844],
       ['Ian-Wood/community.html',1280,800],
       ['Ian-Wood/design.html',1280,800],
+      ['Ian-Wood/design.html',390,844],
+      ['Ian-Wood/editorial.html',390,844],
+      ['Ian-Wood/cookies.html',390,844],
+      ['Ian-Wood/technology.html',390,844],
       ['Ian-Wood/contact.html',1440,900],
+      ['Ian-Wood/contact.html',390,844],
       ['Ian-Wood/broadcast.html',390,844],
       ['Ian-Wood/transcripts/2018-04-03.html',390,844],
       ['Ian-Wood/transcripts/2018-04-03.html',320,640],
       ['galleries/dei-ecosystem/index.html',390,844],
       ['galleries/dei-ecosystem/index.html',1440,900],
+      ['galleries/iw-community/index.html',390,844],
       ['galleries/greeting-cards/index.html',1440,900],
       ['Ian-Wood/collection.html#dei',390,844],
+      ['Ian-Wood/collection.html#films',1280,800],
       ['Ian-Wood/discourse.html',1440,900],
       ['Ian-Wood/discourse.html',390,844],
       ['Ian-Wood/discourse.html#jan18',390,844],
@@ -506,6 +520,213 @@ async function run() {
         const track=parseRgba(sliders.webkit);
         if(!track||!bg||contrastRatio(compositeOver(track,bg),bg)<3.0)
           failures.push(label+': .seek track contrast below 3.0:1 ('+sliders.webkit+' on '+sliders.playerBg+')');
+      }
+      // Wave 4 (SC 2.4.7): Focus ring clipping check on transcripts and cards
+      const focusClipTargets={
+        'Ian-Wood/broadcast.html':'details.iw-transcript > summary',
+        'galleries/dei-ecosystem/index.html':'details.iw-transcript > summary',
+        'Ian-Wood/index.html':'details.iw-transcript > summary',
+        'Ian-Wood/conversation.html':'details.iw-transcript > summary',
+        'Ian-Wood/constellation.html':'.projects article > a',
+        'Ian-Wood/confirmed-evidence.html':'.edition > a, .edition figure a',
+      };
+      if(focusClipTargets[file]){
+        const clipped=await page.evaluate(sel=>{
+          const nodes=[...document.querySelectorAll(sel)].slice(0,20);
+          const bad=[];
+          for(const el of nodes){
+            const r=el.getBoundingClientRect();
+            if(!r.width||!r.height)continue;
+            for(let anc=el.parentElement;anc&&anc!==document.body&&anc!==document.documentElement;anc=anc.parentElement){
+              const s=getComputedStyle(anc);
+              const clipX=s.overflowX==='hidden'||s.overflowX==='clip';
+              const clipY=s.overflowY==='hidden'||s.overflowY==='clip';
+              if(!clipX&&!clipY)continue;
+              const ar=anc.getBoundingClientRect();
+              if((clipX&&(r.left-ar.left<6||ar.right-r.right<6))||(clipY&&(r.top-ar.top<6||ar.bottom-r.bottom<6))){
+                bad.push({tag:anc.tagName,cls:anc.className,text:(el.textContent||'').trim().slice(0,40)});
+                break;
+              }
+            }
+          }
+          return {checked:nodes.length,bad};
+        },focusClipTargets[file]);
+        if(clipped.checked===0)failures.push(label+': no focus targets matched '+focusClipTargets[file]);
+        if(clipped.bad.length)failures.push(label+': focus ring clipped by ancestor on '+JSON.stringify(clipped.bad[0]));
+      }
+      // Wave 4 (SC 2.4.11): Fixed header and audio dock focus obscuration check
+      if(file==='Ian-Wood/classic.html'||file==='Ian-Wood/index.html'){
+        const chromeCheck=await page.evaluate(async isClassic=>{
+          const issues=[];
+          const htmlStyle=getComputedStyle(document.documentElement);
+          if(isClassic){
+            const header=document.querySelector('header.header');
+            const hRect=header?.getBoundingClientRect();
+            const padTop=parseFloat(htmlStyle.scrollPaddingTop)||0;
+            if(!hRect||padTop<hRect.height)issues.push('scroll-padding-top '+padTop+' < header height '+(hRect?.height||0));
+          }
+          const dock=document.querySelector('.iw-audio-dock');
+          if(!dock){issues.push('missing .iw-audio-dock');return issues;}
+          const wasHidden=dock.hidden;
+          dock.hidden=false;
+          if(window.iwA11y?.syncChromeClearance)window.iwA11y.syncChromeClearance();
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          const dRect=dock.getBoundingClientRect();
+          const minClear=dRect.height+Math.max(0,window.innerHeight-dRect.bottom);
+          const padBottom=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
+          if(!document.body.classList.contains('iw-audio-dock-active'))issues.push('body missing iw-audio-dock-active');
+          if(padBottom<minClear)issues.push('scroll-padding-bottom '+padBottom+' < dock clearance '+minClear);
+          const footerLinks=[...document.querySelectorAll('footer a')];
+          for(const link of footerLinks){
+            link.focus();
+            link.scrollIntoView({block:'nearest'});
+            const lr=link.getBoundingClientRect();
+            const dr=dock.getBoundingClientRect();
+            const ox=Math.max(0,Math.min(lr.right,dr.right)-Math.max(lr.left,dr.left));
+            const oy=Math.max(0,Math.min(lr.bottom,dr.bottom)-Math.max(lr.top,dr.top));
+            const area=lr.width*lr.height;
+            if(area>0&&(ox*oy)>=area*0.99){
+              issues.push('footer link completely obscured by audio dock: '+(link.textContent||'').trim());
+              break;
+            }
+          }
+          dock.hidden=wasHidden;
+          if(window.iwA11y?.syncChromeClearance)window.iwA11y.syncChromeClearance();
+          return issues;
+        },file==='Ian-Wood/classic.html');
+        for(const issue of chromeCheck)failures.push(label+': '+issue);
+        if(file==='Ian-Wood/classic.html'){
+          await page.evaluate(()=>{
+            const firstMeet=document.querySelector('#meet-ian a');
+            if(firstMeet){firstMeet.scrollIntoView({block:'center'});firstMeet.focus();}
+          });
+          let obscuredByHeader=null;
+          for(let step=0;step<12;step++){
+            await page.keyboard.down('Shift');
+            await page.keyboard.press('Tab');
+            await page.keyboard.up('Shift');
+            const hit=await page.evaluate(()=>{
+              const el=document.activeElement;
+              const h=document.querySelector('header.header');
+              if(!el||!h||!el.closest('#selected-work'))return null;
+              const er=el.getBoundingClientRect();
+              const hr=h.getBoundingClientRect();
+              const ox=Math.max(0,Math.min(er.right,hr.right)-Math.max(er.left,hr.left));
+              const oy=Math.max(0,Math.min(er.bottom,hr.bottom)-Math.max(er.top,hr.top));
+              const area=er.width*er.height;
+              if(area>0&&(ox*oy)>=area*0.99)return (el.textContent||'').trim().slice(0,40);
+              return null;
+            });
+            if(hit){obscuredByHeader=hit;break;}
+          }
+          if(obscuredByHeader)failures.push(label+': Shift+Tab control completely obscured by fixed header: '+obscuredByHeader);
+        }
+      }
+      // Wave 4 (SC 2.1.1): Scrollable transcript keyboard access
+      if(file==='Ian-Wood/index.html'||file==='Ian-Wood/conversation.html'||file==='galleries/dei-ecosystem/index.html'){
+        await page.evaluate(()=>{
+          const d=document.querySelector('details.iw-transcript');
+          if(d&&!d.open)d.querySelector('summary')?.click();
+        });
+        const tInfo=await page.evaluate(()=>{
+          const body=document.querySelector('details.iw-transcript .iw-transcript-body');
+          if(!body)return {missing:true};
+          body.focus();
+          return {
+            tabIndex:body.tabIndex,
+            role:body.getAttribute('role'),
+            ariaLabel:body.getAttribute('aria-label'),
+            focused:document.activeElement===body,
+            overflows:body.scrollHeight>body.clientHeight+1,
+            beforeTop:body.scrollTop
+          };
+        });
+        if(tInfo.missing||tInfo.tabIndex!==0||tInfo.role!=='region'||!tInfo.ariaLabel||!tInfo.focused){
+          failures.push(label+': transcript region not keyboard focusable '+JSON.stringify(tInfo));
+        } else if(tInfo.overflows){
+          await page.keyboard.press('ArrowDown');
+          await page.keyboard.press('PageDown');
+          await new Promise(resolve=>setTimeout(resolve,150));
+          const afterTop=await page.evaluate(()=>document.querySelector('details.iw-transcript .iw-transcript-body')?.scrollTop||0);
+          if(afterTop<=tInfo.beforeTop)failures.push(label+': transcript region did not scroll on ArrowDown/PageDown');
+        }
+        await page.evaluate(()=>{
+          const d=document.querySelector('details.iw-transcript');
+          if(d&&d.open)d.querySelector('summary')?.click();
+        });
+      }
+      if(file==='Ian-Wood/collection.html#films'){
+        await page.click('.tile.film');
+        await page.waitForSelector('dialog[open] #extras .film-transcript summary',{timeout:5000});
+        await page.click('dialog[open] #extras .film-transcript summary');
+        const cInfo=await page.evaluate(()=>{
+          const body=document.querySelector('dialog[open] #extras .transcript-body');
+          const title=document.querySelector('#pieceTitle')?.textContent||'';
+          if(!body)return {missing:true};
+          body.focus();
+          return {
+            tabIndex:body.tabIndex,
+            role:body.getAttribute('role'),
+            ariaLabel:body.getAttribute('aria-label'),
+            focused:document.activeElement===body,
+            overflows:body.scrollHeight>body.clientHeight+1,
+            beforeTop:body.scrollTop,
+            title
+          };
+        });
+        if(cInfo.missing||cInfo.tabIndex!==0||cInfo.role!=='region'||!cInfo.ariaLabel||!cInfo.focused){
+          failures.push(label+': collection film transcript not keyboard focusable '+JSON.stringify(cInfo));
+        } else {
+          await page.keyboard.press('ArrowRight');
+          const titleAfterArrow=await page.evaluate(()=>document.querySelector('#pieceTitle')?.textContent||'');
+          if(titleAfterArrow!==cInfo.title)failures.push(label+': ArrowRight inside .transcript-body switched film');
+          if(cInfo.overflows){
+            await page.keyboard.press('PageDown');
+            const afterTop=await page.evaluate(()=>document.querySelector('dialog[open] #extras .transcript-body')?.scrollTop||0);
+            if(afterTop<=cInfo.beforeTop)failures.push(label+': collection .transcript-body did not scroll on PageDown');
+          }
+        }
+        await page.evaluate(()=>{const dlg=document.querySelector('dialog[open]');if(dlg)dlg.close();});
+      }
+      // Wave 4 (SC 1.4.12 & 1.4.4): Text spacing and 200% text resize reflow checks
+      const reflowFiles=new Set([
+        'Ian-Wood/work.html','Ian-Wood/constellation.html','Ian-Wood/skills.html',
+        'galleries/iw-community/index.html','Ian-Wood/design.html','Ian-Wood/editorial.html',
+        'Ian-Wood/cookies.html','Ian-Wood/technology.html','Ian-Wood/contact.html'
+      ]);
+      if(reflowFiles.has(file)){
+        const reflowIssues=await page.evaluate(pageFile=>{
+          const issues=[];
+          const style=document.createElement('style');
+          style.id='iw-wcag-1412-test';
+          style.textContent='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
+          document.head.appendChild(style);
+          if(document.documentElement.scrollWidth>window.innerWidth+1){
+            issues.push('WCAG 1.4.12 text spacing horizontal overflow '+document.documentElement.scrollWidth+' > '+window.innerWidth);
+          }
+          if(pageFile==='Ian-Wood/work.html'){
+            const sv=document.querySelector('.work-visual.systems-visual');
+            if(!sv)issues.push('missing .work-visual.systems-visual');
+            else if(sv.scrollHeight>sv.clientHeight+1)issues.push('.systems-visual clips vertically under 1.4.12 ('+sv.scrollHeight+' > '+sv.clientHeight+')');
+          }
+          if(pageFile==='Ian-Wood/constellation.html'){
+            const clippedCard=[...document.querySelectorAll('.projects article')].find(a=>a.scrollWidth>a.clientWidth+1);
+            if(clippedCard)issues.push('.projects article clips horizontally under 1.4.12: '+(clippedCard.textContent||'').trim());
+          }
+          style.remove();
+          const prevFontSize=document.documentElement.style.fontSize;
+          document.documentElement.style.fontSize='200%';
+          if(document.documentElement.scrollWidth>window.innerWidth+1){
+            issues.push('200% text resize horizontal overflow '+document.documentElement.scrollWidth+' > '+window.innerWidth);
+          }
+          if(pageFile==='Ian-Wood/constellation.html'){
+            const clippedCard=[...document.querySelectorAll('.projects article')].find(a=>a.scrollWidth>a.clientWidth+1);
+            if(clippedCard)issues.push('.projects article clips horizontally at 200% resize: '+(clippedCard.textContent||'').trim());
+          }
+          document.documentElement.style.fontSize=prevFontSize;
+          return issues;
+        },file);
+        for(const issue of reflowIssues)failures.push(label+': '+issue);
       }
       console.log(JSON.stringify({label,...result,audioBytes,axeViolations:violations.length,externalRequestsBlocked:blocked}));
     }
