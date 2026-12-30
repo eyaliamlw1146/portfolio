@@ -89,3 +89,21 @@ nav.iw-browse-loop a.iw-loop-primary{border-color:var(--gold,var(--amber,#e3b681
 nav.iw-browse-loop a.iw-loop-primary:hover{background:rgba(227,182,129,.22)}
 @media(max-width:520px){body.design nav.iw-browse-loop{margin:28px 7% 12px}nav.iw-browse-loop{margin:28px 0 8px;gap:10px 14px}}
 @media(prefers-reduced-motion:reduce){nav.iw-browse-loop a{transition:none}}
+@media print{
+@page{margin:.6in}
+:root{color-scheme:light!important}
+html,body{background:#fff!important;background-image:none!important;color:#111!important;padding-bottom:0!important}
+body *{background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+main{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+body,h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,strong,em,b,a,blockquote,summary{color:#111!important}
+small,.eyebrow,.kicker,.launch-kicker,.num,.muted,.paper-meta,.qualification,.status,.count,figcaption{color:#444!important}
+a{text-decoration:underline!important}
+section,article,aside,details,.panel,.role,.endorsement,.group,.skill,.artifact,.case-panel,.plate,.work-row,table,th,td{border-color:#ccc!important}
+header,header.iw-return,nav,nav.iw-browse-loop,footer,footer.site-footer,.iw-skip,.iw-audio-dock,.iw-motion-control,.metrics-choice,.controls,.careerlinks,.links,.contact-actions,#share,#notice,#expand,button,.next,.iw-utility-bar,.portrait-credits,dialog{display:none!important}
+h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+article,figure,blockquote,.role,.endorsement,.panel,.skill,.artifact,.plate{break-inside:avoid;page-break-inside:avoid}
+p{orphans:3;widows:3}
+img{max-width:100%!important;max-height:45vh!important;height:auto!important;break-inside:avoid;page-break-inside:avoid}
+.hero img,.iw-photo img,.unm-grad img{max-height:3.5in!important;width:auto!important}
+}
+

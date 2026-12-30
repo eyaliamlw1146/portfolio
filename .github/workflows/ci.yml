@@ -34,6 +34,9 @@ jobs:
       - name: Verify static fragment routes and active-resource HTTPS
         run: python3 scripts/check-html-quality.py
 
+      - name: Verify CSS hygiene and inline style consolidation
+        run: python3 scripts/check-css-hygiene.py
+
       - name: Verify image budgets and thumbnails
         run: python3 scripts/check-image-budgets.py
 
