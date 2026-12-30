@@ -29,6 +29,10 @@ CSS_IMPORT = re.compile(r"@import\s+['\"]([^'\"]+)['\"]", re.I)
 DISALLOWED_HEADER_ROLES = {
     "navigation", "main", "complementary", "contentinfo", "search", "region", "form",
 }
+SECTIONING_CONTENT_TAGS = {"article", "aside", "nav", "section"}
+FOOTER_ANCESTOR_TAGS = {"main"} | SECTIONING_CONTENT_TAGS
+GENERIC_CONTAINERS = {"div", "span"}
+INVALID_LABELLED_ROLES = {"", "generic", "none", "presentation"}
 TRANSCRIPT_PREFIX = "Ian-Wood/transcripts/"
 TRANSCRIPT_REQUIRED_LANDMARKS = ("header", "nav", "main", "footer")
 TRANSCRIPT_LOOP_PATTERNS = (
@@ -62,6 +66,9 @@ class Page(HTMLParser):
         self.active = []
         self.audios = []
         self.header_roles = []
+        self.footers_in_main = []
+        self.unroled_labelled_generics = []
+        self.ancestor_stack = []
         self.landmarks = set()
         self.line_text = {}
         self.external = set()
@@ -98,6 +105,20 @@ class Page(HTMLParser):
             for role in a["role"].lower().split():
                 if role in DISALLOWED_HEADER_ROLES:
                     self.header_roles.append((self.getpos()[0], role))
+        if tag == "footer":
+            for ancestor in reversed(self.ancestor_stack):
+                if ancestor in SECTIONING_CONTENT_TAGS:
+                    break
+                if ancestor == "main":
+                    self.footers_in_main.append(self.getpos()[0])
+                    break
+        if tag in FOOTER_ANCESTOR_TAGS:
+            self.ancestor_stack.append(tag)
+        if tag in GENERIC_CONTAINERS and ("aria-label" in a or "aria-labelledby" in a):
+            raw_role = (a.get("role") or "").strip()
+            roles = [r for r in raw_role.lower().split() if r]
+            if not roles or all(r in INVALID_LABELLED_ROLES for r in roles):
+                self.unroled_labelled_generics.append((self.getpos()[0], tag, raw_role))
         if tag == "audio":
             self.audios.append((
                 self.getpos()[0],
@@ -125,6 +146,9 @@ class Page(HTMLParser):
             self.in_style = False
         if tag == "script" and self.in_script:
             self.in_script = False
+        if tag in FOOTER_ANCESTOR_TAGS and tag in self.ancestor_stack:
+            idx = len(self.ancestor_stack) - 1 - self.ancestor_stack[::-1].index(tag)
+            del self.ancestor_stack[idx:]
 
 
 def relative_html(source, href):
@@ -218,6 +242,15 @@ def audit(root):
         for line, role in page.header_roles:
             errors.append(
                 f"{src}:{line}: <header> has disallowed landmark role={role!r}; nest a landmark element inside <header> instead"
+            )
+        for line in page.footers_in_main:
+            errors.append(
+                f"{src}:{line}: <footer> is nested inside <main> without a closer sectioning-content ancestor; move <footer> outside <main> to preserve its contentinfo landmark role"
+            )
+        for line, tag, role in page.unroled_labelled_generics:
+            role_desc = f"role={role!r}" if role else "no role"
+            errors.append(
+                f"{src}:{line}: <{tag}> sets aria-label/aria-labelledby with {role_desc}; add a valid non-generic ARIA role (such as role='region')"
             )
         if src.startswith(TRANSCRIPT_PREFIX) and src.endswith(".html"):
             missing_landmarks = [
