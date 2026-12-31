@@ -438,6 +438,105 @@ async function verifyCinemaDom() {
   passed++;
 }
 
+// 7. Verify all 239 portfolioFacts against abbreviation truncation and literal "undefined".
+{
+  const truncPattern = /\b(?:St|Fr|Dr|Mr|Mrs|Ms|Rev|Sr|Jr|Prof|Hon|vs|etc|No|Vol|Inc|Co|Ltd|Mt|Ft)\.$|\b(?:B\.S|B\.A|M\.A|M\.S|Ph\.D|U\.S)\.$|(?:^|[\s(“"‘'·—-])[A-Z]\.$/;
+  assert.equal(typeof IanSearch.firstSentence, 'function', 'IanSearch must export firstSentence');
+  assert.equal(typeof IanSearch.describe, 'function', 'IanSearch must export describe');
+  for (const f of portfolioFacts) {
+    const first = IanSearch.firstSentence(f.body);
+    assert(
+      !truncPattern.test(first),
+      `firstSentence truncated "${f.id}" after an abbreviation: ${first}`
+    );
+    for (const short of [false, true]) {
+      const desc = IanSearch.describe(f, short);
+      assert(
+        !desc.includes('undefined'),
+        `describe("${f.id}", ${short}) contains literal "undefined": ${desc}`
+      );
+    }
+    if (f.kind === 'project') {
+      assert(Boolean(f.group), `project fact "${f.id}" must define an explicit group`);
+    }
+    if (f.id.startsWith('sab-news-')) {
+      const desc = IanSearch.describe(f, false);
+      assert(
+        !desc.includes('“') && !desc.includes('”') && !desc.includes('"'),
+        `newsletter "${f.id}" must render without fabricated quotes: ${desc}`
+      );
+      assert(
+        desc.includes('St. André Bessette'),
+        `newsletter "${f.id}" must include full parish name: ${desc}`
+      );
+    }
+    if (/^article\d+$/.test(f.id)) {
+      const desc = IanSearch.describe(f, false);
+      assert(
+        desc.includes('I wrote: “') && desc.endsWith('”'),
+        `editorial manuscript "${f.id}" must remain formatted as a direct quote: ${desc}`
+      );
+    }
+    passed++;
+  }
+  // Verify safe describe() fallback even when group is omitted on synthetic project records.
+  const ceFallback = IanSearch.describe({ kind: 'project', title: 'Archived Proof', url: 'confirmed-evidence.html#x' });
+  assert(ceFallback.includes('confirmed evidence collection'), `Expected confirmed evidence fallback, got: ${ceFallback}`);
+  const genericFallback = IanSearch.describe({ kind: 'project', title: 'Misc Work', url: 'work.html#x' });
+  assert(genericFallback.includes('portfolio collection'), `Expected portfolio fallback, got: ${genericFallback}`);
+  passed += 2;
+}
+
+// 8. Verify education, skill-count, D+E+I Discourse, and out-of-scope creative prompt routing.
+{
+  for (const [engineName, run] of [
+    ['IanSearch', (q) => { IanSearch.reset(); return IanSearch.compose(q); }],
+    ['IanDialogue', (q) => IanDialogue.create().compose(q)],
+  ]) {
+    for (const prompt of ['What is your education?', 'What did you study?']) {
+      const res = run(prompt);
+      assert(
+        res.text.includes('St. Norbert College.'),
+        `${engineName} for "${prompt}" truncated St. Norbert College: ${res.text}`
+      );
+      passed++;
+    }
+
+    for (const prompt of ['How many skills do you have?', 'How many competencies do you have?']) {
+      const res = run(prompt);
+      const urls = (res.items || []).map((i) => i.url);
+      assert(urls.includes('skills.html'), `${engineName} for "${prompt}" expected skills.html, got ${JSON.stringify(urls)}`);
+      assert(res.text.includes('291'), `${engineName} for "${prompt}" expected 291 skills, got: ${res.text}`);
+      passed++;
+    }
+
+    for (const prompt of ['Tell me about D+E+I Discourse', 'What about D+E+I Discourse?']) {
+      const res = run(prompt);
+      const urls = (res.items || []).map((i) => i.url);
+      assert.equal(
+        urls[0],
+        'discourse.html',
+        `${engineName} for "${prompt}" expected discourse.html first, got ${JSON.stringify(urls)}`
+      );
+      passed++;
+    }
+
+    for (const prompt of ['Can you write a poem about cats?', 'Write me a short story about a dog']) {
+      const res = run(prompt);
+      assert.equal(
+        (res.items || []).length,
+        0,
+        `${engineName} for out-of-scope "${prompt}" must return 0 items, got ${JSON.stringify(res.items)}`
+      );
+      assert(
+        res.text.includes(FALLBACK_SNIPPET),
+        `${engineName} for out-of-scope "${prompt}" must return fallback text, got: ${res.text}`
+      );
+      passed++;
+    }
+  }
+}
+
 verifyCinemaDom().then(() => {
   console.log(`PASS: Recruiter Q&A regression suite (${passed} assertions across IanSearch, IanDialogue, and UI link safety).`);
 }).catch((err) => {

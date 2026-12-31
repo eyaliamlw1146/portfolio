@@ -106,7 +106,7 @@ const IanDialogue = (() => {
         if(k==='portland')return 'At St. André Bessette I coordinated outreach, trained volunteers and taught a course on poverty and homelessness.';
         if(k==='homes')return 'At IW HomeSource I directed maintenance projects from the initial bid to the final quality check.';
         if(k==='community')return 'At IW HomeCommunity I helped design the IMPACT Scholarship application and terms.';
-        return f.body.split(/(?<=[.!?]) (?=[A-Z])/)[0];
+        return IanSearch.firstSentence(f.body);
       }
       if(pair.length&&/\b(former|first one|latter|second one)\b/.test(q)&&!time&&!learn&&!compare){
         const prior=pair;

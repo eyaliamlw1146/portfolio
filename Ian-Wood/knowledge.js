@@ -1830,7 +1830,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-post-31",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Giving Tuesday campaign coordination",
   "body": "The November 28 Facebook post relayed national Giving Tuesday campaign information. It supports channel coordination, not authorship of the national campaign.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-post-29",
@@ -1838,7 +1839,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-post-29",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Giving Tuesday outreach",
   "body": "The November 29 post encouraged support for DEI and local charities.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-post-27",
@@ -1854,7 +1856,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-post-50",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, Facebook channel performance",
   "body": "The February 26 record reports 410 post impressions, 3 video views and 425 page impressions; figures refer to the recorded report, not unique people.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-post-26",
@@ -1870,7 +1873,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-post-23",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI Marketplace — $50 donation",
   "body": "A dated donation option promoted on the DEI page.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-post-24",
@@ -1878,7 +1882,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-post-24",
   "terms": "DEI, nonprofit, digital communications, Facebook, social media, promotion, campaign, DEI Marketplace — $25 donation",
   "body": "A separate dated donation option promoted on the DEI page.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-post-17",
@@ -1894,7 +1899,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#bulletin-prototype",
   "terms": "St André Bessette, graphic design, publication, editorial layout, Fr Randy, 2024",
   "body": "Original three-page bulletin design prototype created for Fr. Randy in August 2024; cover shown. Not a claim of authorship of other bulletins.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "advent-scripture-reflections",
@@ -1902,7 +1908,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#advent-scripture-reflections",
   "terms": "DEI, promotional graphic, event promotion, religious education, typography, 2017",
   "body": "2017 program promotional design with Dr. Megan McKenna; original Canva design created November 7, 2017 and visually corroborated by recovered Facebook graphic. Facebook posting date unknown.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-lumen-2019",
@@ -1910,7 +1917,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-lumen-2019",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 23rd Annual Lumen Awards",
   "body": "Campaign period: 2019-03-24. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-aquinas-2019",
@@ -1918,7 +1926,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-aquinas-2019",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 23rd Annual Aquinas Lecture",
   "body": "Campaign period: 2019-02-10. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-seeing-jesus",
@@ -1926,7 +1935,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-seeing-jesus",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Seeing Jesus: An Advent Story in Icons",
   "body": "Campaign period: 2018-12-17. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-camino",
@@ -1934,7 +1944,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-camino",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Walking the Camino",
   "body": "Campaign period: 2018-11-04. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-fall-mission-2018",
@@ -1942,7 +1953,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-fall-mission-2018",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Praise in the Plaza: 2018 Fall Mission",
   "body": "Campaign period: 2018-10-21 to 2018-10-24. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-pursuit-justice",
@@ -1950,7 +1962,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-pursuit-justice",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, The Pursuit of Justice: summer retreat",
   "body": "Campaign period: 2018-08-17 to 2018-08-18. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-lumen-2018",
@@ -1958,7 +1971,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-lumen-2018",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 22nd Annual Lumen Awards",
   "body": "Campaign period: 2018-04-29. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-lenten-2018",
@@ -1966,7 +1980,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-lenten-2018",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Be Mercy: 2018 Lenten Mission",
   "body": "Campaign period: 2018-03-04 to 2018-03-06. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-finding-christ",
@@ -1974,7 +1989,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-finding-christ",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Finding Christ",
   "body": "Campaign period: 2017-10. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-gospel-justice",
@@ -1982,7 +1998,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-gospel-justice",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Gospel Justice in Action",
   "body": "Campaign period: 2017-09-22 to 2017-09-23. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-membership-2017",
@@ -1990,7 +2007,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-membership-2017",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, DEI membership season 2017–18",
   "body": "Campaign period: 2017–18. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-holy-week-2017",
@@ -1998,7 +2016,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-holy-week-2017",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Holy Week and Holy Triduum 2017",
   "body": "Campaign period: 2017. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-lumen-2017",
@@ -2006,7 +2025,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-lumen-2017",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 21st Annual Lumen Awards",
   "body": "Campaign period: 2017-03-26. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-membership-2018",
@@ -2014,7 +2034,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-membership-2018",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, DEI membership season 2018–19",
   "body": "Campaign period: 2018–19. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-giving-2017",
@@ -2022,7 +2043,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-giving-2017",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Giving Tuesday 2017",
   "body": "Campaign period: 2017-11-28. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-women-deacons",
@@ -2030,7 +2052,8 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-women-deacons",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, Women Deacons",
   "body": "Campaign period: 2017-02-26. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  },
  {
   "id": "dei-archive-aquinas-2017",
@@ -2038,6 +2061,7 @@ const portfolioFacts = [
   "url": "confirmed-evidence.html#dei-archive-aquinas-2017",
   "terms": "DEI, nonprofit, program promotion, event communications, graphic design, 2017 Annual Aquinas Lecture",
   "body": "Campaign period: 2017. Original promotional artwork confirmed by Ian; individual Facebook posting dates are not established.",
-  "kind": "project"
+  "kind": "project",
+  "group": "evidence"
  }
 ];
