@@ -57,6 +57,20 @@
     updateExpand();
   });
   groups.forEach(g => g.addEventListener('toggle', updateExpand));
+  let prePrintState = null;
+  addEventListener('beforeprint', () => {
+    if (!prePrintState) prePrintState = groups.map(g => g.open);
+    for (const group of groups) {
+      if (!group.hidden) group.open = true;
+    }
+    updateExpand();
+  });
+  addEventListener('afterprint', () => {
+    if (!prePrintState) return;
+    groups.forEach((g, i) => { g.open = prePrintState[i]; });
+    prePrintState = null;
+    updateExpand();
+  });
   function showTarget() {
     if (!location.hash) return;
     let id;

@@ -125,13 +125,17 @@ async function run() {
       ['Ian-Wood/index.html',1440,900],
       ['Ian-Wood/constellation.html',1440,900],
       ['Ian-Wood/constellation.html',390,844],
+      ['Ian-Wood/constellation.html',320,640],
       ['Ian-Wood/confirmed-evidence.html',1280,800],
       ['Ian-Wood/classic.html',1280,800],
       ['Ian-Wood/classic.html',390,844],
+      ['Ian-Wood/classic.html',320,640],
       ['Ian-Wood/conversation.html',390,844],
       ['Ian-Wood/work.html',1280,800],
       ['Ian-Wood/work.html',390,844],
       ['Ian-Wood/skills.html',390,844],
+      ['Ian-Wood/experience.html',1280,800],
+      ['Ian-Wood/experience.html',390,844],
       ['Ian-Wood/community.html',1280,800],
       ['Ian-Wood/design.html',1440,900],
       ['Ian-Wood/design.html',1280,800],
@@ -445,6 +449,50 @@ async function run() {
         } finally {
           await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
         }
+        if(width<=390){
+          const tb=await page.evaluate(()=>{
+            const lbl=document.querySelector('.toolbar label');
+            const inp=document.querySelector('.toolbar input#query');
+            const clr=document.querySelector('.toolbar button#clear');
+            if(!lbl||!inp||!clr)return {missing:true};
+            const lr=lbl.getBoundingClientRect(), ir=inp.getBoundingClientRect(), cr=clr.getBoundingClientRect();
+            return {
+              labelBottom:lr.bottom, inputTop:ir.top, inputWidth:ir.width,
+              clearTop:cr.top, clearHeight:cr.height,
+              scrollWidth:document.documentElement.scrollWidth, viewport:window.innerWidth
+            };
+          });
+          if(tb.missing){failures.push(label+': missing .toolbar controls');}
+          else{
+            if(tb.labelBottom>tb.inputTop+1)
+              failures.push(label+': .toolbar label not stacked above input#query (labelBottom='+Math.round(tb.labelBottom)+' > inputTop='+Math.round(tb.inputTop)+')');
+            if(tb.clearHeight<44)
+              failures.push(label+': button#clear height '+Math.round(tb.clearHeight)+'px < 44px');
+            if(width===390&&Math.abs(tb.clearTop-tb.inputTop)>10)
+              failures.push(label+': button#clear wrapped below input#query at 390px ('+Math.round(tb.clearTop)+' vs '+Math.round(tb.inputTop)+')');
+            if(tb.scrollWidth>tb.viewport+1)
+              failures.push(label+': toolbar horizontal overflow '+tb.scrollWidth+' > '+tb.viewport);
+          }
+        }
+      }
+      if(file==='Ian-Wood/editorial.html'||file==='Ian-Wood/experience.html'){
+        const ctaCheck=await page.evaluate(pageFile=>{
+          const links=[...document.querySelectorAll('.cta-links a')];
+          const minCount=pageFile==='Ian-Wood/editorial.html'?2:3;
+          const issues=[];
+          if(links.length<minCount)issues.push('expected at least '+minCount+' .cta-links a elements, found '+links.length);
+          for(const a of links){
+            const s=getComputedStyle(a);
+            const hasTextUnderline=s.textDecorationLine.includes('underline');
+            const borderBottom=parseFloat(s.borderBottomWidth)||0;
+            if(hasTextUnderline&&borderBottom>0)
+              issues.push('double underline on CTA "'+(a.textContent||'').trim()+'"');
+            if(borderBottom<1)
+              issues.push('missing border-bottom underline on CTA "'+(a.textContent||'').trim()+'"');
+          }
+          return issues;
+        },file);
+        for(const issue of ctaCheck)failures.push(label+': '+issue);
       }
       if(file==='Ian-Wood/collection.html#dei'){
         await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
@@ -683,6 +731,32 @@ async function run() {
           return issues;
         },file==='Ian-Wood/classic.html');
         for(const issue of chromeCheck)failures.push(label+': '+issue);
+        if(file==='Ian-Wood/classic.html'&&width<=390){
+          const pillCheck=await page.evaluate(()=>{
+            const btn=document.querySelector('#welcome-sound-toggle');
+            const header=document.querySelector('header.header');
+            if(!btn||!header)return {missing:true};
+            const hadClass=btn.classList.contains('needs-play');
+            btn.classList.add('needs-play');
+            const bs=getComputedStyle(btn);
+            const padL=parseFloat(bs.paddingLeft)||0;
+            const padR=parseFloat(bs.paddingRight)||0;
+            const hHeight=header.getBoundingClientRect().height;
+            const padTop=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+            const overflow=document.documentElement.scrollWidth>window.innerWidth+1;
+            if(!hadClass)btn.classList.remove('needs-play');
+            return {padL,padR,hHeight,padTop,overflow};
+          });
+          if(pillCheck.missing)failures.push(label+': missing #welcome-sound-toggle or header.header');
+          else{
+            if(pillCheck.padL<10||pillCheck.padR<10)
+              failures.push(label+': .welcome-sound-toggle.needs-play horizontal padding too small ('+pillCheck.padL+'px / '+pillCheck.padR+'px < 10px)');
+            if(pillCheck.hHeight>pillCheck.padTop)
+              failures.push(label+': header height '+Math.round(pillCheck.hHeight)+'px exceeds scroll-padding-top '+Math.round(pillCheck.padTop)+'px with .needs-play');
+            if(pillCheck.overflow)
+              failures.push(label+': horizontal overflow with .welcome-sound-toggle.needs-play');
+          }
+        }
         if(file==='Ian-Wood/classic.html'){
           await page.evaluate(()=>{
             const firstMeet=document.querySelector('#meet-ian a');
@@ -817,6 +891,99 @@ async function run() {
         for(const issue of reflowIssues)failures.push(label+': '+issue);
       }
       console.log(JSON.stringify({label,...result,audioBytes,axeViolations:violations.length,externalRequestsBlocked:blocked}));
+    }
+    // Print-emulation assertions (816x1056) for skills.html, about.html, and employers.html
+    await page.setViewport({width:816,height:1056});
+    try{
+      // 1) skills.html print view: expands all 12 visible groups and 291 skills, restores on afterprint, respects filters
+      errors=[];bad=[];
+      await page.goto(origin+'/portfolio/Ian-Wood/skills.html',{waitUntil:'load',timeout:30000});
+      await page.emulateMediaType('print');
+      await new Promise(resolve=>setTimeout(resolve,300));
+      const skillsPrint=await page.evaluate(()=>{
+        const groups=[...document.querySelectorAll('details.group')];
+        const expand=document.getElementById('expand');
+        const initOpen=groups.filter(g=>g.open).length;
+        window.dispatchEvent(new Event('beforeprint'));
+        const openDuringPrint=groups.filter(g=>!g.hidden&&g.open).length;
+        const visibleSkills=[...document.querySelectorAll('details.skill > summary')].filter(s=>s.getBoundingClientRect().height>0).length;
+        window.dispatchEvent(new Event('afterprint'));
+        const openAfterPrint=groups.filter(g=>g.open).length;
+        const ariaAfterPrint=expand?.getAttribute('aria-expanded');
+        // Filtered print check
+        const cat=document.getElementById('skill-category');
+        const firstOpt=[...cat.options].find(o=>o.value);
+        cat.value=firstOpt?firstOpt.value:'';
+        cat.dispatchEvent(new Event('change',{bubbles:true}));
+        for(const g of groups)g.open=false;
+        window.dispatchEvent(new Event('beforeprint'));
+        const filteredVisibleOpen=groups.filter(g=>!g.hidden&&g.open).length;
+        const filteredVisibleTotal=groups.filter(g=>!g.hidden).length;
+        const filteredHiddenOpen=groups.filter(g=>g.hidden&&g.open).length;
+        window.dispatchEvent(new Event('afterprint'));
+        const filteredAfterOpen=groups.filter(g=>g.open).length;
+        return {
+          totalGroups:groups.length,initOpen,openDuringPrint,visibleSkills,openAfterPrint,ariaAfterPrint,
+          filteredVisibleOpen,filteredVisibleTotal,filteredHiddenOpen,filteredAfterOpen
+        };
+      });
+      if(errors.length||bad.length)failures.push('Ian-Wood/skills.html @ print: '+JSON.stringify({errors,bad}));
+      if(skillsPrint.openDuringPrint!==12||skillsPrint.visibleSkills!==291)
+        failures.push('Ian-Wood/skills.html @ print: expected 12 open groups and 291 visible skills, got '+JSON.stringify(skillsPrint));
+      if(skillsPrint.openAfterPrint!==skillsPrint.initOpen||skillsPrint.ariaAfterPrint!=='false')
+        failures.push('Ian-Wood/skills.html @ print: afterprint did not restore pre-print state '+JSON.stringify(skillsPrint));
+      if(skillsPrint.filteredVisibleOpen!==skillsPrint.filteredVisibleTotal||skillsPrint.filteredVisibleTotal===0||skillsPrint.filteredHiddenOpen!==0||skillsPrint.filteredAfterOpen!==0)
+        failures.push('Ian-Wood/skills.html @ print: filtered beforeprint/afterprint mismatch '+JSON.stringify(skillsPrint));
+      console.log(JSON.stringify({label:'Ian-Wood/skills.html @ print',skillsPrint}));
+
+      // 2) about.html print view: unclipped hero, no portrait overlap, narrative photos intact
+      errors=[];bad=[];
+      await page.goto(origin+'/portfolio/Ian-Wood/about.html',{waitUntil:'load',timeout:30000});
+      await page.emulateMediaType('print');
+      await new Promise(resolve=>setTimeout(resolve,300));
+      const aboutPrint=await page.evaluate(()=>{
+        const hero=document.querySelector('.hero');
+        const h1=document.querySelector('.hero h1');
+        const portrait=document.querySelector('.hero img');
+        const pairImgs=[...document.querySelectorAll('.iw-photo-pair img')];
+        const hr=hero?hero.getBoundingClientRect():null;
+        const pr=portrait?portrait.getBoundingClientRect():null;
+        const h1r=h1?h1.getBoundingClientRect():null;
+        const portraitVisible=Boolean(portrait&&getComputedStyle(portrait).display!=='none'&&pr&&pr.height>0&&pr.width>0);
+        const overlaps=portraitVisible&&h1r&&pr.left<h1r.right&&pr.right>h1r.left&&pr.top<h1r.bottom&&pr.bottom>h1r.top;
+        return {
+          heroHeight:hr?Math.round(hr.height):0,
+          portraitVisible,
+          overlaps,
+          pairCount:pairImgs.length,
+          pairRendered:pairImgs.filter(i=>i.getBoundingClientRect().height>0&&i.naturalWidth>0).length
+        };
+      });
+      if(errors.length||bad.length)failures.push('Ian-Wood/about.html @ print: '+JSON.stringify({errors,bad}));
+      if(!aboutPrint.heroHeight||aboutPrint.heroHeight>420)
+        failures.push('Ian-Wood/about.html @ print: .hero height too tall ('+aboutPrint.heroHeight+'px)');
+      if(aboutPrint.portraitVisible||aboutPrint.overlaps)
+        failures.push('Ian-Wood/about.html @ print: decorative hero portrait still visible/overlapping '+JSON.stringify(aboutPrint));
+      if(aboutPrint.pairCount<2||aboutPrint.pairRendered<2)
+        failures.push('Ian-Wood/about.html @ print: .iw-photo-pair images did not render '+JSON.stringify(aboutPrint));
+      console.log(JSON.stringify({label:'Ian-Wood/about.html @ print',aboutPrint}));
+
+      // 3) employers.html print guardrail: formal hero portrait remains visible
+      errors=[];bad=[];
+      await page.goto(origin+'/portfolio/Ian-Wood/employers.html',{waitUntil:'load',timeout:30000});
+      await page.emulateMediaType('print');
+      await new Promise(resolve=>setTimeout(resolve,300));
+      const empPrint=await page.evaluate(()=>{
+        const img=document.querySelector('.hero img');
+        const r=img?img.getBoundingClientRect():null;
+        return {height:r?Math.round(r.height):0,naturalWidth:img?.naturalWidth||0};
+      });
+      if(errors.length||bad.length)failures.push('Ian-Wood/employers.html @ print: '+JSON.stringify({errors,bad}));
+      if(!empPrint.height||!empPrint.naturalWidth)
+        failures.push('Ian-Wood/employers.html @ print: formal hero portrait hidden in print '+JSON.stringify(empPrint));
+      console.log(JSON.stringify({label:'Ian-Wood/employers.html @ print',empPrint}));
+    } finally {
+      await page.emulateMediaType('screen');
     }
   } finally {
     if(browser)await browser.close();
