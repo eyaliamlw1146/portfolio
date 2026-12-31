@@ -45,7 +45,7 @@ html{--iw-scroll-pad-top:9.5rem}
 #switches{font-size:9px;letter-spacing:.075em}
 .inside .hero{min-height:max(570px,100svh)}
 #caption{top:max(12%,var(--iw-scroll-pad-top))}#caption h2{font-size:clamp(23px,6vw,36px)}
-#chapters{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:14px;inset:23% 5% 14%}
+#chapters{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:14px;inset:max(23%,calc(var(--iw-scroll-pad-top) + 34px + clamp(24px,6.2vw,38px))) 5% 14%}
 #chapters a:nth-child(n){transform:none;padding:12px}#chapters strong{font-size:clamp(17px,4.8vw,26px)}.num{font-size:9px;margin-bottom:4px}
 #switches{bottom:3%;gap:17px;flex-wrap:wrap}#hint{width:100%;text-align:center;margin-bottom:-15px}
 }
