@@ -352,17 +352,28 @@ async function verifyCinemaDom() {
   ids.quick._input = inputEl;
 
   let nextResult = { items: [], text: '' };
+  const dispatchedAnswers = [];
   const fakeWindow = {
     sphereItems: Array.from({ length: 48 }, (_, i) => ({
       title: `Item ${i}`,
       url: `item-${i}.html`,
       src: `item-${i}.jpg`,
     })),
+    dispatchEvent(ev) {
+      if (ev && ev.type === 'iw-answer') dispatchedAnswers.push(ev.detail);
+      return true;
+    },
   };
 
   const sandbox = {
     console,
     window: fakeWindow,
+    CustomEvent: class CustomEvent {
+      constructor(type, init = {}) {
+        this.type = type;
+        this.detail = init.detail;
+      }
+    },
     document: {
       documentElement: makeEl('html'),
       getElementById: (id) => ids[id],
