@@ -31,6 +31,8 @@ function render(){
 }
 function open(w){
  current=w;page=0;
+ dialog.dataset.iwPiece=w.id;
+ window.dispatchEvent(new Event('iw-piece'));
  $('#pieceTitle').textContent=w.title;stage.replaceChildren();extra.replaceChildren();
  $('output').textContent=(list.indexOf(w)+1)+' of '+list.length;
  if(!dialog.open)dialog.showModal();
