@@ -55,7 +55,7 @@ function loadScript(src){
  loadedScripts.set(src,promise);
  return promise;
 }
-function loadKnowledge(){return typeof portfolioFacts!=='undefined'?Promise.resolve():loadScript('knowledge.js?v=recruiter1')}
+function loadKnowledge(){return typeof portfolioFacts!=='undefined'?Promise.resolve():loadScript('knowledge.js?v=qa2')}
 window.iwLoadScript=loadScript;window.iwLoadKnowledge=loadKnowledge;
 const byId=new Map(Object.entries(window.connectionSources||{}));
 const fields={science:['Science',340,67],technology:['Technology',544,151],design:['Design',544,342],business:['Business',340,433],community:['Community',136,342],editorial:['Editorial',136,151]};

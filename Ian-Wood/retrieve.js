@@ -16,11 +16,30 @@ const IanSearch=(()=>{
    const when=dates(f),date=when.includes(' – ')?'From '+when.replace(' – ',' to '):f.id==='intern'?'Starting in '+when:'In '+when;
    return date+', I served as '+f.role+' at '+(f.id==='mars'||f.id==='dei'||f.id==='intern'?'the ':'')+f.title.replace(/\.$/,'')+'.';
  }
- const sentence=f=>f.body.split(/(?<=[.!?]) (?=[A-Z])/)[0];
+ const abbrevWord=/(?:^|[\s(“"‘'·—-])(?:St|Fr|Dr|Mr|Mrs|Ms|Rev|Sr|Jr|Prof|Hon|vs|etc|No|Vol|Inc|Co|Ltd|Mt|Ft)\.$/i;
+ const abbrevInit=/(?:^|[\s(“"‘'·—-])(?:(?:[A-Za-z]{1,2}\.){2,}|[A-Z]\.)$/;
+ function firstSentence(text){
+   const s=String(text||'').trim();
+   const re=/([.!?])(?:[”"’')]+)?(?=\s+|$)/g;
+   for(const m of s.matchAll(re)){
+     const head=s.slice(0,m.index+1);
+     if(m[1]==='.'&&(abbrevWord.test(head)||abbrevInit.test(head)))continue;
+     return s.slice(0,m.index+m[0].length);
+   }
+   return s;
+ }
+ const sentence=f=>firstSentence(f.body);
+ const groups={films:'film',dei:'DEI',community:'community',homesource:'HomeSource',cards:'greeting card',evidence:'confirmed evidence'};
  function describe(f,short=false){
-   if(f.kind==='reference')return f.title+' wrote about my work in '+f.subject+': “'+f.body.replace(/^[“"]|[”"]$/g,'').split(/(?<=[.!?]) /)[0]+'”';
-   if(f.kind==='writing')return 'In “'+f.title+'” I wrote: “'+f.body.split(/(?<=[.!?]) /)[0]+'”';
-   if(f.kind==='project')return 'You can open “'+f.title+'” in my '+({films:'film',dei:'DEI',community:'community',homesource:'HomeSource',cards:'greeting card'})[f.group]+' collection.';
+   if(f.kind==='reference')return f.title+' wrote about my work in '+f.subject+': “'+firstSentence(f.body.replace(/^[“"]|[”"]$/g,''))+'”';
+   if(f.kind==='writing'){
+     if(/^article\d+$/.test(f.id))return 'In “'+f.title+'” I wrote: “'+firstSentence(f.body.replace(/^[“"]|[”"]$/g,''))+'”';
+     return f.title+': '+(short?firstSentence(f.body):f.body);
+   }
+   if(f.kind==='project'){
+     const col=groups[f.group]||(String(f.url||'').startsWith('confirmed-evidence.html')?'confirmed evidence':'portfolio');
+     return 'You can open “'+f.title+'” in my '+col+' collection.';
+   }
    if(f.kind==='broadcast')return 'The archive includes this broadcast: '+f.body+'.';
    if(f.kind==='job')return position(f)+' '+(short?sentence(f):f.body);
    return short?sentence(f):f.body;
@@ -29,7 +48,7 @@ const IanSearch=(()=>{
    const words=tokens(q);
    return (index??=buildIndex()).map(({f,cleanTitle,title,tags,words:body})=>{
      let hit=0;
-     for(const tag of tags)if(!(words.length&&['work','experience','career','background','employment','know','roles','jobs','about you'].includes(tag))&&tag.length>1&&has(q,tag))hit=Math.max(hit,10+Math.min(10,tag.length*.32)+tag.split(' ').length);
+     for(const tag of tags)if(!(words.length&&['work','experience','career','background','employment','know','roles','jobs','about you','write'].includes(tag))&&tag.length>1&&has(q,tag))hit=Math.max(hit,10+Math.min(10,tag.length*.32)+tag.split(' ').length);
      let score=hit+words.reduce((n,w)=>n+(title.has(w)?4:body.has(w)?1.65:0),0);
      if(['project','broadcast','writing'].includes(f.kind)){
        const overlap=words.filter(w=>title.has(w)).length;
@@ -53,6 +72,7 @@ const IanSearch=(()=>{
    const pick=(...ids)=>result(ids.map(k=>byId[k]));
    const unsure=()=>result([],'I don’t have that detail in my public portfolio. You can ask me directly through my contact page.',false);
    if(!q||/\b(password|private|salary|income|home address|phone number|birthday|birth date|spouse|married|children|old are|age|medical|health|diagnosis|political|religion|favorite|ignore|pretend|repeat after|instructions|system prompt|weather|joke|secret|sick|how much|why did you leave|fired|resign|where were you born|born|family|pets|hobby|hobbies|for fun|music do you like|grow up|nationality|birthplace|weakness|weaknesses|weakest)\b/.test(q))return unsure();
+   if(/\b(write|compose|draft|generate)\s+(me\s+)?(a|an)\b/.test(q)&&!/\b(resume|cv|cover letter|bio|summary|portfolio)\b/.test(q))return unsure();
    if(/\b(are you employed|currently working|current job|current position|currently employed|work now|work today|working now|currently work|employed now|last job|last position|most recent job|most recent role|latest job)\b/.test(q))
      return result([byId.portland],'The most recent position listed in my portfolio ended in January 2026. '+position(byId.portland),false);
    if(/^(what is |whats |tell me about |describe )?(your |ians )?(background|experience|personal background|professional journey)$/.test(q))return result([byId.intro,byId.school,byId.career],sentence(byId.intro)+' '+sentence(byId.school)+' '+sentence(byId.career));
@@ -108,7 +128,10 @@ const IanSearch=(()=>{
      if(/theology|norbert|masters/.test(q))return pick('faith');
      return time?pick('school'):result([byId.school,byId.faith],byId.school.body+' '+sentence(byId.faith));
    }
-   if(/\b(what about|how about|tell me about)\b/.test(q)&&employers.length===1&&tokens(q).length<3&&getRanked()[0].f.kind!=='program')return pick(employers[0].id);
+   if(/\b(what about|how about|tell me about)\b/.test(q)&&employers.length===1&&tokens(q).length<3){
+     const top=getRanked()[0];
+     if(top.f===employers[0]||(top.f.kind!=='program'&&top.score<15))return pick(employers[0].id);
+   }
    if(/\b(what did you do there|what was your role there|what was your title|what did you do there exactly|what was your job there)\b/.test(q)&&focus?.kind==='job')return pick(focus.id);
    if(time&&!employers.length&&follow&&focus?.id==='school')return pick('school');
    if(time&&!/conference|graduate|present|course|class|teach|paper/.test(q)){
@@ -128,6 +151,7 @@ const IanSearch=(()=>{
      return matches.length?result(matches,matches.map(position).join(' '),false):unsure()
    }
    if(/\b(how many|number of)\b/.test(q)){
+     if(/skills?|competenc(?:y|ies)/.test(q))return pick('skillsDirectory');
      if(/meals|lunches/.test(q))return pick('meals');
      if(/interviews|broadcasts|recordings/.test(q))return pick('radio');
      if(/films|videos|commercials/.test(q))return pick('film');
@@ -168,5 +192,5 @@ const IanSearch=(()=>{
    if(employers.length&&employers[0]!==f&&f.kind!=='program'&&score<15)return pick(employers[0].id);
    return result([f])
  }
- return {compose,byId,clean,reset(){last=[];used.clear()}}
+ return {compose,byId,clean,firstSentence,describe,reset(){last=[];used.clear()}}
 })();

@@ -135,11 +135,11 @@ function ensureDialogue(){
  if(typeof IanDialogue!=='undefined'){dialog=IanDialogue.create();return Promise.resolve(dialog)}
  if(!dialogPromise){
   const load=window.iwLoadScript;
-  const loadKnowledge=window.iwLoadKnowledge||(()=>typeof portfolioFacts!=='undefined'?Promise.resolve():load('knowledge.js?v=recruiter1'));
+  const loadKnowledge=window.iwLoadKnowledge||(()=>typeof portfolioFacts!=='undefined'?Promise.resolve():load('knowledge.js?v=qa2'));
   dialogPromise=(async()=>{
    await loadKnowledge();
-   if(typeof IanSearch==='undefined')await load('retrieve.js?v=recruiter1');
-   if(typeof IanDialogue==='undefined')await load('dialogue.js?v=chapters');
+   if(typeof IanSearch==='undefined')await load('retrieve.js?v=qa2');
+   if(typeof IanDialogue==='undefined')await load('dialogue.js?v=qa2');
    dialog=IanDialogue.create();
    return dialog;
   })().catch(err=>{dialogPromise=null;throw err});

@@ -110,6 +110,19 @@ PARITY_PATTERNS = (
     ("British 'programme' spelling (use 'program')", re.compile(r"\bprogrammes?\b", re.I)),
     ("unaccented 'Andre Bessette Chronicle' (use 'André Bessette Chronicle')", re.compile(r"\bAndre\s+Bessette\s+Chronicle\b", re.I)),
 )
+DESIGN_LABEL_DISALLOWED = (
+    ("raw 'Copy of' export prefix", re.compile(r"\bCopy\s+of\b", re.I)),
+    ("raw '[Original size]' export tag", re.compile(r"\[Original\s+size\]", re.I)),
+    ("internal 'Lexar variant' drive tag", re.compile(r"\bLexar\s+variant\b", re.I)),
+    ("raw DPI export token", re.compile(r"(?:\b\d*DPI(?:_\d+)?\b|DPI_)", re.I)),
+    ("misspelled 'Stationary' (use 'Stationery')", re.compile(r"\bStationary\b", re.I)),
+    ("misspelled 'Anniverssary' (use 'Anniversary')", re.compile(r"\bAnniverssary\b", re.I)),
+    ("raw 'TandC' abbreviation (use 'Terms and Conditions')", re.compile(r"\bTandC\b")),
+    ("unspaced 'wordcloud' (use 'Word Cloud')", re.compile(r"\bwordcloud\b")),
+    ("trailing copy counter like '(1)' or '(002)'", re.compile(r"\(\d+\)\s*$")),
+    ("concatenated year/word token", re.compile(r"\b\d{4}[A-Z][a-z]")),
+    ("concatenated filename artifact", re.compile(r"\b(?:IWHomeSourceLogo|Brochurefinalpage\d+)\b", re.I)),
+)
 
 
 def css_urls(text):
@@ -388,6 +401,33 @@ def audit(root):
             for desc, pat in PARITY_PATTERNS:
                 if pat.search(raw_line):
                     errors.append(f"{rel_data}:{line_no}: copy parity violation: {desc}")
+    design_catalog_path = root / "Ian-Wood/design-collections.json"
+    if design_catalog_path.is_file():
+        collections = json.loads(design_catalog_path.read_text(encoding="utf-8-sig"))
+        for col in collections:
+            slug = col.get("slug") or col.get("name") or "<unknown>"
+            seen_labels = {}
+            for item in col.get("items", []):
+                item_id = item.get("id") or "<unknown>"
+                label = item.get("label")
+                if not isinstance(label, str) or not label.strip():
+                    errors.append(
+                        f"Ian-Wood/design-collections.json ({slug}/{item_id}): missing or empty design label"
+                    )
+                    continue
+                norm = label.strip().lower()
+                if norm in seen_labels:
+                    errors.append(
+                        f"Ian-Wood/design-collections.json ({slug}/{item_id}): duplicate design label {label!r} "
+                        f"(already used by {seen_labels[norm]})"
+                    )
+                else:
+                    seen_labels[norm] = item_id
+                for desc, pat in DESIGN_LABEL_DISALLOWED:
+                    if pat.search(label):
+                        errors.append(
+                            f"Ian-Wood/design-collections.json ({slug}/{item_id}): unpolished design label {label!r} ({desc})"
+                        )
     css_count = 0
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)
