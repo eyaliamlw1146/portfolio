@@ -37,4 +37,4 @@ function size(big){image.classList.toggle('big',big);zoom.textContent=big?'Fit c
 function show(b){back=b;size(false);image.src=b?'media/savories-back.webp':'media/savories-sweets.png';side.textContent=b?'Back cover':'Front cover';image.alt='Savories and Sweets '+side.textContent;turn.textContent=b?'Front cover ↶':'Back cover ↷';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{transform:'perspective(1600px) rotateY(85deg)'},{transform:'none'}],{duration:420})}
 turn.onclick=()=>show(!back);image.onclick=zoom.onclick=()=>size(!image.classList.contains('big'));
 document.addEventListener('keydown',e=>{if(!e.target.closest('input,textarea,select,button,[contenteditable]')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))show(e.key==='ArrowRight')});
-</script></body></html>
+</script><script defer src="metrics.js?v=2"></script></body></html>

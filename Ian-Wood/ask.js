@@ -150,6 +150,15 @@ modelButton.onclick=startWriter;
    const n=++sequence;
    cancel();pause();abort?.abort();status.textContent='';
    const result=dialogue.compose(q);
+   const fact=result.items[0]?.id;
+   const topic=!fact?'other':Object.entries({
+     experience:'career portland urban homes amazon traders intern missions clients',
+     education:'school',skills:'skills skillsDirectory finance scheduling',
+     community:'community dei cbf meals market',research:'science mars lab',
+     design:'design cards brochures poster film',writing:'mag write book communications',
+     technology:'tech web systems hardware',leadership:'style annual lumen'
+   }).find(([,ids])=>ids.split(' ').includes(fact))?.[0]||'matched';
+   window.dispatchEvent(new CustomEvent('iw-answer',{detail:topic}));
    suggest(nextQuestions(result,q));
    const p=document.createElement('p');p.textContent=result.text;
    answer.replaceChildren(p);renderLinks(result.items);
