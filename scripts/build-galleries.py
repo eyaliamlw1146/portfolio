@@ -382,7 +382,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "    .iw-lb-title{margin:0;font:400 clamp(1.05rem,2vw,1.35rem)/1.25 Georgia,Cambria,'Times New Roman',serif;color:var(--text);flex:1 1 220px}\n"
         "    .iw-lb-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}\n"
         "    .iw-lb-counter{font-size:.85rem;color:var(--muted);padding:0 .35rem;font-variant-numeric:tabular-nums}\n"
-        "    .iw-lb-btn{appearance:none;border:1px solid var(--line);background:var(--surface-alt);color:var(--text);border-radius:6px;padding:.45rem .85rem;min-height:44px;min-width:44px;font:600 .875rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease,background-color .15s ease}\n"
+        "    .iw-lb-btn{appearance:none;border:1px solid var(--gold);background:var(--surface-alt);color:var(--text);border-radius:6px;padding:.45rem .85rem;min-height:44px;min-width:44px;font:600 .875rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease,background-color .15s ease}\n"
         "    .iw-lb-btn:hover{border-color:var(--gold);color:var(--gold)}\n"
         "    .iw-lb-stage{display:grid;place-items:center;min-height:220px;padding:clamp(.5rem,1.5vw,1rem);background:#100d0b;border:1px solid var(--line);border-radius:8px}\n"
         "    .iw-lb-stage[data-backdrop='light']{background:var(--parchment)}\n"
@@ -432,7 +432,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         '        <h2 class="iw-lb-title" id="iw-lb-title">Artwork preview</h2>\n'
         '        <div class="iw-lb-controls">\n'
         '          <output class="iw-lb-counter" id="iw-lb-counter" aria-live="polite"></output>\n'
-        '          <button type="button" class="iw-lb-btn" id="iw-lb-prev" aria-label="Previous artwork">&larr; Prev</button>\n'
+        '          <button type="button" class="iw-lb-btn" id="iw-lb-prev" aria-label="Previous artwork">&larr; Previous</button>\n'
         '          <button type="button" class="iw-lb-btn" id="iw-lb-next" aria-label="Next artwork">Next &rarr;</button>\n'
         '          <button type="button" class="iw-lb-btn" id="iw-lb-close" aria-label="Close lightbox">Close &times;</button>\n'
         "        </div>\n"

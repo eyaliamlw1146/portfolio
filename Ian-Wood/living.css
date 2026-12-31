@@ -42,3 +42,4 @@ header{width:92%;left:4%;min-height:4.25rem}header,header button,nav button{font
 .still .traveller{display:none}.traveller{filter:drop-shadow(0 0 7px #ffd798)}
 .tools{display:flex;flex-wrap:wrap;gap:24px;align-items:center}@media(max-width:700px){.tools{gap:4px}nav{gap:11px}header,header button,nav button{font-size:.5625rem;letter-spacing:.045em}}
 @media(forced-colors:active){#choices button:not([aria-pressed="true"]):not([aria-current="true"]),#filters button:not([aria-pressed="true"]):not([aria-current="true"]),input,#quick{border-color:ButtonBorder}}
+@media(max-width: 40rem){.identity{min-width:0;overflow-wrap:anywhere}.row{flex-wrap:wrap}.row #all{max-width:100%;overflow-wrap:anywhere}}

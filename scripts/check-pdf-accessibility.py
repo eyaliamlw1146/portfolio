@@ -90,12 +90,13 @@ def _boolean_true(value: object) -> bool:
     return value is True
 
 
-def _audit_structure_tree(struct_root: DictionaryObject) -> tuple[list[str], list[str]]:
-    """Audit /StructTreeRoot for blocking /Figure alternative-text errors and advisory review notes."""
+def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[list[str], list[str]]:
+    """Check headings, link children, table headers and figure descriptions."""
     errors: list[str] = []
     notes: list[str] = []
     stack = [struct_root.get("/K")]
     visited = set()
+    headings = cells = headers = empty_links = 0
     roles = 0
     figures_without_alternative = 0
     bad_alt_errors: list[str] = []
@@ -119,6 +120,17 @@ def _audit_structure_tree(struct_root: DictionaryObject) -> tuple[list[str], lis
                 role = str(_deref(role_map.get(role, role)))
             if role:
                 roles += 1
+            if role == "/Link":
+                kids = _deref(element.get("/K"))
+                # Zero is a valid marked-content identifier.
+                if kids is None or isinstance(kids, list) and not kids:
+                    empty_links += 1
+            if re.fullmatch(r"/H[1-6]?", role):
+                headings += 1
+            if role == "/TD":
+                cells += 1
+            if role == "/TH":
+                headers += 1
             if role == "/Figure":
                 alt = str(_deref(element.get("/Alt", ""))).strip()
                 actual = str(_deref(element.get("/ActualText", ""))).strip()
@@ -134,6 +146,12 @@ def _audit_structure_tree(struct_root: DictionaryObject) -> tuple[list[str], lis
                             break
             if "/K" in element:
                 stack.append(element["/K"])
+    if empty_links:
+        errors.append(f"{empty_links} empty link structure elements")
+    if pages > 1 and not headings:
+        errors.append("Multi-page document has no heading tags")
+    if cells and not headers:
+        errors.append("Tagged table cells have no header cells")
     if not roles:
         notes.append("no semantic structure roles detected")
     if figures_without_alternative:
@@ -165,7 +183,7 @@ def audit_pdf(pdf_path: Path, review: list[str] | None = None) -> list[str]:
         if children is None or isinstance(children, NullObject) or (isinstance(children, (list, ArrayObject)) and not children):
             errors.append("/StructTreeRoot has no non-empty /K structure children")
         else:
-            struct_errors, struct_notes = _audit_structure_tree(struct_root)
+            struct_errors, struct_notes = _audit_structure_tree(struct_root, len(reader.pages))
             errors.extend(struct_errors)
             if review is not None:
                 review.extend(struct_notes)

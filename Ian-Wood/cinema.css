@@ -4,7 +4,7 @@
 .hint{color:#d0c1ae;max-width:235px;font:17px/1.5 Georgia}
 .pager,#quick,#ideas{display:flex;align-items:center;gap:12px}
 .pager .library{font-size:10px;letter-spacing:.08em;white-space:nowrap}.pager{margin:26px 0 14px}
-#serial,#meet label{font:11px Arial;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+#serial,#original-title{font:11px Arial;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
 #freeze{width:40px;height:44px;font-size:15px}
 #pick{font:italic clamp(18px,1.6vw,28px)/1.25 Georgia;display:block;min-height:3.8em;max-width:95%;text-wrap:balance}
 #pick:after{content:' ↗';color:var(--gold)}
