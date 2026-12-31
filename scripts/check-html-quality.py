@@ -137,6 +137,8 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.anchors = []
         self.active = []
+        self.scripts = []
+        self.has_refresh = False
         self.audios = []
         self.header_roles = []
         self.footers_in_main = []
@@ -156,8 +158,12 @@ class Page(HTMLParser):
         if tag == "style":
             self.in_style = True
             self.style_chunks = []
+        if tag == "meta" and (a.get("http-equiv") or "").strip().lower() == "refresh":
+            self.has_refresh = True
         if tag == "script":
             self.in_script = True
+            if a.get("src"):
+                self.scripts.append((self.getpos()[0], a["src"].strip(), "defer" in a))
         for url in css_urls(a.get("style") or ""):
             self.active.append((self.getpos()[0], "inline CSS", url))
         if a.get("id"):
@@ -429,6 +435,55 @@ def audit(root):
                             f"Ian-Wood/design-collections.json ({slug}/{item_id}): unpolished design label {label!r} ({desc})"
                         )
     css_count = 0
+    # Analytics script parity and statistics preferences link check across all tracked pages.
+    metrics_versions = {}
+    tracked_pages = 0
+    for src, page in pages.items():
+        if src.startswith("Ian-Wood/") and "/" not in src.removeprefix("Ian-Wood/") and not page.has_refresh:
+            expected_prefix = "metrics.js?v="
+        elif src.startswith(TRANSCRIPT_PREFIX) and src.endswith(".html"):
+            expected_prefix = "../metrics.js?v="
+        elif re.fullmatch(r"galleries/[^/]+/index\.html", src):
+            expected_prefix = "../../Ian-Wood/metrics.js?v="
+        else:
+            continue
+        tracked_pages += 1
+        matched_metrics = []
+        for line, script_src, has_defer in page.scripts:
+            if "metrics.js" in script_src:
+                matched_metrics.append((line, script_src, has_defer))
+        if len(matched_metrics) != 1:
+            errors.append(
+                f"{src}: expected exactly 1 metrics.js <script> tag, found {len(matched_metrics)}"
+            )
+        else:
+            line, script_src, has_defer = matched_metrics[0]
+            if not has_defer:
+                errors.append(f"{src}:{line}: metrics.js <script> must include defer attribute")
+            if not script_src.startswith(expected_prefix):
+                errors.append(
+                    f"{src}:{line}: expected metrics.js src starting with {expected_prefix!r}, got {script_src!r}"
+                )
+            else:
+                ver = script_src.removeprefix(expected_prefix)
+                if not re.fullmatch(r"[A-Za-z0-9._-]+", ver):
+                    errors.append(f"{src}:{line}: invalid metrics.js version query {script_src!r}")
+                else:
+                    metrics_versions[src] = ver
+        has_prefs_link = False
+        for _, href in page.anchors:
+            target, full = relative_html(src, href)
+            if target == "Ian-Wood/cookies.html" and unquote(full.fragment) == "iw-preferences":
+                has_prefs_link = True
+                break
+        if not has_prefs_link:
+            errors.append(f"{src}: missing link to cookies.html#iw-preferences")
+    unique_versions = sorted(set(metrics_versions.values()))
+    if len(unique_versions) > 1:
+        counts = Counter(metrics_versions.values())
+        summary = ", ".join(f"v={v} ({n})" for v, n in sorted(counts.items()))
+        errors.append(f"metrics.js version skew across tracked pages: {summary}")
+    print(f"Checked {tracked_pages} tracked pages for metrics.js parity ({', '.join('v=' + v for v in unique_versions) or 'none'}).")
     for path in sorted(root.rglob("*.css")):
         rel = path.relative_to(root)
         if SKIP.intersection(rel.parts):

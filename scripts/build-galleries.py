@@ -422,6 +422,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         '      <div class="iw-loop-group">\n'
         '        <a href="../../Ian-Wood/work.html">&larr; Back to Work</a>\n'
         '        <a href="../../Ian-Wood/contact.html">Contact</a>\n'
+        '        <a href="../../Ian-Wood/cookies.html#iw-preferences">Site statistics choices</a>\n'
         "      </div>\n"
         "    </nav>\n"
         "  </footer>\n"
@@ -443,6 +444,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "    </div>\n"
         "  </dialog>\n"
         f"{GALLERY_LIGHTBOX_SCRIPT}"
+        '  <script defer src="../../Ian-Wood/metrics.js?v=4"></script>\n'
         "</body>\n"
         "</html>\n"
     )
@@ -499,6 +501,11 @@ def validate_generated_html(slug: str, rendered: str, expected_count: int) -> li
     card_count = len(re.findall(r"<figure>|<div class=\"doc-card\">", rendered))
     if card_count != expected_count:
         errors.append(f"{slug}: expected {expected_count} cards, got {card_count}")
+
+    if '<script defer src="../../Ian-Wood/metrics.js?v=4"></script>' not in rendered:
+        errors.append(f"{slug}: missing '../../Ian-Wood/metrics.js?v=4' script tag")
+    if 'href="../../Ian-Wood/cookies.html#iw-preferences"' not in rendered:
+        errors.append(f"{slug}: missing '../../Ian-Wood/cookies.html#iw-preferences' footer link")
 
     return errors
 

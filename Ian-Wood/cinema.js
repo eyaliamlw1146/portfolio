@@ -154,6 +154,15 @@ async function ask(q){
  try{d=await ensureDialogue()}catch{if(token===askToken)out.textContent='Unable to load the conversation index right now. Please try your question again.';return}
  if(token!==askToken)return;
  const result=d.compose(q);
+ const fact=result.items[0]?.id;
+ const topic=!fact?'other':Object.entries({
+  experience:'career portland urban homes amazon traders intern missions clients',
+  education:'school',skills:'skills skillsDirectory finance scheduling',
+  community:'community dei cbf meals market',research:'science mars lab',
+  design:'design cards brochures poster film',writing:'mag write book communications',
+  technology:'tech web systems hardware',leadership:'style annual lumen'
+ }).find(([,ids])=>ids.split(' ').includes(fact))?.[0]||'matched';
+ window.dispatchEvent(new CustomEvent('iw-answer',{detail:topic}));
  out.textContent=result.text;
  const seen=new Set();
  const links=(result.items.length?result.items:[IanSearch.byId.contact]).filter(entry=>entry&&entry.url&&!seen.has(entry.url)&&seen.add(entry.url)).slice(0,2);

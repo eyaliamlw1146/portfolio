@@ -95,6 +95,9 @@ jobs:
       - name: Verify recruiter Q&A routing and guardrails
         run: node scripts/check-qa-recruiter.cjs
 
+      - name: Verify analytics classification, slugs, audio attribution and Q&A events
+        run: node scripts/check-analytics.cjs
+
       - name: Install pinned test-only packages in runner temp
         run: npm install --prefix "$RUNNER_TEMP/portfolio-checks" --no-save --no-package-lock --ignore-scripts puppeteer-core@26.3.0 axe-core@4.14.1
 
