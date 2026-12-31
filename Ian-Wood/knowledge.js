@@ -244,7 +244,7 @@ const portfolioFacts = [
   "title": "Broadcasts",
   "url": "broadcast.html",
   "terms": "radio,interviews,interview,broadcast,broadcasts,radio interviews,radio interview,radio show,radio programs,archbishop s hour,air,radio shows",
-  "body": "The listening room contains 14 broadcasts. Twelve include an identified interview with me, and two feature other guests. Use “Jump to Ian” where available to hear my part.",
+  "body": "Listen to my twelve interviews on The Archbishop’s Hour. Select “Jump to Ian” to hear my part of each conversation.",
   "kind": "topic"
  },
  {
@@ -631,14 +631,6 @@ const portfolioFacts = [
   "kind": "broadcast"
  },
  {
-  "id": "show7",
-  "title": "Summer retreat: Sister Janiel Kramer",
-  "url": "broadcast.html",
-  "terms": "August 7,2018,broadcast,interview",
-  "body": "August 7, 2018 · Summer retreat: Sister Janiel Kramer",
-  "kind": "broadcast"
- },
- {
   "id": "show8",
   "title": "Summer retreat and educational outreach",
   "url": "broadcast.html",
@@ -660,14 +652,6 @@ const portfolioFacts = [
   "url": "broadcast.html",
   "terms": "December 4,2018,broadcast,interview",
   "body": "December 4, 2018 · Giving Tuesday and Discourse publishing strategy",
-  "kind": "broadcast"
- },
- {
-  "id": "show11",
-  "title": "Coffey DEI Religious Studies Scholarship",
-  "url": "broadcast.html",
-  "terms": "January 17,2019,broadcast,interview",
-  "body": "January 17, 2019 · Coffey DEI Religious Studies Scholarship",
   "kind": "broadcast"
  },
  {
