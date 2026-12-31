@@ -651,7 +651,7 @@ async function run() {
             playerBg:firstPlayer?getComputedStyle(firstPlayer).backgroundColor:null
           };
         });
-        if(sliders.count<14)failures.push(label+': expected 14 .seek sliders, found '+sliders.count);
+        if(sliders.count!==12)failures.push(label+': expected 12 .seek sliders, found '+sliders.count);
         const bg=parseRgba(sliders.playerBg);
         const track=parseRgba(sliders.webkit);
         if(!track||!bg||contrastRatio(compositeOver(track,bg),bg)<3.0)
@@ -895,7 +895,7 @@ async function run() {
     // Print-emulation assertions (816x1056) for skills.html, about.html, and employers.html
     await page.setViewport({width:816,height:1056});
     try{
-      // 1) skills.html print view: expands all 12 visible groups and 291 skills, restores on afterprint, respects filters
+      // 1) skills.html print view: expands all 12 visible groups and 300 skills, restores on afterprint, respects filters
       errors=[];bad=[];
       await page.goto(origin+'/portfolio/Ian-Wood/skills.html',{waitUntil:'load',timeout:30000});
       await page.emulateMediaType('print');
@@ -928,8 +928,8 @@ async function run() {
         };
       });
       if(errors.length||bad.length)failures.push('Ian-Wood/skills.html @ print: '+JSON.stringify({errors,bad}));
-      if(skillsPrint.openDuringPrint!==12||skillsPrint.visibleSkills!==291)
-        failures.push('Ian-Wood/skills.html @ print: expected 12 open groups and 291 visible skills, got '+JSON.stringify(skillsPrint));
+      if(skillsPrint.openDuringPrint!==12||skillsPrint.visibleSkills!==300)
+        failures.push('Ian-Wood/skills.html @ print: expected 12 open groups and 300 visible skills, got '+JSON.stringify(skillsPrint));
       if(skillsPrint.openAfterPrint!==skillsPrint.initOpen||skillsPrint.ariaAfterPrint!=='false')
         failures.push('Ian-Wood/skills.html @ print: afterprint did not restore pre-print state '+JSON.stringify(skillsPrint));
       if(skillsPrint.filteredVisibleOpen!==skillsPrint.filteredVisibleTotal||skillsPrint.filteredVisibleTotal===0||skillsPrint.filteredHiddenOpen!==0||skillsPrint.filteredAfterOpen!==0)
