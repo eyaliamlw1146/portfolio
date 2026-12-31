@@ -192,41 +192,38 @@ def build_employers_card(repo_root: Path, dest: Path) -> int:
     py = max(0, int((ph - frame_h) * 0.15))
     portrait_crop = portrait_resized.crop((px, py, px + frame_w, py + frame_h)).convert("RGBA")
 
-    # Create arched top mask matching employers.html's `.hero img` (border-radius: 50% 50% 2px 2px)
-    mask = Image.new("L", (frame_w, frame_h), 0)
-    mask_draw = ImageDraw.Draw(mask)
+    # Create 4x-supersampled arched top mask matching employers.html's `.hero img`
+    ss = 4
+    hi_w, hi_h = frame_w * ss, frame_h * ss
     arch_r = frame_w // 2
-    mask_draw.pieslice([0, 0, frame_w, frame_w], 180, 360, fill=255)
-    mask_draw.rectangle([0, arch_r, frame_w, frame_h], fill=255)
+    hi_arch_r = arch_r * ss
+    mask_hi = Image.new("L", (hi_w, hi_h), 0)
+    mask_draw = ImageDraw.Draw(mask_hi)
+    mask_draw.pieslice([0, 0, hi_w - 1, hi_w - 1], 180, 360, fill=255)
+    mask_draw.rectangle([0, hi_arch_r, hi_w - 1, hi_h - 1], fill=255)
+    mask = mask_hi.resize((frame_w, frame_h), Image.Resampling.LANCZOS)
 
-    # Composite portrait onto canvas using arch mask
+    # Composite portrait onto canvas using anti-aliased arch mask
     canvas.paste(portrait_crop, (frame_x, frame_y), mask)
 
-    # Draw subtle warm-gold outline around the arched portrait frame
-    outline_draw = ImageDraw.Draw(canvas)
-    gold_border = (204, 168, 112, 160)
-    outline_draw.arc(
-        [frame_x, frame_y, frame_x + frame_w, frame_y + frame_w],
-        start=180,
-        end=360,
-        fill=gold_border,
-        width=2,
+    # Draw 4x-supersampled 2px warm-gold outline around the arched portrait frame
+    border_w = 2 * ss
+    border_mask_hi = mask_hi.copy()
+    inner_draw = ImageDraw.Draw(border_mask_hi)
+    inner_draw.pieslice(
+        [border_w, border_w, hi_w - 1 - border_w, hi_w - 1 - border_w],
+        180,
+        360,
+        fill=0,
     )
-    outline_draw.line(
-        [(frame_x, frame_y + arch_r), (frame_x, frame_y + frame_h)],
-        fill=gold_border,
-        width=2,
+    inner_draw.rectangle(
+        [border_w, hi_arch_r, hi_w - 1 - border_w, hi_h - 1 - border_w],
+        fill=0,
     )
-    outline_draw.line(
-        [(frame_x + frame_w, frame_y + arch_r), (frame_x + frame_w, frame_y + frame_h)],
-        fill=gold_border,
-        width=2,
-    )
-    outline_draw.line(
-        [(frame_x, frame_y + frame_h), (frame_x + frame_w, frame_y + frame_h)],
-        fill=gold_border,
-        width=2,
-    )
+    border_hi = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
+    border_hi.paste((204, 168, 112, 160), (0, 0), border_mask_hi)
+    border = border_hi.resize((frame_w, frame_h), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(border, (frame_x, frame_y))
 
     # Left-side typography
     draw = ImageDraw.Draw(canvas)
@@ -335,20 +332,27 @@ def build_section_card(
     py = max(0, min(ph - frame_h, int((ph - frame_h) * crop_bias_y)))
     art_crop = art_resized.crop((px, py, px + frame_w, py + frame_h)).convert("RGBA")
 
-    # Rounded rectangle mask for crisp editorial framing
-    mask = Image.new("L", (frame_w, frame_h), 0)
-    mask_draw = ImageDraw.Draw(mask)
-    mask_draw.rounded_rectangle([0, 0, frame_w - 1, frame_h - 1], radius=14, fill=255)
+    # 4x-supersampled rounded rectangle mask and 2px border for crisp anti-aliased framing
+    ss = 4
+    hi_w, hi_h = frame_w * ss, frame_h * ss
+    radius = 14
+    mask_hi = Image.new("L", (hi_w, hi_h), 0)
+    ImageDraw.Draw(mask_hi).rounded_rectangle(
+        [0, 0, hi_w - 1, hi_h - 1], radius=radius * ss, fill=255
+    )
+    mask = mask_hi.resize((frame_w, frame_h), Image.Resampling.LANCZOS)
     canvas.paste(art_crop, (frame_x, frame_y), mask)
 
     # Warm gold frame outline
-    outline_draw = ImageDraw.Draw(canvas)
-    outline_draw.rounded_rectangle(
-        [frame_x, frame_y, frame_x + frame_w - 1, frame_y + frame_h - 1],
-        radius=14,
+    border_hi = Image.new("RGBA", (hi_w, hi_h), (0, 0, 0, 0))
+    ImageDraw.Draw(border_hi).rounded_rectangle(
+        [0, 0, hi_w - 1, hi_h - 1],
+        radius=radius * ss,
         outline=(204, 168, 112, 180),
-        width=2,
+        width=2 * ss,
     )
+    border = border_hi.resize((frame_w, frame_h), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(border, (frame_x, frame_y))
 
     # Left-side editorial typography
     draw = ImageDraw.Draw(canvas)
@@ -412,7 +416,7 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                     "across five institutional archives",
                 ),
                 detail_line="Ian Alen Wood · Visual Design Archive",
-                footer_url="eyaliamlw1146.github.io/portfolio/galleries/",
+                footer_url="eyaliamlw1146.github.io/portfolio",
                 panel_size=(480, 270),
                 crop_bias_y=0.5,
             ),
@@ -428,7 +432,7 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                     "& original editorial direction",
                 ),
                 detail_line="Ian Alen Wood · Editorial & Research",
-                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/editorial.html",
+                footer_url="eyaliamlw1146.github.io/portfolio",
                 panel_size=(390, 490),
                 crop_bias_y=0.0,
             ),
@@ -444,7 +448,7 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                     "& 14 searchable episode transcripts",
                 ),
                 detail_line="Ian Alen Wood · Public Communications",
-                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/broadcast.html",
+                footer_url="eyaliamlw1146.github.io/portfolio",
                 panel_size=(460, 264),
                 crop_bias_y=0.5,
             ),
@@ -460,8 +464,8 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                     "brochures & print collateral",
                 ),
                 detail_line="Ian Alen Wood · Design & Collection",
-                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/design.html",
-                panel_size=(350, 495),
+                footer_url="eyaliamlw1146.github.io/portfolio",
+                panel_size=(320, 495),
                 crop_bias_y=0.0,
             ),
         ),
@@ -476,7 +480,7 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                     "technology & documented impact",
                 ),
                 detail_line="Ian Alen Wood · Portfolio Hubs",
-                footer_url="eyaliamlw1146.github.io/portfolio/Ian-Wood/work.html",
+                footer_url="eyaliamlw1146.github.io/portfolio",
                 panel_size=(450, 370),
                 crop_bias_y=0.45,
             ),

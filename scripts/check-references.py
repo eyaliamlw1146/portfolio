@@ -26,6 +26,8 @@ ROOT_BROWSER_ASSETS = {
     "favicon.ico",
     "favicon.svg",
     "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
     "site.webmanifest",
     "robots.txt",
     "sitemap.xml",

@@ -38,6 +38,10 @@ THEME_COLOR = "#100e0c"
 MANIFEST_FILENAME = "site.webmanifest"
 APPLE_TOUCH_ICON_REL = "apple-touch-icon.png"
 APPLE_TOUCH_ICON_SIZE = (180, 180)
+REQUIRED_MANIFEST_PNG_SIZES: tuple[tuple[int, int], ...] = (
+    (192, 192),
+    (512, 512),
+)
 
 DEFAULT_CARD_REL = "Ian-Wood/media/social/portfolio-card.jpg"
 DEFAULT_CARD_ALT = (
@@ -386,6 +390,8 @@ def select_card_for(rel_path: str) -> tuple[str, str]:
 
 
 def relative_manifest_href(rel_path: str) -> str:
+    if rel_path == "404.html":
+        return f"/portfolio/{MANIFEST_FILENAME}"
     depth = len(Path(rel_path).parts) - 1
     return ("../" * depth) + MANIFEST_FILENAME
 
@@ -620,22 +626,27 @@ def sync_html_text(
     return text[: head_m.start()] + head_open + new_inner + head_close + text[head_m.end() :]
 
 
-def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
-    """Verify apple-touch-icon.png is 180x180 and has opaque corners using only stdlib."""
-    icon_path = repo_root / APPLE_TOUCH_ICON_REL
+def validate_opaque_png(
+    repo_root: Path,
+    rel_path: str,
+    expected_size: tuple[int, int],
+    errors: list[str],
+) -> None:
+    """Verify a PNG file matches expected_size and has opaque corners using only stdlib."""
+    icon_path = repo_root / rel_path
     if not icon_path.is_file():
-        errors.append(f"Missing {APPLE_TOUCH_ICON_REL} at repository root")
+        errors.append(f"Missing {rel_path} at repository root")
         return
     data = icon_path.read_bytes()
     if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 33:
-        errors.append(f"{APPLE_TOUCH_ICON_REL}: not a valid PNG file")
+        errors.append(f"{rel_path}: not a valid PNG file")
         return
 
     w, h, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
-    if (w, h) != APPLE_TOUCH_ICON_SIZE:
+    if (w, h) != expected_size:
         errors.append(
-            f"{APPLE_TOUCH_ICON_REL}: dimensions {w}x{h} != required "
-            f"{APPLE_TOUCH_ICON_SIZE[0]}x{APPLE_TOUCH_ICON_SIZE[1]}"
+            f"{rel_path}: dimensions {w}x{h} != required "
+            f"{expected_size[0]}x{expected_size[1]}"
         )
 
     pos = 8
@@ -658,7 +669,7 @@ def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
         return
     if color_type not in (4, 6) or bit_depth != 8:
         errors.append(
-            f"{APPLE_TOUCH_ICON_REL}: PNG color_type={color_type} bit_depth={bit_depth} "
+            f"{rel_path}: PNG color_type={color_type} bit_depth={bit_depth} "
             "must be flattened onto an opaque background"
         )
         return
@@ -669,7 +680,7 @@ def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
     try:
         raw = zlib.decompress(b"".join(idat_chunks))
     except zlib.error as exc:
-        errors.append(f"{APPLE_TOUCH_ICON_REL}: failed to decompress PNG IDAT: {exc}")
+        errors.append(f"{rel_path}: failed to decompress PNG IDAT: {exc}")
         return
 
     prev_row = bytearray(stride)
@@ -709,10 +720,15 @@ def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
             alpha = rows[cy][cx * bpp + (bpp - 1)]
             if alpha < 255:
                 errors.append(
-                    f"{APPLE_TOUCH_ICON_REL}: transparent corner pixel at ({cx},{cy}) "
+                    f"{rel_path}: transparent corner pixel at ({cx},{cy}) "
                     f"(alpha={alpha}); flatten onto opaque {THEME_COLOR} background"
                 )
                 break
+
+
+def validate_apple_touch_icon(repo_root: Path, errors: list[str]) -> None:
+    """Verify apple-touch-icon.png is 180x180 and has opaque corners using only stdlib."""
+    validate_opaque_png(repo_root, APPLE_TOUCH_ICON_REL, APPLE_TOUCH_ICON_SIZE, errors)
 
 
 def validate_web_manifest(repo_root: Path, errors: list[str]) -> None:
@@ -740,10 +756,29 @@ def validate_web_manifest(repo_root: Path, errors: list[str]) -> None:
     if not isinstance(icons, list) or not icons:
         errors.append(f"{MANIFEST_FILENAME}: must declare at least one icon entry")
     else:
+        found_png_sizes: set[tuple[int, int]] = set()
         for icon in icons:
             src = icon.get("src", "") if isinstance(icon, dict) else ""
-            if not src or not (repo_root / src.lstrip("./")).is_file():
+            rel_src = src.lstrip("./")
+            if not src or not (repo_root / rel_src).is_file():
                 errors.append(f"{MANIFEST_FILENAME}: missing icon asset {src!r}")
+                continue
+            if isinstance(icon, dict) and icon.get("type") == "image/png":
+                sizes_str = str(icon.get("sizes", "")).strip().lower()
+                m = re.fullmatch(r"(\d+)x(\d+)", sizes_str)
+                if not m:
+                    errors.append(
+                        f"{MANIFEST_FILENAME}: PNG icon {src!r} has invalid sizes {sizes_str!r}"
+                    )
+                    continue
+                declared_size = (int(m.group(1)), int(m.group(2)))
+                found_png_sizes.add(declared_size)
+                validate_opaque_png(repo_root, rel_src, declared_size, errors)
+        for req_size in REQUIRED_MANIFEST_PNG_SIZES:
+            if req_size not in found_png_sizes:
+                errors.append(
+                    f"{MANIFEST_FILENAME}: missing required {req_size[0]}x{req_size[1]} image/png icon"
+                )
 
 
 def validate_social_assets(repo_root: Path, errors: list[str]) -> dict[str, tuple[int, int, int]]:

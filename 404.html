@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://eyaliamlw1146.github.io/portfolio/Ian-Wood/media/social/portfolio-card.jpg">
   <meta name="twitter:image:alt" content="Portrait of Ian Alen Wood against a dark studio background — Nonprofit Leadership, Communications, Design &amp; Technology">
   <meta name="theme-color" content="#100e0c">
-  <link rel="manifest" href="site.webmanifest">
+  <link rel="manifest" href="/portfolio/site.webmanifest">
   <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/portfolio/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/portfolio/apple-touch-icon.png">
@@ -38,6 +38,28 @@
       --line: #4c3e30;
     }
     * { box-sizing: border-box; }
+    .iw-skip {
+      position: fixed !important;
+      top: .75rem;
+      left: .75rem;
+      z-index: 2147483646 !important;
+      padding: .75rem 1rem;
+      background: #fff !important;
+      color: #151515 !important;
+      font: 600 var(--iw-type-base, 1rem)/1.4 system-ui;
+      transform: translateY(-180%);
+      border-radius: .35rem;
+    }
+    .iw-skip:focus { transform: none; }
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 3px solid #fff !important;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px #161616 !important;
+    }
+    main[tabindex="-1"]:focus {
+      outline: none !important;
+      box-shadow: none !important;
+    }
     body {
       margin: 0;
       min-height: 100dvh;
@@ -60,6 +82,14 @@
       font: 11px/1.4 Arial, sans-serif;
       letter-spacing: .08em;
       text-transform: uppercase;
+    }
+    header.iw-return > nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: inherit;
+      gap: inherit;
+      width: 100%;
     }
     header.iw-return a {
       color: inherit;
