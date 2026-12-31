@@ -35,13 +35,15 @@ html{--iw-scroll-pad-top:6.5rem}
 #chapters svg{position:absolute;width:100%;height:100%;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 15%,#795336,#1b1511);color:#f6cb92}
 @media(max-width:700px){
 html{--iw-scroll-pad-top:9.5rem}
-.header{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:center;gap:2px 8px;padding:6px 4%;background:#100e0c;border-bottom:1px solid var(--line)}
+.header{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:center;gap:4px 8px;padding:6px 4%;background:#100e0c;border-bottom:1px solid var(--line)}
 .hero-photo{top:94px;height:calc(62% - 56px);object-position:70% top}
 .header .logo{grid-row:1 / 3;display:grid;grid-auto-flow:column;place-content:center;min-width:40px;min-height:44px;font-size:24px}
-.header .quiet-link,.header .welcome-sound-toggle,.header .iw-motion-control{display:flex;align-items:center;justify-content:center;min-height:40px;text-align:center;font-size:12px;line-height:1.3;white-space:normal}
-.header .quiet-link,.header .welcome-sound-toggle{letter-spacing:.055em}
-.header .welcome-sound-toggle{padding:0;gap:4px}
-.header .iw-motion-control{padding:4px}
+.header .quiet-link,.header .welcome-sound-toggle,.header .iw-motion-control{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 6px;text-align:center;font-size:11.5px;line-height:1.25;white-space:normal}
+.header .quiet-link,.header .welcome-sound-toggle{letter-spacing:.05em}
+.header .welcome-sound-toggle{gap:6px}
+.header .welcome-sound-toggle:before{flex-shrink:0}
+.header .welcome-sound-toggle.needs-play{padding:4px 12px}
+.header .iw-motion-control{padding:4px 8px}
 #switches{font-size:9px;letter-spacing:.075em}
 .inside .hero{min-height:max(570px,100svh)}
 #caption{top:max(12%,var(--iw-scroll-pad-top))}#caption h2{font-size:clamp(23px,6vw,36px)}
@@ -50,6 +52,9 @@ html{--iw-scroll-pad-top:9.5rem}
 #switches{bottom:3%;gap:17px;flex-wrap:wrap}#hint{width:100%;text-align:center;margin-bottom:-15px}
 }
 @media(max-width:400px){
+.header{gap:4px 6px;padding:6px 3%}
+.header .quiet-link,.header .welcome-sound-toggle,.header .iw-motion-control{font-size:10.5px;letter-spacing:.03em;padding:4px}
+.header .welcome-sound-toggle.needs-play{padding:4px 10px}
 .hero-actions{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
 .hero-actions .quiet-link{text-align:right}
 .hero-actions .cta-circle{flex-shrink:0}
