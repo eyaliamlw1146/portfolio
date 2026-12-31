@@ -25,7 +25,7 @@ const domain=domains.filter(d=>ref?.hostname===d||ref?.hostname.endsWith('.'+d))
 const source=['linkedin','indeed','qr','resume','application','email','portfolio','network','jobboard','referral'].includes(tag)?tag:
  !ref?'direct':ref.origin===origin?'internal':/linkedin|lnkd/.test(domain)?'linkedin':domain==='indeed.com'?'indeed':
  /mail.google|outlook/.test(domain)?'email':/google|bing|duckduckgo/.test(domain)?'search':/facebook|instagram|t\.co$/.test(domain)?'social':'referral';
-const campaign=['resume','resume-v13','qr','application','intro','profile','signature','network','portfolio'].includes(params.get('utm_campaign'))?params.get('utm_campaign'):'';
+const campaign=['resume','resume-v14','qr','application','intro','profile','signature','network','portfolio'].includes(params.get('utm_campaign'))?params.get('utm_campaign'):'';
 let first=source,aspect=innerWidth<600?'small':innerWidth<1024?'medium':'wide';
 function flush(){
  clearTimeout(timer);timer=0;
@@ -99,7 +99,7 @@ document.addEventListener('click',e=>{
  const action=/Ian-Wood-Resume\.pdf/i.test(url)?'resume':/linkedin\.com/.test(url)?'linkedin':/^mailto:/.test(url)?'email':/\.pdf/i.test(url)?'document':
  id==='copy-email'?'copy_email':id==='copy-message'?'copy_message':id==='share'?'share':id==='motion'?'motion':id==='explore-help'?'guide':a.matches('.library')?'work_index':a.closest('#sphere')?'sample':/skills\.html/.test(url)?'skills':!samePage&&url?'nav':null;
  if(action)count(action);
- if(action==='resume')count('version',/^13\.0$/.test(new URL(a.href).searchParams.get('v'))?'v13':'other');
+ if(action==='resume')count('version',/^14\.0$/.test(new URL(a.href).searchParams.get('v'))?'v14':'other');
  if(!samePage&&url&&a.origin===origin){const dest=slug(a.pathname);if(/^[a-z0-9-]{2,35}$/.test(dest))count('destination',dest)}
  if((!samePage&&a.matches('a[href]'))||action?.startsWith('copy'))flush()
 },true);

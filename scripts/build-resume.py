@@ -22,13 +22,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = REPO_ROOT / "scripts" / "resume-template.html"
 OUTPUT_PATH = REPO_ROOT / "Ian-Wood" / "Ian-Wood-Resume.pdf"
 
-DOCUMENT_TITLE = "Ian Wood | Resume V13.0"
+DOCUMENT_TITLE = "Ian Wood | Resume V14.0"
 DOCUMENT_LANG = "en-US"
 DOCUMENT_SUBJECT = "Résumé of Ian Wood — Nonprofit operations, community programs and communications"
 
 
 def _find_chrome() -> str | None:
-    for candidate in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
+    for candidate in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
         if Path(candidate).is_file():
             return candidate
     return shutil.which("google-chrome") or shutil.which("chromium")

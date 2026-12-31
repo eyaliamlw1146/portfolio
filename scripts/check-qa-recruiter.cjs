@@ -27,22 +27,22 @@ const FALLBACK_SNIPPET = 'I don’t have that detail in my public portfolio';
 const recruiterCases = [
   {
     prompt: 'Can I see your CV?',
-    expectedUrl: 'Ian-Wood-Resume.pdf?v=13.0',
+    expectedUrl: 'Ian-Wood-Resume.pdf?v=14.0',
     topTwo: true,
   },
   {
     prompt: 'Where can I download your resume?',
-    expectedUrl: 'Ian-Wood-Resume.pdf?v=13.0',
+    expectedUrl: 'Ian-Wood-Resume.pdf?v=14.0',
     topTwo: true,
   },
   {
     prompt: 'resume',
-    expectedUrl: 'Ian-Wood-Resume.pdf?v=13.0',
+    expectedUrl: 'Ian-Wood-Resume.pdf?v=14.0',
     topTwo: true,
   },
   {
     prompt: 'curriculum vitae',
-    expectedUrl: 'Ian-Wood-Resume.pdf?v=13.0',
+    expectedUrl: 'Ian-Wood-Resume.pdf?v=14.0',
     topTwo: true,
   },
   {
@@ -179,7 +179,7 @@ let passed = 0;
 
 // 1. Verify all 4 recruiter records exist in knowledge.js.
 for (const url of [
-  'Ian-Wood-Resume.pdf?v=13.0',
+  'Ian-Wood-Resume.pdf?v=14.0',
   'employers.html',
   'skills.html',
   'https://www.linkedin.com/in/iamlw/',

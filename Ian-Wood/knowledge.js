@@ -266,7 +266,7 @@ const portfolioFacts = [
  {
   "id": "resume",
   "title": "Résumé (PDF)",
-  "url": "Ian-Wood-Resume.pdf?v=13.0",
+  "url": "Ian-Wood-Resume.pdf?v=14.0",
   "terms": "resume,résumé,cv,curriculum vitae,download resume,download cv,pdf resume,resume pdf,two page resume,hiring packet",
   "body": "You can download my two-page résumé as a PDF directly from this portfolio. It summarizes my work in nonprofit leadership, volunteer coordination, communications, operations and research.",
   "kind": "topic"
