@@ -32,10 +32,10 @@ function render(){
 function open(w){
  current=w;page=0;
  dialog.dataset.iwPiece=w.id;
- window.dispatchEvent(new Event('iw-piece'));
  $('#pieceTitle').textContent=w.title;stage.replaceChildren();extra.replaceChildren();
  $('output').textContent=(list.indexOf(w)+1)+' of '+list.length;
  if(!dialog.open)dialog.showModal();
+ window.dispatchEvent(new Event('iw-piece'));
  if(w.kind==='film'){
  const video=el(stage,'video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=imgPath(w.id);video.setAttribute('aria-label',w.title);
  video.src=w.id==='1500'?'../galleries/dei-ecosystem/open-door-rosary-mission.mp4':'collection/'+w.id+'.mp4';
