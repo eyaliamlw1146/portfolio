@@ -283,8 +283,8 @@ const portfolioFacts = [
   "id": "skillsDirectory",
   "title": "Skills & competencies directory",
   "url": "skills.html",
-  "terms": "skills directory,skills index,skills page,full skills,searchable skills,competencies,291 skills,all skills,skill list",
-  "body": "My searchable skills directory indexes 291 professional, technical and academic competencies across 12 fields, each linked to related portfolio evidence.",
+  "terms": "skills directory,skills index,skills page,full skills,searchable skills,competencies,300 skills,all skills,skill list",
+  "body": "My searchable skills directory indexes 300 professional, technical and academic competencies across 12 fields, each linked to related portfolio evidence.",
   "kind": "topic"
  },
  {

@@ -22,6 +22,15 @@ function loadEngine() {
 }
 
 const { portfolioFacts, IanSearch, IanDialogue } = loadEngine();
+// Keep the skills directory and the constellation synchronized.
+const skillNames = (file, pattern) => [...fs.readFileSync(path.join(siteDir,file),'utf8').matchAll(pattern)]
+  .map(m => m[1].trim().replace(/&#(?:x27|39);|&apos;/gi, "'").replace(/&amp;/g,'&')).sort();
+const directory = skillNames('skills.html', /<details class="skill"[^>]*><summary>(.*?)<\/summary>/gs);
+const constellation = skillNames('constellation.html', /<li data-field="[^"]*"[^>]*><details><summary>(.*?)<\/summary>/gs);
+assert.equal(directory.length, 300);
+assert.equal(new Set(directory).size, 300);
+assert.deepEqual(constellation, directory);
+
 const FALLBACK_SNIPPET = 'I don’t have that detail in my public portfolio';
 
 const recruiterCases = [
@@ -517,7 +526,7 @@ async function verifyCinemaDom() {
       const res = run(prompt);
       const urls = (res.items || []).map((i) => i.url);
       assert(urls.includes('skills.html'), `${engineName} for "${prompt}" expected skills.html, got ${JSON.stringify(urls)}`);
-      assert(res.text.includes('291'), `${engineName} for "${prompt}" expected 291 skills, got: ${res.text}`);
+      assert(res.text.includes('300'), `${engineName} for "${prompt}" expected 300 skills, got: ${res.text}`);
       passed++;
     }
 

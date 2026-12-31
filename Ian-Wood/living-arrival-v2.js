@@ -144,7 +144,7 @@ function filter(){
  const words=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
  searchable??=list.map(record=>({record,text:normalize([record.title,record.terms,record.body].join(' '))}));
  const skillLink=document.querySelector('#skills-match a');
- if(skillLink){const query=search.value.trim();skillLink.href='skills.html'+(query?'?q='+encodeURIComponent(query):'');skillLink.textContent=query?'Search skills for “'+query+'” ↗':'Search all 291 skills & competencies ↗';}
+ if(skillLink){const query=search.value.trim();skillLink.href='skills.html'+(query?'?q='+encodeURIComponent(query):'');skillLink.textContent=query?'Search skills for “'+query+'” ↗':'Search all 300 skills & competencies ↗';}
  const hits=searchable.filter(({record,text})=>(kind==='all'||kind===record.kind)&&words.every(w=>text.includes(w))).map(({record})=>record);
  $('results').textContent=hits.length+' of '+list.length+' records';const fragment=document.createDocumentFragment();
  for(const r of hits){
