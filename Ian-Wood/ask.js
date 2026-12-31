@@ -145,7 +145,7 @@ modelButton.onclick=startWriter;
    q=q.trim().slice(0,240);if(!q)return;
    if(/^(reset|start over|forget that|clear conversation)$/.test(IanSearch.clean(q))){reset();query.focus();return}
    archive();lastQuestion.textContent=q;lastQuestion.hidden=get('reset').hidden=false;
-   query.value='';query.placeholder='Ask a follow-up or change the subject';
+   query.value='';query.placeholder='Ask another question';
 
    const n=++sequence;
    cancel();pause();abort?.abort();status.textContent='';
