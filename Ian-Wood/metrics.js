@@ -95,8 +95,19 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='contact-form'){count('draft');flush()}},true);
 document.addEventListener('input',e=>{if(e.target.matches('input[type=search],#search'))single('search','')},true);
 addEventListener('iw-answer',e=>count('answer',e.detail));
-const opened=()=>{const w=document.querySelector('dialog[open][data-iw-piece]');if(w)count('piece',w.dataset.iwPiece)};
-addEventListener('iw-piece',opened);opened();
+if(page==='collection'){
+ const viewer=document.querySelector('dialog');
+ if(viewer){
+  let previous='';
+  function observePiece(){
+   const current=viewer.open?viewer.dataset.iwPiece||'':'';
+   if(current&&current!==previous){count('piece',current);flush()}
+   previous=current
+  }
+  new MutationObserver(observePiece).observe(viewer,{attributes:true,attributeFilter:['open','data-iw-piece']});
+  observePiece()
+ }
+}
 const media=e=>e.target.id==='voice'?'intro':e.target.matches('video')?'video':'audio';
 for(const type of ['play','timeupdate','ended'])document.addEventListener(type,e=>{
  const el=e.target;if(!el.matches?.('audio,video')||el.id==='background-music')return;
