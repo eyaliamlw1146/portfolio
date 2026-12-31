@@ -26,8 +26,9 @@
 .print-contact{display:none}
 @media print{
   body{font:10.5pt/1.32 system-ui,sans-serif}
-  .hero{display:block;border:0}
-  .hero picture,.num{display:none}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 1.15in;gap:12pt;border:0}
+  .hero picture img{width:100%!important;height:auto!important;max-height:1.75in!important;margin:0}
+  .num{display:none}
   h1{font-size:24pt;margin:3pt 0}
   h2{font-size:15pt;margin:4pt 0}
   h3{font-size:12pt;margin:0}
