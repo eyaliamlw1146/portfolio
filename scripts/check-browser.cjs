@@ -93,7 +93,7 @@ async function run() {
     await page.setRequestInterception(true);
     const cdp = await page.createCDPSession();
     await cdp.send('Network.enable');
-    let blocked=0, errors=[], bad=[], audioBytes=0;
+    let blocked=0, errors=[], bad=[], audioBytes=0, blockAccessibilityCss=false;
     const audioReqs=new Set();
     cdp.on('Network.requestWillBeSent',e=>{
       if(/\.(mp3|m4a|wav)(\?|$)/i.test(e.request.url))audioReqs.add(e.requestId);
@@ -102,12 +102,19 @@ async function run() {
       if(audioReqs.has(e.requestId))audioBytes+=(e.encodedDataLength||e.dataLength||0);
     });
     page.on('request',r=>{
-      if(r.url().startsWith(origin+'/') || /^(data:|blob:|about:)/.test(r.url()))r.continue();
-      else { blocked++; r.abort(); }
+      if(blockAccessibilityCss && r.url().endsWith('/Ian-Wood/accessibility.css')){
+        r.abort();
+      } else if(r.url().startsWith(origin+'/') || /^(data:|blob:|about:)/.test(r.url())){
+        r.continue();
+      } else {
+        blocked++;
+        r.abort();
+      }
     });
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)bad.push(r.status()+' '+r.url());});
     page.on('requestfailed',r=>{
+      if(blockAccessibilityCss && r.url().endsWith('/Ian-Wood/accessibility.css'))return;
       const reason=r.failure()?.errorText||'request failed';
       if(r.url().startsWith(origin+'/')&&!reason.includes('ERR_ABORTED'))bad.push(reason+' '+r.url());
     });
@@ -148,6 +155,8 @@ async function run() {
       ['Ian-Wood/discourse.html#jan18',390,844],
       ['Ian-Wood/discourse.html#apr18',390,844],
       ['Ian-Wood/scholarship-accessible.html',320,640],
+      ['404.html',1440,900],
+      ['404.html',390,844],
     ];
     for(const [file,width,height] of cases){
       errors=[];bad=[];blocked=0;audioBytes=0;audioReqs.clear();
@@ -181,6 +190,56 @@ async function run() {
         failures.push(label+': initial local transfer '+result.bytes+' exceeds 950 KB');
       if(file.includes('greeting-cards')&&width===1440&&result.bytes>950000)
         failures.push(label+': initial local transfer '+result.bytes+' exceeds 950 KB');
+      if(file==='404.html'){
+        const check404Layout=async modeLabel=>{
+          const info=await page.evaluate(()=>{
+            const header=document.querySelector('header.iw-return');
+            const nav=document.querySelector('header.iw-return > nav');
+            const links=nav?[...nav.querySelectorAll('a')]:[];
+            const skip=document.querySelector('a.iw-skip');
+            if(!header||!nav||links.length<2||!skip)return {missing:true};
+            const navStyle=getComputedStyle(nav);
+            const hRect=header.getBoundingClientRect();
+            const nRect=nav.getBoundingClientRect();
+            const iwRect=links[0].getBoundingClientRect();
+            const workRect=links[1].getBoundingClientRect();
+            const skipBefore=skip.getBoundingClientRect();
+            skip.focus();
+            const skipAfter=skip.getBoundingClientRect();
+            skip.blur();
+            return {
+              display:navStyle.display,
+              headerWidth:hRect.width,
+              navWidth:nRect.width,
+              iwRight:iwRect.right,
+              workLeft:workRect.left,
+              skipBeforeBottom:skipBefore.bottom,
+              skipAfterTop:skipAfter.top,
+              skipAfterBottom:skipAfter.bottom,
+              scrollWidth:document.documentElement.scrollWidth,
+              viewport:innerWidth
+            };
+          });
+          if(info.missing){failures.push(label+' ('+modeLabel+'): missing 404 header/nav/skip elements');return;}
+          if(info.display!=='flex')failures.push(label+' ('+modeLabel+'): header.iw-return > nav display is '+info.display+' (expected flex)');
+          if(info.workLeft<=info.iwRight+8)failures.push(label+' ('+modeLabel+'): IW link not clearly separated left of Work ('+Math.round(info.iwRight)+' vs '+Math.round(info.workLeft)+')');
+          if(info.navWidth<info.headerWidth*0.75)failures.push(label+' ('+modeLabel+'): header.iw-return > nav collapsed to '+Math.round(info.navWidth)+'px of '+Math.round(info.headerWidth)+'px');
+          if(info.skipBeforeBottom>0)failures.push(label+' ('+modeLabel+'): .iw-skip visible before focus (bottom='+Math.round(info.skipBeforeBottom)+')');
+          if(info.skipAfterTop<0||info.skipAfterBottom<=0)failures.push(label+' ('+modeLabel+'): .iw-skip not visible on focus (top='+Math.round(info.skipAfterTop)+', bottom='+Math.round(info.skipAfterBottom)+')');
+          if(info.scrollWidth>info.viewport+1)failures.push(label+' ('+modeLabel+'): horizontal overflow '+info.scrollWidth);
+        };
+        await check404Layout('with accessibility.css');
+        blockAccessibilityCss=true;
+        try{
+          errors=[];bad=[];
+          await page.goto(origin+'/portfolio/'+file,{waitUntil:'load',timeout:30000});
+          await new Promise(resolve=>setTimeout(resolve,200));
+          if(errors.length||bad.length)failures.push(label+' (without accessibility.css): '+JSON.stringify({errors,bad}));
+          await check404Layout('without accessibility.css');
+        } finally {
+          blockAccessibilityCss=false;
+        }
+      }
       if(file.includes('/transcripts/')){
         // Confirm keyboard access to the transcript without needing pointer input.
         await page.keyboard.press('Tab');
