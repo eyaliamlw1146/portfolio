@@ -43,7 +43,7 @@ const IanDialogue = (() => {
       ['mag dei','Take DISCOURSE. I reported stories, edited the copy, designed the magazine and published it. You can see how those responsibilities came together in the four complete issues in my archive.'],
       ['lumen','At the Lumen Awards, I served as master of ceremonies. I opened the event, introduced our guests and presented the awards.'],
       ['kdei dialogues','I shaped the programming for KDEI Radio and produced promotional material. For the Women Deacons dialogue, I also made a video invitation.'],
-      ['annual finance','I coordinated donor relations and appeals. My signed contributions appear in the 2015–16 and 2017 annual reports. The 2018 trifold is a draft.']
+      ['annual finance','I coordinated donor relations and appeals. My signed contributions appear in the 2015–16, 2017 and 2018 annual reports.']
     ],
     portland:[
       ['scheduling meals','I introduced Volgistics to organize volunteer shifts. In August 2025 our hospitality team provided 1,801 sack lunches and 211 hot meals. Those are program totals.'],

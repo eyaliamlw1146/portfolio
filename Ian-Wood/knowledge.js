@@ -316,7 +316,7 @@ const portfolioFacts = [
   "title": "Annual reports",
   "url": "editorial.html#annual-reports",
   "terms": "annual reports,annual report,reporting",
-  "body": "My signed contributions appear in the institute’s 2015–16 and 2017 annual reports. The 2018 trifold is a draft. The financial figures describe the organization as a whole.",
+  "body": "My signed contributions appear in the institute’s 2015–16, 2017 and 2018 annual reports. The financial figures describe the organization as a whole.",
   "kind": "topic"
  },
  {
