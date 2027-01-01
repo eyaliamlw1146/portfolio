@@ -1,5 +1,5 @@
 {
-  "description": "Manifest-driven PDF /StructTreeRoot remediation rules for empty /Link pruning, /Table /TH header tagging, multi-page heading structure, and sequential heading normalization (WCAG 2.2 SC 1.3.1, PDF6, PDF9, SC 4.1.2).",
+  "description": "Manifest-driven PDF /StructTreeRoot heading-level normalization for artwork-heavy Canva flyers that are not HTML-authored via scripts/build-archival-pdfs.py (WCAG 2.2 SC 1.3.1, PDF9).",
   "pdfs": [
     {
       "path": "Ian-Wood/media/dei-2018-restored.pdf",
@@ -23,16 +23,6 @@
         "/H1",
         "/H1",
         "/H2"
-      ]
-    },
-    {
-      "path": "Ian-Wood/media/vesta-poster-session.pdf",
-      "prune_empty_links": true,
-      "heading_targets": [
-        {
-          "node_index": 2,
-          "role": "/H1"
-        }
       ]
     },
     {
@@ -266,36 +256,6 @@
       ]
     },
     {
-      "path": "media/collections/446435bda565995d/original.pdf",
-      "normalize_headings": true,
-      "heading_levels": [
-        "/H1",
-        "/H1",
-        "/H2",
-        "/H3",
-        "/H3",
-        "/H3",
-        "/H4",
-        "/H4",
-        "/H3",
-        "/H3",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H1",
-        "/H1",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2"
-      ]
-    },
-    {
       "path": "media/collections/65a9840fcb5e4c14/original.pdf",
       "normalize_headings": true,
       "heading_levels": [
@@ -307,54 +267,6 @@
         "/H1",
         "/H1",
         "/H1"
-      ]
-    },
-    {
-      "path": "media/collections/761dbcd1abf85853/original.pdf",
-      "table_headers": {
-        "scope": "Column"
-      },
-      "heading_targets": [
-        {
-          "node_index": 22,
-          "role": "/H1"
-        },
-        {
-          "node_index": 34,
-          "role": "/H2"
-        },
-        {
-          "node_index": 59,
-          "role": "/H2"
-        },
-        {
-          "node_index": 78,
-          "role": "/H2"
-        },
-        {
-          "node_index": 85,
-          "role": "/H2"
-        },
-        {
-          "node_index": 92,
-          "role": "/H2"
-        },
-        {
-          "node_index": 113,
-          "role": "/H2"
-        },
-        {
-          "node_index": 449,
-          "role": "/H2"
-        },
-        {
-          "node_index": 454,
-          "role": "/H2"
-        },
-        {
-          "node_index": 466,
-          "role": "/H2"
-        }
       ]
     },
     {
@@ -376,151 +288,6 @@
         "/H3",
         "/H3",
         "/H4"
-      ]
-    },
-    {
-      "path": "media/collections/af5c56188eaeb426/original.pdf",
-      "heading_targets": [
-        {
-          "node_index": 6,
-          "role": "/H1"
-        },
-        {
-          "node_index": 21,
-          "role": "/H2"
-        },
-        {
-          "node_index": 135,
-          "role": "/H2"
-        },
-        {
-          "node_index": 147,
-          "role": "/H2"
-        }
-      ]
-    },
-    {
-      "path": "media/collections/b3eff5710a80f62a/original.pdf",
-      "heading_targets": [
-        {
-          "node_index": 8,
-          "role": "/H1"
-        },
-        {
-          "node_index": 96,
-          "role": "/H2"
-        },
-        {
-          "node_index": 229,
-          "role": "/H2"
-        },
-        {
-          "node_index": 300,
-          "role": "/H2"
-        },
-        {
-          "node_index": 398,
-          "role": "/H2"
-        },
-        {
-          "node_index": 484,
-          "role": "/H2"
-        },
-        {
-          "node_index": 552,
-          "role": "/H2"
-        },
-        {
-          "node_index": 722,
-          "role": "/H2"
-        },
-        {
-          "node_index": 922,
-          "role": "/H2"
-        },
-        {
-          "node_index": 995,
-          "role": "/H2"
-        },
-        {
-          "node_index": 1086,
-          "role": "/H2"
-        }
-      ]
-    },
-    {
-      "path": "media/collections/b427808cf71d7655/original.pdf",
-      "normalize_headings": true,
-      "heading_levels": [
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H3",
-        "/H3",
-        "/H3",
-        "/H3",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2",
-        "/H2"
-      ]
-    },
-    {
-      "path": "media/collections/e2e80316a5747bc7/original.pdf",
-      "normalize_headings": true,
-      "heading_levels": [
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H1",
-        "/H2",
-        "/H3",
-        "/H3",
-        "/H2",
-        "/H1",
-        "/H1",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H1",
-        "/H1",
-        "/H2",
-        "/H2",
-        "/H3",
-        "/H4",
-        "/H5"
-      ]
-    },
-    {
-      "path": "media/exploring-the-crust-of-4-vesta.pdf",
-      "heading_targets": [
-        {
-          "node_index": 1,
-          "role": "/H1"
-        },
-        {
-          "node_index": 5,
-          "role": "/H2"
-        }
       ]
     }
   ]
