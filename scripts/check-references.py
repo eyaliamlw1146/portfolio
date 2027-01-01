@@ -22,6 +22,10 @@ SKIP_DIRS = {".git", "scripts", "__pycache__", "node_modules"}
 CODE_EXTS = {".css", ".js", ".json"}
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".mp3", ".pdf"}
 TRACKED_EXTS = CODE_EXTS | ASSET_EXTS
+# Public URLs used outside the website must remain available at these exact paths.
+EXTERNAL_USE_ASSETS = {
+    "Ian-Wood/media/portraits/ian-wood-signature.jpg": "Email signature portrait",
+}
 ROOT_BROWSER_ASSETS = {
     "favicon.ico",
     "favicon.svg",
@@ -342,6 +346,13 @@ def check_repository(repo_root: Path) -> int:
                     queue.append(target)
         elif strict_missing:
             broken_refs.append((source_rel, context, raw_ref, target))
+
+    for target, purpose in EXTERNAL_USE_ASSETS.items():
+        total_refs_checked += 1
+        if target in asset_files:
+            referenced.add(target)
+        else:
+            broken_refs.append(("External use", purpose, target, target))
 
     # 1. Parse all HTML entry points (and dynamic discourse issue pages).
     for html_rel in html_files:
