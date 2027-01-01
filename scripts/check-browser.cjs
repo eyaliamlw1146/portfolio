@@ -49,6 +49,18 @@ function stylesDiffer(a, b) {
   return ['backgroundColor','color','borderTopColor','borderTopWidth','borderBottomColor','borderBottomWidth','outlineStyle','outlineColor','textDecorationLine']
     .some(k => a[k] !== b[k]);
 }
+async function getAccessibleName(cdp, selector) {
+  const { root: doc } = await cdp.send('DOM.getDocument', { depth: 0 });
+  const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: doc.nodeId, selector });
+  if (!nodeId) return null;
+  try {
+    const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false });
+    const node = (nodes || []).find(n => !n.ignored) || nodes?.[0];
+    return node?.name?.value ?? '';
+  } finally {
+    await cdp.send('Accessibility.disable').catch(() => {});
+  }
+}
 
 const server = http.createServer((req, res) => {
   try {
@@ -378,6 +390,9 @@ async function run() {
           if(!track||contrastRatio(compositeOver(track,dockBg),dockBg)<3.0)
             failures.push(label+': .iw-audio-dock slider track contrast below 3.0:1 ('+placeholderInfo.dockTrack.webkit+')');
         }
+        const originalAudioName=await getAccessibleName(cdp,'#original');
+        if((originalAudioName||'').trim().toLowerCase()!=='in my own voice')
+          failures.push(label+': #original audio accessible name is '+JSON.stringify(originalAudioName)+' (expected "In my own voice")');
         await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
         try{
           await page.evaluate(()=>{const b=document.querySelector('.library');if(b)b.click();});
@@ -387,7 +402,7 @@ async function run() {
               if(!el)return null;
               const s=getComputedStyle(el);
               return {backgroundColor:s.backgroundColor,color:s.color,borderTopColor:s.borderTopColor,
-                borderTopWidth:s.borderTopWidth,borderBottomColor:s.borderBottomColor,
+                borderTopWidth:s.borderTopWidth,borderTopStyle:s.borderTopStyle,borderBottomColor:s.borderBottomColor,
                 borderBottomWidth:s.borderBottomWidth,outlineStyle:s.outlineStyle,
                 outlineColor:s.outlineColor,textDecorationLine:s.textDecorationLine};
             };
@@ -401,7 +416,27 @@ async function run() {
             const filtersInactive=snap(document.querySelector('#filters button[aria-pressed="false"]'));
             const dlg=document.getElementById('archive');
             if(dlg&&dlg.open)dlg.close();
-            return {choicesActive,choicesInactive,nodeActive,nodeInactive,nodeDotActive,nodeDotInactive,filtersActive,filtersInactive};
+            const freeze=document.getElementById('freeze');
+            const motion=document.getElementById('motion');
+            const wasStill=document.documentElement.classList.contains('still');
+            let freezePressed=null,freezeUnpressed=null;
+            if(freeze){
+              const initialPressed=freeze.getAttribute('aria-pressed')==='true';
+              const firstSnap=snap(freeze);
+              freeze.click();
+              const secondSnap=snap(freeze);
+              if(initialPressed){
+                freezePressed=firstSnap;
+                freezeUnpressed=secondSnap;
+                if(wasStill&&motion)motion.click();
+                else freeze.click();
+              } else {
+                freezeUnpressed=firstSnap;
+                freezePressed=secondSnap;
+                freeze.click();
+              }
+            }
+            return {choicesActive,choicesInactive,nodeActive,nodeInactive,nodeDotActive,nodeDotInactive,filtersActive,filtersInactive,freezePressed,freezeUnpressed};
           });
           if(!stylesDiffer(fc.choicesActive,fc.choicesInactive))
             failures.push(label+': forced-colors active #choices button matches inactive sibling');
@@ -409,6 +444,12 @@ async function run() {
             failures.push(label+': forced-colors active #constellation .node matches inactive sibling');
           if(!stylesDiffer(fc.filtersActive,fc.filtersInactive))
             failures.push(label+': forced-colors active #filters button matches inactive sibling');
+          if(!fc.freezeUnpressed||!(parseFloat(fc.freezeUnpressed.borderTopWidth)>0)||fc.freezeUnpressed.borderTopStyle==='none')
+            failures.push(label+': forced-colors unpressed #freeze missing visible border '+JSON.stringify(fc.freezeUnpressed));
+          if(!fc.freezePressed||!(parseFloat(fc.freezePressed.borderTopWidth)>0)||fc.freezePressed.borderTopStyle==='none')
+            failures.push(label+': forced-colors pressed #freeze missing visible border '+JSON.stringify(fc.freezePressed));
+          if(!stylesDiffer(fc.freezePressed,fc.freezeUnpressed))
+            failures.push(label+': forced-colors pressed #freeze matches unpressed state');
         } finally {
           await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
         }
@@ -656,6 +697,57 @@ async function run() {
         const track=parseRgba(sliders.webkit);
         if(!track||!bg||contrastRatio(compositeOver(track,bg),bg)<3.0)
           failures.push(label+': .seek track contrast below 3.0:1 ('+sliders.webkit+' on '+sliders.playerBg+')');
+        const broadcastEntries=await page.evaluate(()=>[...document.querySelectorAll('.broadcast-entry')].map(entry=>({
+          key:entry.dataset.key||'',
+          title:(entry.querySelector('h2')?.textContent||'').trim(),
+          audioLabel:(entry.querySelector('audio')?.getAttribute('aria-label')||'').trim(),
+          seekSr:(entry.querySelector('.seek-label .sr-only')?.textContent||'').trim(),
+          seekLabel:(entry.querySelector('.seek')?.getAttribute('aria-label')||'').trim(),
+          playLabel:(entry.querySelector('.play')?.getAttribute('aria-label')||'').trim(),
+        })));
+        if(broadcastEntries.length!==12){
+          failures.push(label+': expected 12 .broadcast-entry items, found '+broadcastEntries.length);
+        } else {
+          const audioNames=new Set(), seekNames=new Set(), playNames=new Set();
+          for(const entry of broadcastEntries){
+            const expectedSeek='Seek within '+entry.title;
+            const expectedPlay='Play '+entry.title;
+            if(!entry.title)failures.push(label+': broadcast entry '+entry.key+' missing <h2> title');
+            if(entry.audioLabel!==entry.title)failures.push(label+': broadcast '+entry.key+' <audio> aria-label mismatch: '+JSON.stringify(entry.audioLabel));
+            if(entry.seekSr!==expectedSeek)failures.push(label+': broadcast '+entry.key+' .seek-label .sr-only mismatch: '+JSON.stringify(entry.seekSr));
+            if(entry.seekLabel!==expectedSeek)failures.push(label+': broadcast '+entry.key+' .seek aria-label mismatch: '+JSON.stringify(entry.seekLabel));
+            if(entry.playLabel!==expectedPlay)failures.push(label+': broadcast '+entry.key+' .play aria-label mismatch: '+JSON.stringify(entry.playLabel));
+            const seekAx=await getAccessibleName(cdp,'.broadcast-entry[data-key="'+entry.key+'"] .seek');
+            const playAx=await getAccessibleName(cdp,'.broadcast-entry[data-key="'+entry.key+'"] .play');
+            if(seekAx!==expectedSeek)failures.push(label+': broadcast '+entry.key+' .seek AX name mismatch: '+JSON.stringify(seekAx));
+            if(playAx!==expectedPlay)failures.push(label+': broadcast '+entry.key+' .play AX name mismatch: '+JSON.stringify(playAx));
+            audioNames.add(entry.audioLabel);
+            seekNames.add(seekAx);
+            playNames.add(playAx);
+          }
+          if(audioNames.size!==12||seekNames.size!==12||playNames.size!==12)
+            failures.push(label+': broadcast accessible names are not unique (audio='+audioNames.size+', seek='+seekNames.size+', play='+playNames.size+')');
+        }
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          const playBorders=await page.evaluate(()=>[...document.querySelectorAll('.transport .play')].map(btn=>{
+            const s=getComputedStyle(btn);
+            return {
+              key:btn.closest('.broadcast-entry')?.dataset.key||'',
+              borderTopWidth:s.borderTopWidth,
+              borderTopStyle:s.borderTopStyle,
+            };
+          }));
+          if(playBorders.length!==12){
+            failures.push(label+': forced-colors expected 12 .transport .play buttons, found '+playBorders.length);
+          } else {
+            const badPlay=playBorders.filter(b=>!(parseFloat(b.borderTopWidth)>0)||b.borderTopStyle==='none');
+            if(badPlay.length)
+              failures.push(label+': forced-colors .transport .play missing visible border: '+JSON.stringify(badPlay[0]));
+          }
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
       }
       // Wave 4 (SC 2.4.7): Focus ring clipping check on transcripts and cards
       const focusClipTargets={

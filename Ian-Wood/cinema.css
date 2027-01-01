@@ -5,7 +5,7 @@
 .pager,#quick,#ideas{display:flex;align-items:center;gap:12px}
 .pager .library{font-size:10px;letter-spacing:.08em;white-space:nowrap}.pager{margin:26px 0 14px}
 #serial,#original-title{font:11px Arial;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
-#freeze{width:40px;height:44px;font-size:15px}
+#freeze{width:40px;height:44px;font-size:15px;border:1px solid transparent}
 #pick{font:italic clamp(18px,1.6vw,28px)/1.25 Georgia;display:block;min-height:3.8em;max-width:95%;text-wrap:balance}
 #pick:after{content:' ↗';color:var(--gold)}
 #orbit{width:min(100%,86svh);aspect-ratio:1;position:relative;justify-self:center;isolation:isolate;contain:layout style;touch-action:pan-y;user-select:none;cursor:grab;border-radius:50%;background:radial-gradient(circle,#110e0b70 44%,#f3ba6612 62%,transparent 69%)}
