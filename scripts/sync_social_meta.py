@@ -1022,11 +1022,107 @@ def validate_sitemap(
     return len(sitemap_urls)
 
 
+class _BroadcastTranscriptParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sources: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "details":
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(attr_map.get("class", "").split())
+        data_src = attr_map.get("data-src", "").strip()
+        if "iw-transcript" in classes and data_src:
+            self.sources.add(data_src)
+
+
+def validate_script_templates_crawl_protection(repo_root: Path, errors: list[str]) -> None:
+    """Verify robots.txt disallows /portfolio/scripts/ and all scripts/**/*.html declare noindex,nofollow."""
+    robots_path = repo_root / "robots.txt"
+    if not robots_path.is_file():
+        errors.append("Missing robots.txt at repository root")
+    else:
+        lines = [line.strip() for line in robots_path.read_text(encoding="utf-8").splitlines()]
+        in_wildcard_group = False
+        has_scripts_disallow = False
+        for line in lines:
+            if not line or line.startswith("#"):
+                continue
+            lower = line.lower()
+            if lower.startswith("user-agent:"):
+                agent = line.split(":", 1)[1].strip()
+                in_wildcard_group = agent == "*"
+            elif in_wildcard_group and lower.startswith("disallow:"):
+                rule = line.split(":", 1)[1].strip()
+                if rule == "/portfolio/scripts/":
+                    has_scripts_disallow = True
+        if not has_scripts_disallow:
+            errors.append("robots.txt: missing 'Disallow: /portfolio/scripts/' under 'User-agent: *'")
+
+    scripts_dir = repo_root / "scripts"
+    if not scripts_dir.is_dir():
+        return
+    for html_path in sorted(scripts_dir.rglob("*.html")):
+        rel = html_path.relative_to(repo_root).as_posix()
+        parser = HeadParser()
+        parser.feed(html_path.read_text(encoding="utf-8"))
+        robots = parser.metas.get("robots", "").lower()
+        tokens = {tok.strip() for tok in re.split(r"[,\s]+", robots) if tok.strip()}
+        if "noindex" not in tokens or "nofollow" not in tokens:
+            errors.append(
+                f"{rel}: build HTML template under scripts/ must declare <meta name='robots' content='noindex,nofollow'>"
+            )
+
+
+def validate_broadcast_transcript_count(repo_root: Path, errors: list[str]) -> None:
+    """Verify unique linked transcript count in Ian-Wood/broadcast.html matches Ian-Wood/broadcast-data.js."""
+    broadcast_html = repo_root / "Ian-Wood" / "broadcast.html"
+    broadcast_data_js = repo_root / "Ian-Wood" / "broadcast-data.js"
+
+    if not broadcast_html.is_file():
+        errors.append("Missing Ian-Wood/broadcast.html")
+        return
+    if not broadcast_data_js.is_file():
+        errors.append("Missing Ian-Wood/broadcast-data.js")
+        return
+
+    parser = _BroadcastTranscriptParser()
+    parser.feed(broadcast_html.read_text(encoding="utf-8"))
+    html_count = len(parser.sources)
+    if html_count <= 0:
+        errors.append("Ian-Wood/broadcast.html: no details.iw-transcript[data-src] entries found")
+        return
+
+    raw_js = broadcast_data_js.read_text(encoding="utf-8").strip()
+    match = re.match(r"^(?:window\.)?broadcastData\s*=\s*(\{.*\})\s*;?\s*$", raw_js, re.DOTALL)
+    if not match:
+        errors.append("Ian-Wood/broadcast-data.js: unable to parse window.broadcastData JSON object")
+        return
+    try:
+        data_obj = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        errors.append(f"Ian-Wood/broadcast-data.js: invalid JSON payload: {exc}")
+        return
+    if not isinstance(data_obj, dict) or not data_obj:
+        errors.append("Ian-Wood/broadcast-data.js: expected non-empty JSON object")
+        return
+
+    data_count = len(data_obj)
+    if html_count != data_count:
+        errors.append(
+            f"Broadcast transcript count mismatch: Ian-Wood/broadcast.html links {html_count} unique transcript(s), "
+            f"but Ian-Wood/broadcast-data.js defines {data_count} key(s)"
+        )
+
+
 def run_sync(repo_root: Path, *, write: bool) -> int:
     errors: list[str] = []
     valid_card_urls = validate_social_assets(repo_root, errors)
     validate_apple_touch_icon(repo_root, errors)
     validate_web_manifest(repo_root, errors)
+    validate_script_templates_crawl_protection(repo_root, errors)
+    validate_broadcast_transcript_count(repo_root, errors)
 
     html_files = discover_html_files(repo_root)
     texts, parsed_map, final_redirects, meta_map, compute_errors = compute_all_pages(

@@ -16,15 +16,103 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import re
+import struct
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from pypdf import PdfReader
 from pypdf.generic import ArrayObject, BooleanObject, DictionaryObject, IndirectObject, NullObject
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
+HTML_LINK_SKIP_DIRS = SKIP_DIRS | {"scripts"}
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+# Expected image metadata for assets embedded in scripts/pdf-templates/*.html.
+# Keyed by path relative to scripts/pdf-templates/.
+ARCHIVAL_TEMPLATE_IMAGES: dict[str, dict[str, object]] = {
+    "assets/dei-emblem.png": {
+        "width": 500,
+        "height": 500,
+        "orientation": "square",
+        "sha256": "28631d191246e524209841eb7357f1ba2b387139e7bbe1bd18033f5a6e8241be",
+    },
+    "assets/dei-sample-invitation.png": {
+        "width": 480,
+        "height": 672,
+        "orientation": "portrait",
+        "sha256": "9eade6763afd93bf2334fda4f20e6d879a27ae143b7270b92fbfd4fc849e490e",
+    },
+    "assets/vesta-fig1.png": {
+        "width": 581,
+        "height": 465,
+        "orientation": "landscape",
+        "sha256": "ccb1f72fe0a2bbcd2fdbd709a9867c07b312ce4b9ad30f020f4e6d3c28a8e191",
+    },
+    "assets/vesta-fig2.png": {
+        "width": 620,
+        "height": 496,
+        "orientation": "landscape",
+        "sha256": "dab9e962903a5797ccc8b0e62896dde9c9fd23d6475cee72f94521c1ba20a375",
+    },
+    "assets/vesta-fig3.png": {
+        "width": 581,
+        "height": 663,
+        "orientation": "portrait",
+        "sha256": "ade881506944f3f3ae4a1f2d3e17c4c1ca5cfab749fd488e9a6407fedc34942c",
+    },
+    "assets/vesta-fig4.png": {
+        "width": 654,
+        "height": 304,
+        "orientation": "landscape",
+        "sha256": "842b63e9c1d8da83540a48e8dd3149df59cccdfefbd934bd63a4af4e3b4964dc",
+    },
+}
+
+# Expected page counts for every archival PDF built by scripts/build-archival-pdfs.py.
+ARCHIVAL_PDF_EXPECTED_PAGES: dict[str, int] = {
+    "Ian-Wood/media/vesta-poster-session.pdf": 3,
+    "media/exploring-the-crust-of-4-vesta.pdf": 4,
+    "media/collections/761dbcd1abf85853/original.pdf": 5,
+    "media/collections/af5c56188eaeb426/original.pdf": 3,
+    "media/collections/b3eff5710a80f62a/original.pdf": 12,
+    "media/collections/446435bda565995d/original.pdf": 2,
+    "media/collections/b427808cf71d7655/original.pdf": 2,
+    "media/collections/e2e80316a5747bc7/original.pdf": 3,
+}
+
+PAGE_COUNT_WORDS: dict[str, int] = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+    "twenty": 20,
+}
+
+PAGE_COUNT_LABEL_RE = re.compile(
+    r"\b(" + "|".join(PAGE_COUNT_WORDS) + r"|\d+)[\s-]+pages?\b",
+    re.IGNORECASE,
+)
 
 BCP47_RE = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
 BAD_TITLE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
@@ -316,6 +404,207 @@ def check_vesta_links(repo_root: Path, pdf_path: Path) -> list[str]:
     return []
 
 
+def _read_png_dimensions(png_path: Path) -> tuple[int, int]:
+    """Read (width, height) from a PNG IHDR chunk using stdlib only."""
+    header = png_path.read_bytes()[:24]
+    if len(header) < 24 or header[:8] != PNG_SIGNATURE or header[12:16] != b"IHDR":
+        raise ValueError(f"{png_path} is not a valid PNG file")
+    width, height = struct.unpack(">II", header[16:24])
+    return width, height
+
+
+def _orientation_for(width: int, height: int) -> str:
+    if width == height:
+        return "square"
+    return "portrait" if height > width else "landscape"
+
+
+class _TemplateImgParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.srcs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "img":
+            for k, v in attrs:
+                if k.lower() == "src" and v:
+                    self.srcs.append(v.strip())
+
+
+class _PdfAnchorParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._in_a = False
+        self._href = ""
+        self._parts: list[str] = []
+        self.links: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "a":
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            href = attr_map.get("href", "").strip()
+            if ".pdf" in href.lower():
+                self._in_a = True
+                self._href = href
+                self._parts = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_a:
+            self._parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "a" and self._in_a:
+            label = " ".join("".join(self._parts).split())
+            self.links.append((self._href, label))
+            self._in_a = False
+            self._href = ""
+            self._parts = []
+
+
+def check_archival_template_images(repo_root: Path) -> list[str]:
+    """Verify every <img> in scripts/pdf-templates/*.html matches expected dimensions, orientation, and SHA-256."""
+    errors: list[str] = []
+    templates_dir = repo_root / "scripts" / "pdf-templates"
+    if not templates_dir.is_dir():
+        return [f"Missing archival templates directory: {templates_dir}"]
+
+    referenced: set[str] = set()
+    for template_path in sorted(templates_dir.glob("*.html")):
+        parser = _TemplateImgParser()
+        parser.feed(template_path.read_text(encoding="utf-8"))
+        for src in parser.srcs:
+            if src.startswith(("http://", "https://", "data:")):
+                continue
+            rel_src = Path(src).as_posix()
+            referenced.add(rel_src)
+            if rel_src not in ARCHIVAL_TEMPLATE_IMAGES:
+                errors.append(
+                    f"{template_path.relative_to(repo_root).as_posix()}: unrecorded template image {rel_src!r}"
+                )
+                continue
+            expected = ARCHIVAL_TEMPLATE_IMAGES[rel_src]
+            img_path = (templates_dir / rel_src).resolve()
+            if not img_path.is_file():
+                errors.append(f"Missing archival template image: {rel_src}")
+                continue
+            try:
+                width, height = _read_png_dimensions(img_path)
+            except Exception as exc:
+                errors.append(f"{rel_src}: failed to inspect PNG dimensions: {exc}")
+                continue
+            orientation = _orientation_for(width, height)
+            digest = hashlib.sha256(img_path.read_bytes()).hexdigest()
+            exp_w = int(expected["width"])
+            exp_h = int(expected["height"])
+            exp_orient = str(expected["orientation"])
+            exp_sha = str(expected["sha256"])
+            if (width, height) != (exp_w, exp_h):
+                errors.append(f"{rel_src}: dimensions {width}x{height} != expected {exp_w}x{exp_h}")
+            if orientation != exp_orient:
+                errors.append(f"{rel_src}: orientation {orientation!r} != expected {exp_orient!r}")
+            if digest != exp_sha:
+                errors.append(f"{rel_src}: SHA-256 {digest} != expected {exp_sha}")
+
+    unreferenced = sorted(set(ARCHIVAL_TEMPLATE_IMAGES) - referenced)
+    for rel_src in unreferenced:
+        errors.append(f"ARCHIVAL_TEMPLATE_IMAGES entry {rel_src!r} is no longer referenced by any template")
+
+    return errors
+
+
+def check_archival_pdf_page_counts(repo_root: Path) -> list[str]:
+    """Verify every archival PDF configured in scripts/build-archival-pdfs.py matches its expected page count."""
+    errors: list[str] = []
+    builder_path = repo_root / "scripts" / "build-archival-pdfs.py"
+    if not builder_path.is_file():
+        return ["Missing scripts/build-archival-pdfs.py"]
+
+    builder_text = builder_path.read_text(encoding="utf-8")
+    configured_outputs = set(re.findall(r'output="([^"]+\.pdf)"', builder_text))
+    expected_outputs = set(ARCHIVAL_PDF_EXPECTED_PAGES)
+
+    for rel in sorted(configured_outputs - expected_outputs):
+        errors.append(f"Archival PDF {rel!r} in scripts/build-archival-pdfs.py is missing from ARCHIVAL_PDF_EXPECTED_PAGES")
+    for rel in sorted(expected_outputs - configured_outputs):
+        errors.append(f"ARCHIVAL_PDF_EXPECTED_PAGES entry {rel!r} is not configured in scripts/build-archival-pdfs.py")
+
+    for rel, expected_pages in sorted(ARCHIVAL_PDF_EXPECTED_PAGES.items()):
+        pdf_path = repo_root / rel
+        if not pdf_path.is_file():
+            errors.append(f"Missing archival PDF: {rel}")
+            continue
+        try:
+            actual_pages = len(PdfReader(str(pdf_path)).pages)
+        except Exception as exc:
+            errors.append(f"{rel}: failed to read page count: {exc}")
+            continue
+        if actual_pages != expected_pages:
+            errors.append(f"{rel}: page count {actual_pages} != expected {expected_pages}")
+
+    return errors
+
+
+def _extract_claimed_page_counts(label: str) -> list[int]:
+    counts: list[int] = []
+    for match in PAGE_COUNT_LABEL_RE.finditer(label):
+        token = match.group(1).lower()
+        if token.isdigit():
+            counts.append(int(token))
+        elif token in PAGE_COUNT_WORDS:
+            counts.append(PAGE_COUNT_WORDS[token])
+    return counts
+
+
+def check_html_pdf_link_page_counts(repo_root: Path) -> list[str]:
+    """Verify local .pdf link labels in portfolio HTML files do not state a conflicting page count."""
+    errors: list[str] = []
+    page_count_cache: dict[Path, int] = {}
+
+    for dirpath, dirnames, filenames in os.walk(repo_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in HTML_LINK_SKIP_DIRS)
+        for filename in sorted(filenames):
+            if not filename.lower().endswith(".html"):
+                continue
+            html_path = Path(dirpath) / filename
+            rel_html = html_path.relative_to(repo_root).as_posix()
+            parser = _PdfAnchorParser()
+            parser.feed(html_path.read_text(encoding="utf-8", errors="replace"))
+            for href, label in parser.links:
+                parsed = urlsplit(href)
+                if parsed.scheme in {"http", "https", "mailto", "tel", "javascript", "data"}:
+                    continue
+                path_part = unquote(parsed.path)
+                if not path_part.lower().endswith(".pdf"):
+                    continue
+                claimed_counts = _extract_claimed_page_counts(label)
+                if not claimed_counts:
+                    continue
+                if path_part.startswith("/portfolio/"):
+                    target = (repo_root / path_part[len("/portfolio/"):]).resolve()
+                elif path_part.startswith("/"):
+                    target = (repo_root / path_part.lstrip("/")).resolve()
+                else:
+                    target = (html_path.parent / path_part).resolve()
+                if not target.is_file():
+                    errors.append(f"{rel_html}: PDF link {href!r} target does not exist")
+                    continue
+                if target not in page_count_cache:
+                    try:
+                        page_count_cache[target] = len(PdfReader(str(target)).pages)
+                    except Exception as exc:
+                        errors.append(f"{rel_html}: failed to read target PDF {href!r}: {exc}")
+                        continue
+                actual_pages = page_count_cache[target]
+                for claimed in claimed_counts:
+                    if claimed != actual_pages:
+                        errors.append(
+                            f"{rel_html}: link {href!r} label {label!r} claims {claimed} page(s), "
+                            f"but {target.relative_to(repo_root).as_posix()} has {actual_pages} page(s)"
+                        )
+
+    return errors
+
+
 def check_repository(repo_root: Path) -> int:
     pdf_files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(repo_root):
@@ -337,20 +626,29 @@ def check_repository(repo_root: Path) -> int:
         if errs:
             failures.append((rel, errs))
 
+    integrity_checks: list[tuple[str, list[str]]] = [
+        ("archival-template-images", check_archival_template_images(repo_root)),
+        ("archival-pdf-page-counts", check_archival_pdf_page_counts(repo_root)),
+        ("html-pdf-link-page-counts", check_html_pdf_link_page_counts(repo_root)),
+    ]
+    for label, errs in integrity_checks:
+        if errs:
+            failures.append((label, errs))
+
     print(f"Audited {len(pdf_files)} PDF file(s) in {repo_root}.")
     print(f"Semantic review flags: {len(semantic_review)} file(s).")
     for path, notes in semantic_review:
         print(f"REVIEW: {path}: {'; '.join(notes)}")
     print("Human review of reading order, meaningful alternatives, heading/table semantics and source fidelity remains required.")
     if failures:
-        print(f"\nFAIL: {len(failures)} PDF file(s) failed accessibility checks:", file=sys.stderr)
+        print(f"\nFAIL: {len(failures)} PDF accessibility/integrity check(s) failed:", file=sys.stderr)
         for rel, errs in failures:
             print(f"  - {rel}:", file=sys.stderr)
             for err in errs:
                 print(f"      * {err}", file=sys.stderr)
         return 1
 
-    print(f"PASS: All {len(pdf_files)} PDF files pass PDF accessibility structure and metadata checks.")
+    print(f"PASS: All {len(pdf_files)} PDF files pass PDF accessibility structure, metadata, and archival integrity checks.")
     return 0
 
 

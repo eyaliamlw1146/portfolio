@@ -8,6 +8,7 @@ Requires Pillow (PIL). Run when updating source portraits or card styling:
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -394,9 +395,37 @@ def build_section_card(
     return save_jpeg_under_budget(canvas, dest)
 
 
+class _BroadcastTranscriptParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sources: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "details":
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(attr_map.get("class", "").split())
+        data_src = attr_map.get("data-src", "").strip()
+        if "iw-transcript" in classes and data_src:
+            self.sources.add(data_src)
+
+
+def count_linked_broadcast_transcripts(repo_root: Path) -> int:
+    broadcast_path = repo_root / "Ian-Wood" / "broadcast.html"
+    if not broadcast_path.is_file():
+        raise FileNotFoundError(f"Missing broadcast page: {broadcast_path}")
+    parser = _BroadcastTranscriptParser()
+    parser.feed(broadcast_path.read_text(encoding="utf-8"))
+    count = len(parser.sources)
+    if count <= 0:
+        raise ValueError(f"No linked details.iw-transcript[data-src] entries found in {broadcast_path}")
+    return count
+
+
 def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
     social_dir = repo_root / "Ian-Wood/media/social"
     results: list[tuple[Path, int]] = []
+    broadcast_transcript_count = count_linked_broadcast_transcripts(repo_root)
 
     portfolio_dest = social_dir / "portfolio-card.jpg"
     results.append((portfolio_dest, build_portfolio_card(repo_root, portfolio_dest)))
@@ -445,7 +474,7 @@ def generate_all_cards(repo_root: Path) -> list[tuple[Path, int]]:
                 title_lines=("Broadcast", "& Media"),
                 subtitle_lines=(
                     "Archbishop’s Hour radio broadcasts",
-                    "& 14 searchable episode transcripts",
+                    f"& {broadcast_transcript_count} searchable episode transcripts",
                 ),
                 detail_line="Ian Alen Wood · Public Communications",
                 footer_url="eyaliamlw1146.github.io/portfolio",
