@@ -4,7 +4,7 @@ const portfolioFacts = [
   "title": "Ian Alen Wood",
   "url": "about.html",
   "terms": "ian wood,background,about you,hello,introduce,who is ian,who are you,what do you do,tell me about yourself,who is ian wood,hi ian,who are you ian,your story,what is your name,who is this,full name,middle name,who am i talking to,introduce yourself,describe yourself,who is ian alen wood,who is ian allen wood,ian allen wood,hi,hello there",
-  "body": "I’m Ian Alen Wood, a nonprofit coordinator, communicator and researcher based in the Minneapolis area. I bring a background in Earth and planetary sciences to community service, education and creative work.",
+  "body": "I’m Ian Alen Wood, a nonprofit coordinator, communicator and researcher. I bring a background in Earth and planetary sciences to community service, education and creative work.",
   "kind": "topic"
  },
  {
@@ -409,10 +409,10 @@ const portfolioFacts = [
  },
  {
   "id": "location",
-  "title": "Minneapolis",
+  "title": "Work location",
   "url": "contact.html",
-  "terms": "based,where are you located,location,where do you live,minneapolis,minnesota,live,city,based in,where are you,located",
-  "body": "I’m based in the Minneapolis area of Minnesota.",
+  "terms": "based,where are you located,location,where do you live,city,based in,where are you,located",
+  "body": "Please contact me directly about location and travel requirements.",
   "kind": "topic"
  },
  {

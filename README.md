@@ -1,6 +1,6 @@
 # Portfolio — Ian Wood
 
-Operations, communications, and technical builder based in Eden Prairie, MN. Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1146.github.io/portfolio/), showcasing website design, brand systems, and media across a unified multi-site ecosystem.
+Operations, communications, and technical builder. Static portfolio site for [eyaliamlw1146.github.io/portfolio](https://eyaliamlw1146.github.io/portfolio/), showcasing website design, brand systems, and media across a unified multi-site ecosystem.
 
 - **Verified Credentials:** B.S., Earth & Planetary Sciences (distributed minor) and Graduate Certificate, Peace & Justice Studies (Economic, Social, and Cultural Rights), University of New Mexico.
 
@@ -19,7 +19,6 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 ## Staging & Exclusions
 - Raw Canva exports, `.pptx` decks, font archives, zip bundles, credit/tax forms, and unassigned staging bundles stay outside Git.
 - IW HomeSource, Inc. Fall 2021 commercial/residential outreach stationery and *Maintenance on a Budget* notes are scrubbed of legacy street addresses and phone numbers.
-- Windows of Hope Services is intentionally omitted from this repository.
 
 ## Maintenance & Verification
 Before publishing updates, run the repository verification suite (also enforced automatically on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):

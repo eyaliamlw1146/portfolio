@@ -33,7 +33,6 @@ WEBSITE_ID = f"{PORTFOLIO_HOME_URL}#website"
 PERSON_NAME = "Ian Alen Wood"
 PERSON_ALTERNATE_NAME = "Ian Wood"
 PERSON_JOB_TITLE = "Nonprofit Operations, Communications & Technology Leader"
-PERSON_HOME_LOCATION = "Minneapolis, Minnesota"
 PERSON_SAME_AS = ["https://www.linkedin.com/in/iamlw/"]
 
 VALID_SOCIAL_CARD_URLS = {
@@ -277,7 +276,6 @@ def build_person_entity(
         "jobTitle": PERSON_JOB_TITLE,
         "url": PORTFOLIO_HOME_URL,
         "sameAs": PERSON_SAME_AS,
-        "homeLocation": {"@type": "Place", "name": PERSON_HOME_LOCATION},
     }
     if description:
         person["description"] = description
@@ -423,12 +421,6 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
             ),
             image=f"{PORTFOLIO_HOME_URL}media/portrait-wide.webp",
             alumni_of="University of New Mexico",
-            address={
-                "@type": "PostalAddress",
-                "addressLocality": "Eden Prairie",
-                "addressRegion": "MN",
-                "addressCountry": "US",
-            },
             knows_about=[
                 "Earth and Planetary Sciences",
                 "Peace and Justice Studies",
@@ -463,7 +455,7 @@ def build_structured_data(rel_path: str, info: PageHeadInfo) -> dict[str, Any]:
         person = build_person_entity(
             description=(
                 "Nonprofit program management, volunteer training, editorial publishing, "
-                "and operations leadership based in the Twin Cities, Minnesota."
+                "and operations leadership."
             ),
             image=f"{PORTFOLIO_HOME_URL}media/portraits/formal.jpg",
             alumni_of="University of New Mexico",
@@ -755,11 +747,8 @@ def validate_page_jsonld(
                 errors.append(f"{rel_path}: Person missing name")
             if not person_node.get("jobTitle"):
                 errors.append(f"{rel_path}: Person missing jobTitle")
-            home_loc = person_node.get("homeLocation")
-            if not isinstance(home_loc, dict) or home_loc.get("name") != PERSON_HOME_LOCATION:
-                errors.append(
-                    f"{rel_path}: Person homeLocation.name != {PERSON_HOME_LOCATION!r}, got {home_loc!r}"
-                )
+            if "homeLocation" in person_node or "address" in person_node:
+                errors.append(f"{rel_path}: remove personal address or home location")
 
     # Validate ImageGallery media and gallery-specific thumbnail
     if primary.get("@type") == "ImageGallery":

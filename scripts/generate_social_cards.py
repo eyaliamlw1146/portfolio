@@ -239,7 +239,7 @@ def build_employers_card(repo_root: Path, dest: Path) -> int:
     draw_tracked_text(
         draw,
         (left_x + 48, 119),
-        "FOR EMPLOYERS  /  TWIN CITIES, MN",
+        "FOR EMPLOYERS",
         eyebrow_font,
         fill=(237, 193, 142, 255),
         tracking=2.4,
