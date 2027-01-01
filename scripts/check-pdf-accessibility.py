@@ -90,17 +90,55 @@ def _boolean_true(value: object) -> bool:
     return value is True
 
 
+def _table_lacks_headers(table_element: DictionaryObject, role_map: DictionaryObject | None) -> bool:
+    """Return True if a /Table contains /TR or /TD descendants without any /TH header cell."""
+    stack = [table_element.get("/K")]
+    visited: set[int] = set()
+    rows = cells = headers = 0
+    while stack:
+        raw = stack.pop()
+        try:
+            element = _deref(raw)
+        except Exception:
+            continue
+        if isinstance(element, (list, ArrayObject)):
+            stack.extend(reversed(element))
+        elif isinstance(element, DictionaryObject):
+            key = id(element)
+            if key in visited:
+                continue
+            visited.add(key)
+            role = str(_deref(element.get("/S", "")))
+            if role and isinstance(role_map, DictionaryObject):
+                role = str(_deref(role_map.get(role, role)))
+            if role == "/Table":
+                # Nested tables are audited independently when encountered by the outer traversal.
+                continue
+            if role == "/TR":
+                rows += 1
+            elif role == "/TD":
+                cells += 1
+            elif role == "/TH":
+                headers += 1
+            if "/K" in element:
+                stack.append(element["/K"])
+    return (rows > 0 or cells > 0) and headers == 0
+
+
 def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[list[str], list[str]]:
     """Check headings, link children, table headers and figure descriptions."""
     errors: list[str] = []
     notes: list[str] = []
     stack = [struct_root.get("/K")]
     visited = set()
-    headings = cells = headers = empty_links = 0
+    headings = cells = headers = empty_links = tables_without_headers = 0
+    heading_levels: list[int] = []
     roles = 0
     figures_without_alternative = 0
     bad_alt_errors: list[str] = []
     role_map = _deref(struct_root.get("/RoleMap"))
+    if not isinstance(role_map, DictionaryObject):
+        role_map = None
     while stack:
         raw = stack.pop()
         try:
@@ -116,17 +154,22 @@ def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[li
                 continue
             visited.add(key)
             role = str(_deref(element.get("/S", "")))
-            if role and isinstance(role_map, DictionaryObject):
+            if role and role_map is not None:
                 role = str(_deref(role_map.get(role, role)))
             if role:
                 roles += 1
             if role == "/Link":
                 kids = _deref(element.get("/K"))
                 # Zero is a valid marked-content identifier.
-                if kids is None or isinstance(kids, list) and not kids:
+                if kids is None or isinstance(kids, NullObject) or (isinstance(kids, (list, ArrayObject)) and not kids):
                     empty_links += 1
-            if re.fullmatch(r"/H[1-6]?", role):
+            heading_match = re.fullmatch(r"/H([1-6])?", role)
+            if heading_match:
                 headings += 1
+                if heading_match.group(1):
+                    heading_levels.append(int(heading_match.group(1)))
+            if role == "/Table" and _table_lacks_headers(element, role_map):
+                tables_without_headers += 1
             if role == "/TD":
                 cells += 1
             if role == "/TH":
@@ -147,10 +190,39 @@ def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[li
             if "/K" in element:
                 stack.append(element["/K"])
     if empty_links:
-        errors.append(f"{empty_links} empty link structure elements")
+        errors.append(
+            f"{empty_links} empty link structure elements "
+            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+        )
     if pages > 1 and not headings:
-        errors.append("Multi-page document has no heading tags")
-    if cells and not headers:
+        errors.append(
+            "Multi-page document has no heading tags "
+            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+        )
+    if heading_levels:
+        if heading_levels[0] > 1:
+            errors.append(
+                f"Heading hierarchy starts at /H{heading_levels[0]} instead of /H1 "
+                "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+            )
+        skipped_transitions = [
+            f"/H{prev}->/H{cur}"
+            for prev, cur in zip(heading_levels, heading_levels[1:])
+            if cur - prev > 1
+        ]
+        if skipped_transitions:
+            sample = ", ".join(skipped_transitions[:3])
+            suffix = f" (+{len(skipped_transitions) - 3} more)" if len(skipped_transitions) > 3 else ""
+            errors.append(
+                f"Skipped heading level(s): {sample}{suffix} "
+                "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+            )
+    if tables_without_headers:
+        errors.append(
+            f"{tables_without_headers} Table tag(s) have rows/cells without any /TH header cell "
+            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+        )
+    elif cells and not headers:
         errors.append("Tagged table cells have no header cells")
     if not roles:
         notes.append("no semantic structure roles detected")
