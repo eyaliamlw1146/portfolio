@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify local asset references and detect unreferenced code, media, audio, and PDF files.
 
-Uses only the Python standard library so it can be run with zero setup:
+Requires defusedxml for safe sitemap parsing.
     python3 scripts/check-references.py
 """
 
@@ -12,7 +12,8 @@ import json
 import os
 import re
 import sys
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 from collections import deque
 from html.parser import HTMLParser
 from pathlib import Path
@@ -370,7 +371,10 @@ def check_repository(repo_root: Path) -> int:
     # 2. Parse sitemap.xml if present.
     sitemap_path = repo_root / "sitemap.xml"
     if sitemap_path.is_file():
-        tree = ET.fromstring(sitemap_path.read_text(encoding="utf-8", errors="replace"))
+        try:
+            tree = ET.parse(sitemap_path, forbid_dtd=True)
+        except (ET.ParseError, DefusedXmlException) as exc:
+            raise SystemExit(f"Invalid sitemap.xml: {exc}") from exc
         for elem in tree.iter():
             if elem.tag.endswith("loc") and elem.text:
                 record_target("sitemap.xml", "<loc>", elem.text.strip(), strict_missing=True)

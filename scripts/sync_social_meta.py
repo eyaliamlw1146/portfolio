@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sync and validate Open Graph, Twitter Card, canonical, and redirect metadata across all HTML pages.
 
-Uses only the Python standard library for --write and --check so CI can run with zero setup:
+Requires defusedxml for safe sitemap parsing.
     python3 scripts/sync_social_meta.py --write
     python3 scripts/sync_social_meta.py --check
 """
@@ -16,7 +16,8 @@ import re
 import struct
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 import zlib
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -965,8 +966,8 @@ def validate_sitemap(
         return 0
 
     try:
-        tree = ET.parse(sitemap_path)
-    except ET.ParseError as exc:
+        tree = ET.parse(sitemap_path, forbid_dtd=True)
+    except (ET.ParseError, DefusedXmlException) as exc:
         errors.append(f"sitemap.xml: XML parse error: {exc}")
         return 0
 

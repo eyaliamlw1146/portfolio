@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sync and validate Schema.org JSON-LD structured data across all canonical sitemap pages.
 
-Uses only the Python 3.12 standard library for --write and --check so CI can run with zero setup:
+Requires defusedxml for safe sitemap parsing.
     python3 scripts/sync_structured_data.py --write
     python3 scripts/sync_structured_data.py --check
 """
@@ -14,7 +14,8 @@ import json
 import os
 import re
 import sys
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
@@ -234,8 +235,8 @@ def sitemap_rel_paths(repo_root: Path, errors: list[str]) -> list[str]:
         errors.append("Missing sitemap.xml at repository root")
         return []
     try:
-        tree = ET.parse(sitemap_path)
-    except ET.ParseError as exc:
+        tree = ET.parse(sitemap_path, forbid_dtd=True)
+    except (ET.ParseError, DefusedXmlException) as exc:
         errors.append(f"sitemap.xml: XML parse error: {exc}")
         return []
 

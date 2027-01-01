@@ -299,6 +299,23 @@ def audit_pdf(pdf_path: Path, review: list[str] | None = None) -> list[str]:
     return errors
 
 
+def check_vesta_links(repo_root: Path, pdf_path: Path) -> list[str]:
+    """Keep the published poster citations in sync with the archival template."""
+    template = repo_root / "scripts/pdf-templates/vesta-poster-session.html"
+    expected = set(re.findall(r'href="(https?://[^"]+)"', template.read_text(encoding="utf-8")))
+    actual = set()
+    for page in PdfReader(str(pdf_path)).pages:
+        for ref in page.get("/Annots", []):
+            action = _deref(ref.get_object().get("/A"))
+            if isinstance(action, DictionaryObject) and "/URI" in action:
+                actual.add(str(action["/URI"]))
+    if not expected or any(not url.startswith("https://") for url in expected | actual):
+        return ["Vesta citations must be present and use HTTPS"]
+    if expected != actual:
+        return ["Vesta citation URLs differ between the template and published PDF"]
+    return []
+
+
 def check_repository(repo_root: Path) -> int:
     pdf_files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(repo_root):
@@ -313,6 +330,8 @@ def check_repository(repo_root: Path) -> int:
         rel = pdf_path.relative_to(repo_root).as_posix()
         notes: list[str] = []
         errs = audit_pdf(pdf_path, notes)
+        if not errs and rel == "Ian-Wood/media/vesta-poster-session.pdf":
+            errs.extend(check_vesta_links(repo_root, pdf_path))
         if notes:
             semantic_review.append((rel, notes))
         if errs:

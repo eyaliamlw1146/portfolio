@@ -31,7 +31,8 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 Before publishing updates, run the repository verification suite (also enforced automatically on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
 
 ```bash
-# Zero-dependency standard-library checks
+# Image and sitemap validation dependencies
+python3 -m pip install pillow defusedxml==0.7.1
 python3 scripts/check-references.py
 python3 scripts/check-html-quality.py
 python3 scripts/check-image-budgets.py
