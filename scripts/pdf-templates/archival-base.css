@@ -89,6 +89,8 @@ h3 {
 
 p {
   margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
 }
 
 ul,
@@ -99,6 +101,8 @@ ol {
 
 li {
   margin: 0 0 4pt 0;
+  orphans: 3;
+  widows: 3;
 }
 
 a {
@@ -138,6 +142,17 @@ table {
   border-collapse: collapse;
   margin: 10pt 0 12pt 0;
   font-size: 9.4pt;
+}
+
+table.compact-table,
+.avoid-break table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 caption {
@@ -264,4 +279,6 @@ footer.doc-footer {
   display: flex;
   justify-content: space-between;
   gap: 12pt;
+  break-before: avoid;
+  page-break-before: avoid;
 }

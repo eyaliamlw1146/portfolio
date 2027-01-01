@@ -1815,25 +1815,25 @@
       "figures": [
         {
           "index": 0,
-          "page": 1,
+          "page": 2,
           "classification": "informative",
           "alt": "Four backscattered electron (BSE) micrographs of equilibrated eucrite clasts (Clast 7, Clast 1B, Clast 1A, and Clast 2) in howardite NWA 6817 labeling low-Ca pyroxene, high-Ca pyroxene, plagioclase, and silica phases with 100-micrometer scale bars"
         },
         {
           "index": 1,
-          "page": 1,
+          "page": 2,
           "classification": "informative",
           "alt": "Backscattered electron (BSE) micrograph of large individual pyroxene fragments in NWA 6817 labeling Mg-rich eucrite pyroxene (PYX 1B) with exsolution lamellae and diogenite orthopyroxene (OPX 1A), with a 100-micrometer scale bar"
         },
         {
           "index": 2,
-          "page": 2,
+          "page": 3,
           "classification": "informative",
           "alt": "Two pyroxene quadrilateral diagrams (A and B, spanning En, Di, Hd, and Fs) plotting eucrite clast pyroxenes (red), diogenite orthopyroxenes (green), and adjacent large pyroxenes (blue) in NWA 6817, with 1100 and 800 degrees Celsius solvi in panel B"
         },
         {
           "index": 3,
-          "page": 2,
+          "page": 4,
           "classification": "informative",
           "alt": "Scatter plot of Ti wt.% versus Al wt.% for orthopyroxenes from NWA 6817 (green circles) compared with main-group diogenites (open circles), Ibbenburen (squares), LEW 88679 (yellow circles), and Roda (triangles)"
         }
