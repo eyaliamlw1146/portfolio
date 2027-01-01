@@ -448,9 +448,19 @@ async function run() {
           if(!track||contrastRatio(compositeOver(track,dockBg),dockBg)<3.0)
             failures.push(label+': .iw-audio-dock slider track contrast below 3.0:1 ('+placeholderInfo.dockTrack.webkit+')');
         }
-        const originalAudioName=await getAccessibleName(cdp,'#original');
-        if((originalAudioName||'').trim().toLowerCase()!=='in my own voice')
-          failures.push(label+': #original audio accessible name is '+JSON.stringify(originalAudioName)+' (expected "In my own voice")');
+        const originalLabelText=await page.evaluate(()=>{
+          const a=document.getElementById('original');
+          const ids=(a?.getAttribute('aria-labelledby')||'').trim().split(/\s+/).filter(Boolean);
+          return ids.map(id=>document.getElementById(id)?.textContent||'').join(' ').trim();
+        });
+        if(originalLabelText.toLowerCase()!=='in my own voice')
+          failures.push(label+': #original audio aria-labelledby text is '+JSON.stringify(originalLabelText)+' (expected "In my own voice")');
+        const bioPlayName=await getAccessibleName(cdp,'#meet .iw-bio-player .iw-bio-play');
+        if((bioPlayName||'').trim().toLowerCase()!=='play in my own voice')
+          failures.push(label+': #meet .iw-bio-play accessible name is '+JSON.stringify(bioPlayName)+' (expected "Play In my own voice")');
+        const bioRangeName=await getAccessibleName(cdp,'#meet .iw-bio-player .iw-bio-range');
+        if((bioRangeName||'').trim().toLowerCase()!=='seek within in my own voice')
+          failures.push(label+': #meet .iw-bio-range accessible name is '+JSON.stringify(bioRangeName)+' (expected "Seek within In my own voice")');
         await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
         try{
           await page.evaluate(()=>{const b=document.querySelector('.library');if(b)b.click();});
@@ -1047,6 +1057,97 @@ async function run() {
           }
         }
         if(file==='Ian-Wood/classic.html'){
+          // Wave 5: Classic hero opt-in welcome audio and unified header pill controls
+          const classicHeader=await page.evaluate(()=>{
+            const status=document.getElementById('welcome-sound-status');
+            const toggle=document.getElementById('welcome-sound-toggle');
+            const labelEl=document.getElementById('welcome-sound-label');
+            const motion=document.querySelector('header.header .iw-motion-control');
+            if(!status||!toggle||!labelEl||!motion)return {missing:true};
+            const sr=status.getBoundingClientRect();
+            const ts=getComputedStyle(toggle);
+            const ms=getComputedStyle(motion);
+            const tr=toggle.getBoundingClientRect();
+            const mr=motion.getBoundingClientRect();
+            return {
+              statusText:(status.textContent||'').trim(),
+              statusShowPrompt:status.classList.contains('show-prompt'),
+              statusWidth:sr.width,
+              statusHeight:sr.height,
+              togglePressed:toggle.getAttribute('aria-pressed'),
+              toggleLabel:(labelEl.textContent||'').trim(),
+              toggleNeedsPlay:toggle.classList.contains('needs-play'),
+              toggleStyle:{radius:ts.borderRadius,fontSize:ts.fontSize,fontWeight:ts.fontWeight,textTransform:ts.textTransform,color:ts.color,bg:ts.backgroundColor,padL:parseFloat(ts.paddingLeft)||0,padR:parseFloat(ts.paddingRight)||0,height:tr.height},
+              motionStyle:{radius:ms.borderRadius,fontSize:ms.fontSize,fontWeight:ms.fontWeight,textTransform:ms.textTransform,color:ms.color,bg:ms.backgroundColor,padL:parseFloat(ms.paddingLeft)||0,padR:parseFloat(ms.paddingRight)||0,height:mr.height},
+            };
+          });
+          if(classicHeader.missing){
+            failures.push(label+': missing classic header audio/motion controls');
+          } else {
+            if(classicHeader.statusText!==''||classicHeader.statusShowPrompt||classicHeader.statusWidth>2||classicHeader.statusHeight>2)
+              failures.push(label+': #welcome-sound-status must be hidden on load '+JSON.stringify(classicHeader));
+            if(classicHeader.togglePressed!=='false'||classicHeader.toggleLabel!=='Play welcome'||classicHeader.toggleNeedsPlay)
+              failures.push(label+': #welcome-sound-toggle not in ready opt-in state '+JSON.stringify(classicHeader));
+            const ts=classicHeader.toggleStyle,ms=classicHeader.motionStyle;
+            if(ts.radius!=='22px'||ms.radius!=='22px'||ts.fontSize!==ms.fontSize||ts.fontWeight!=='700'||ms.fontWeight!=='700'||ts.textTransform!=='uppercase'||ms.textTransform!=='uppercase')
+              failures.push(label+': header pill style mismatch '+JSON.stringify({toggle:ts,motion:ms}));
+            const minTarget=width>700?44:40;
+            if(ts.height<minTarget||ms.height<minTarget)
+              failures.push(label+': header pill height below '+minTarget+'px ('+Math.round(ts.height)+'px / '+Math.round(ms.height)+'px)');
+            if(ts.padL<10||ts.padR<10||ms.padL<10||ms.padR<10)
+              failures.push(label+': header pill horizontal padding below 10px '+JSON.stringify({toggle:[ts.padL,ts.padR],motion:[ms.padL,ms.padR]}));
+            for(const [name,st] of [['#welcome-sound-toggle',ts],['.iw-motion-control',ms]]){
+              const fg=parseRgba(st.color),bg=parseRgba(st.bg);
+              if(!fg||!bg){failures.push(label+': unparseable color on '+name);}
+              else{
+                const effBg=compositeOver(bg,[16,14,12,1]);
+                const ratio=contrastRatio(compositeOver(fg,effBg),effBg);
+                if(ratio<4.5)failures.push(label+': '+name+' text contrast '+ratio.toFixed(2)+':1 < 4.5:1');
+              }
+            }
+          }
+          // Verify clicking #welcome-sound-toggle toggles state properly and cleans up
+          await page.click('#welcome-sound-toggle');
+          await new Promise(resolve=>setTimeout(resolve,150));
+          const afterPlay=await page.evaluate(()=>{
+            const btn=document.getElementById('welcome-sound-toggle');
+            const labelEl=document.getElementById('welcome-sound-label');
+            const audio=document.getElementById('landing-welcome');
+            const dock=document.querySelector('.iw-audio-dock');
+            return {
+              pressed:btn?.getAttribute('aria-pressed'),
+              label:(labelEl?.textContent||'').trim(),
+              paused:Boolean(audio?.paused),
+              dockHidden:Boolean(dock?.hidden),
+            };
+          });
+          if(afterPlay.pressed!=='true'||afterPlay.label!=='Pause welcome'||afterPlay.paused||afterPlay.dockHidden)
+            failures.push(label+': #welcome-sound-toggle did not start welcome audio on click '+JSON.stringify(afterPlay));
+          await page.click('#welcome-sound-toggle');
+          await settleFrames(page);
+          const afterPause=await page.evaluate(()=>{
+            const btn=document.getElementById('welcome-sound-toggle');
+            const audio=document.getElementById('landing-welcome');
+            return {pressed:btn?.getAttribute('aria-pressed'),paused:Boolean(audio?.paused)};
+          });
+          if(afterPause.pressed!=='false'||!afterPause.paused)
+            failures.push(label+': #welcome-sound-toggle did not pause welcome audio on second click '+JSON.stringify(afterPause));
+          await page.evaluate(()=>{
+            if(typeof window.resetWelcome==='function')window.resetWelcome();
+            const dock=document.querySelector('.iw-audio-dock');
+            if(dock)dock.hidden=true;
+            if(window.iwA11y?.syncChromeClearance)window.iwA11y.syncChromeClearance();
+          });
+          // Verify #world #switches relocation of .iw-motion-control
+          await page.click('#explore');
+          await settleFrames(page);
+          const inWorld=await page.evaluate(()=>Boolean(document.querySelector('#world:not([hidden]) #switches .iw-motion-control')));
+          if(!inWorld)failures.push(label+': .iw-motion-control did not relocate into #world #switches');
+          await page.click('#world-close');
+          await settleFrames(page);
+          const backInHeader=await page.evaluate(()=>Boolean(document.querySelector('header.header .iw-motion-control')));
+          if(!backInHeader)failures.push(label+': .iw-motion-control did not return to header.header after closing #world');
+
           await page.evaluate(()=>{
             const firstMeet=document.querySelector('#meet-ian a');
             if(firstMeet){firstMeet.scrollIntoView({block:'center'});firstMeet.focus();}
@@ -1071,6 +1172,95 @@ async function run() {
             if(hit){obscuredByHeader=hit;break;}
           }
           if(obscuredByHeader)failures.push(label+': Shift+Tab control completely obscured by fixed header: '+obscuredByHeader);
+        }
+      }
+      // Wave 5: Shared warm-gold Meet Ian biography audio player
+      if(file==='Ian-Wood/index.html'||file==='Ian-Wood/conversation.html'){
+        const expectedTitle=file==='Ian-Wood/index.html'?'In my own voice':'My original recording';
+        const audioSel=file==='Ian-Wood/index.html'?'#original':'#ian-speech';
+        const bioInfo=await page.evaluate(sel=>{
+          const resolveTrackColor=(container,selectorNeedle)=>{
+            let raw=null;
+            for(const sheet of [...document.styleSheets]){
+              let rules;
+              try{rules=[...sheet.cssRules];}catch{continue;}
+              for(const rule of rules){
+                if(rule.type===CSSRule.STYLE_RULE&&rule.selectorText&&rule.selectorText.includes(selectorNeedle)){
+                  const val=rule.style.backgroundColor||rule.style.background;
+                  if(val)raw=val;
+                }
+              }
+            }
+            if(!raw)return null;
+            const probe=document.createElement('span');
+            probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none';
+            probe.style.backgroundColor=raw;
+            container.appendChild(probe);
+            const resolved=getComputedStyle(probe).backgroundColor;
+            probe.remove();
+            return resolved;
+          };
+          const audio=document.querySelector(sel);
+          const wrap=audio?.closest('.iw-bio-player');
+          if(!audio||!wrap)return {missing:true};
+          const play=wrap.querySelector('.iw-bio-play');
+          const range=wrap.querySelector('.iw-bio-range');
+          const time=wrap.querySelector('.iw-bio-time');
+          const pr=play?.getBoundingClientRect();
+          const tr=time?.getBoundingClientRect();
+          return {
+            audioHidden:Boolean(audio.hidden),
+            preload:audio.getAttribute('preload'),
+            readyState:audio.readyState,
+            timeText:(time?.textContent||'').trim(),
+            timeVisible:Boolean(tr&&tr.width>0&&tr.height>0),
+            playW:pr?.width||0,
+            playH:pr?.height||0,
+            rangeValueText:range?.getAttribute('aria-valuetext')||'',
+            playerBg:getComputedStyle(wrap).backgroundColor,
+            trackColor:resolveTrackColor(wrap,'.iw-bio-range::-webkit-slider-runnable-track'),
+          };
+        },audioSel);
+        if(bioInfo.missing){
+          failures.push(label+': missing .iw-bio-player wrapper for '+audioSel);
+        } else {
+          if(!bioInfo.audioHidden)failures.push(label+': native '+audioSel+' not hidden by bio-audio.js');
+          if(bioInfo.preload!=='none'||bioInfo.readyState!==0)
+            failures.push(label+': '+audioSel+' preload/readyState violated '+JSON.stringify({preload:bioInfo.preload,readyState:bioInfo.readyState}));
+          if(!bioInfo.timeVisible||!bioInfo.timeText.includes('3:04'))
+            failures.push(label+': .iw-bio-time missing 3:04 duration '+JSON.stringify(bioInfo));
+          if(!bioInfo.rangeValueText.includes('3:04'))
+            failures.push(label+': .iw-bio-range aria-valuetext missing 3:04 '+JSON.stringify(bioInfo.rangeValueText));
+          if(bioInfo.playW<44||bioInfo.playH<44)
+            failures.push(label+': .iw-bio-play below 44x44px ('+Math.round(bioInfo.playW)+'x'+Math.round(bioInfo.playH)+')');
+          const bg=parseRgba(bioInfo.playerBg),track=parseRgba(bioInfo.trackColor);
+          if(!bg||!track||contrastRatio(compositeOver(track,bg),bg)<3.0)
+            failures.push(label+': .iw-bio-range track contrast below 3.0:1 ('+bioInfo.trackColor+' on '+bioInfo.playerBg+')');
+          const playAx=await getAccessibleName(cdp,'.iw-bio-player .iw-bio-play');
+          const rangeAx=await getAccessibleName(cdp,'.iw-bio-player .iw-bio-range');
+          if((playAx||'').trim()!=='Play '+expectedTitle)
+            failures.push(label+': .iw-bio-play AX name '+JSON.stringify(playAx)+' !== '+JSON.stringify('Play '+expectedTitle));
+          if((rangeAx||'').trim()!=='Seek within '+expectedTitle)
+            failures.push(label+': .iw-bio-range AX name '+JSON.stringify(rangeAx)+' !== '+JSON.stringify('Seek within '+expectedTitle));
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+          try{
+            const fcBio=await page.evaluate(()=>{
+              const wrap=document.querySelector('.iw-bio-player');
+              const play=document.querySelector('.iw-bio-player .iw-bio-play');
+              const ws=wrap?getComputedStyle(wrap):null;
+              const ps=play?getComputedStyle(play):null;
+              return {
+                wrapW:ws?.borderTopWidth||'',wrapS:ws?.borderTopStyle||'',
+                playW:ps?.borderTopWidth||'',playS:ps?.borderTopStyle||'',
+              };
+            });
+            if(!(parseFloat(fcBio.wrapW)>0)||fcBio.wrapS==='none')
+              failures.push(label+': forced-colors .iw-bio-player missing visible border');
+            if(!(parseFloat(fcBio.playW)>0)||fcBio.playS==='none')
+              failures.push(label+': forced-colors .iw-bio-play missing visible border');
+          } finally {
+            await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+          }
         }
       }
       // Wave 4 (SC 2.1.1): Scrollable transcript keyboard access
