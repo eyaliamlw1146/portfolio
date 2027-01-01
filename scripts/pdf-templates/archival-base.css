@@ -1,0 +1,267 @@
+@page {
+  size: letter portrait;
+  margin: 0.6in 0.68in 0.65in 0.68in;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #1c2b36;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: 10pt;
+  line-height: 1.42;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+header.doc-header {
+  padding-bottom: 11pt;
+  margin-bottom: 16pt;
+  border-bottom: 1pt solid #9fb3b5;
+}
+
+.accent-bar {
+  width: 32pt;
+  height: 4pt;
+  background: #035c59;
+  margin-bottom: 10pt;
+}
+
+.doc-kicker {
+  margin: 0 0 4pt 0;
+  font-size: 8.8pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #035c59;
+}
+
+h1 {
+  margin: 0 0 6pt 0;
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f2e47;
+  letter-spacing: -0.01em;
+}
+
+.doc-subtitle {
+  margin: 0 0 4pt 0;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #365061;
+}
+
+.doc-meta {
+  margin: 6pt 0 0 0;
+  font-size: 9pt;
+  color: #365061;
+}
+
+h2 {
+  margin: 16pt 0 8pt 0;
+  padding-bottom: 3pt;
+  border-bottom: 0.5pt solid #c8d6d8;
+  font-size: 12.5pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #035c59;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h3 {
+  margin: 11pt 0 4pt 0;
+  font-size: 10.6pt;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #0f2e47;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+}
+
+ul,
+ol {
+  margin: 0 0 9pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin: 0 0 4pt 0;
+}
+
+a {
+  color: #035c59;
+  text-decoration: underline;
+}
+
+section {
+  margin: 0 0 14pt 0;
+}
+
+.page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+.avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout {
+  background: #f4f8f8;
+  border-left: 3pt solid #035c59;
+  padding: 9pt 11pt;
+  margin: 10pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 12pt 0;
+  font-size: 9.4pt;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 9.8pt;
+  color: #0f2e47;
+  margin-bottom: 5pt;
+}
+
+thead th {
+  background: #0f2e47;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 6pt 7pt;
+  border: 0.6pt solid #0f2e47;
+}
+
+tbody td {
+  padding: 5.5pt 7pt;
+  border: 0.6pt solid #b8c7cc;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f7fafb;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.total-row td {
+  font-weight: 700;
+  background: #e8f0f2 !important;
+  border-top: 1.2pt solid #0f2e47;
+}
+
+figure,
+.figure-box {
+  margin: 10pt 0 12pt 0;
+  padding: 8pt;
+  border: 0.6pt solid #d2dde0;
+  background: #fafcfc;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img,
+.figure-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 6pt auto;
+}
+
+figcaption,
+.figcaption {
+  margin: 0;
+  font-size: 8.8pt;
+  line-height: 1.35;
+  color: #2e4252;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14pt;
+  align-items: start;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10pt;
+  align-items: start;
+}
+
+.card {
+  border: 0.6pt solid #c8d6d8;
+  border-radius: 2pt;
+  padding: 9pt 10pt;
+  margin-bottom: 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.meta-line {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: #365061;
+  margin: 0 0 3pt 0;
+}
+
+.form-line {
+  display: inline-block;
+  border-bottom: 0.75pt solid #365061;
+  min-width: 120pt;
+  height: 10pt;
+}
+
+.form-line-short {
+  min-width: 48pt;
+}
+
+.form-line-wide {
+  min-width: 240pt;
+}
+
+footer.doc-footer {
+  margin-top: 16pt;
+  padding-top: 8pt;
+  border-top: 0.75pt solid #9fb3b5;
+  font-size: 8.5pt;
+  color: #365061;
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+}

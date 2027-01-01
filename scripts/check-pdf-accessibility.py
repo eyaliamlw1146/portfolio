@@ -192,18 +192,18 @@ def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[li
     if empty_links:
         errors.append(
             f"{empty_links} empty link structure elements "
-            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+            "(rebuild via scripts/build-archival-pdfs.py or run scripts/remediate-pdf-structure.py)"
         )
     if pages > 1 and not headings:
         errors.append(
             "Multi-page document has no heading tags "
-            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+            "(rebuild via scripts/build-archival-pdfs.py or run scripts/remediate-pdf-structure.py)"
         )
     if heading_levels:
         if heading_levels[0] > 1:
             errors.append(
                 f"Heading hierarchy starts at /H{heading_levels[0]} instead of /H1 "
-                "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+                "(rebuild via scripts/build-archival-pdfs.py or run scripts/remediate-pdf-structure.py)"
             )
         skipped_transitions = [
             f"/H{prev}->/H{cur}"
@@ -215,12 +215,12 @@ def _audit_structure_tree(struct_root: DictionaryObject, pages: int) -> tuple[li
             suffix = f" (+{len(skipped_transitions) - 3} more)" if len(skipped_transitions) > 3 else ""
             errors.append(
                 f"Skipped heading level(s): {sample}{suffix} "
-                "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+                "(rebuild via scripts/build-archival-pdfs.py or run scripts/remediate-pdf-structure.py)"
             )
     if tables_without_headers:
         errors.append(
             f"{tables_without_headers} Table tag(s) have rows/cells without any /TH header cell "
-            "(update scripts/pdf-structure-manifest.json and run scripts/remediate-pdf-structure.py)"
+            "(rebuild via scripts/build-archival-pdfs.py or run scripts/remediate-pdf-structure.py)"
         )
     elif cells and not headers:
         errors.append("Tagged table cells have no header cells")
