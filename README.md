@@ -16,14 +16,8 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 - *Savories & Sweets* anthology (ISBN 978-164316218-8), *D+E+I DISCOURSE*, and *André Bessette Chronicle*.
 - *Archbishop's Hour* (Catholic Radio, including 2017-12-11, 2018-02-06, and 2018-03-06 archive recordings) and *Good Day New Mexico* (KRQE) appearances.
 
-## Quantified Site Value Over Time
-*Pending verified baseline metrics — add audited traffic, conversion, or valuation snapshots per property before publishing final figures:*
-- IW HomeSource: baseline pending
-- IW Home Community: baseline pending
-- Dominican Ecclesial Institute (~10 unified sites): baseline pending
-
 ## Staging & Exclusions
-- Raw Canva exports, `.pptx` decks, font archives, zip bundles, credit/tax forms, and unassigned staging files stay outside Git under `C:\Users\Ian W\Staging\`.
+- Raw Canva exports, `.pptx` decks, font archives, zip bundles, credit/tax forms, and unassigned staging bundles stay outside Git.
 - IW HomeSource, Inc. Fall 2021 commercial/residential outreach stationery and *Maintenance on a Budget* notes are scrubbed of legacy street addresses and phone numbers.
 - Windows of Hope Services is intentionally omitted from this repository.
 
@@ -31,21 +25,28 @@ Operations, communications, and technical builder based in Eden Prairie, MN. Sta
 Before publishing updates, run the repository verification suite (also enforced automatically on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
 
 ```bash
-# Image and sitemap validation dependencies
-python3 -m pip install pillow defusedxml==0.7.1
-python3 scripts/check-references.py
+# Zero-dependency standard-library Python checks
 python3 scripts/check-html-quality.py
+python3 scripts/check-css-hygiene.py
 python3 scripts/check-image-budgets.py
+python3 -m py_compile scripts/*.py
+
+# Sitemap and metadata validation checks (requires defusedxml==0.7.1)
+python3 -m pip install defusedxml==0.7.1
+python3 scripts/check-references.py
 python3 scripts/sync_social_meta.py --check
 python3 scripts/sync_structured_data.py --check
+
+# Curated gallery validation check (requires pillow and defusedxml==0.7.1)
+python3 -m pip install pillow defusedxml==0.7.1
 python3 scripts/build-galleries.py --check
-python3 -m py_compile scripts/*.py
 
 # JavaScript syntax check across all .js and .cjs files
 find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.js' -o -name '*.cjs' \) -type f -print0 | xargs -0 -n1 node --check
 
-# Recruiter Q&A routing and guardrails check
+# Recruiter Q&A routing, guardrails, and analytics checks
 node scripts/check-qa-recruiter.cjs
+node scripts/check-analytics.cjs
 
 # PDF accessibility structure and metadata audit (requires pypdf)
 python3 scripts/check-pdf-accessibility.py
