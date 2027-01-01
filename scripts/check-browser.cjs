@@ -49,6 +49,9 @@ function stylesDiffer(a, b) {
   return ['backgroundColor','color','borderTopColor','borderTopWidth','borderBottomColor','borderBottomWidth','outlineStyle','outlineColor','textDecorationLine']
     .some(k => a[k] !== b[k]);
 }
+async function settleFrames(page) {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
 async function getAccessibleName(cdp, selector) {
   const { root: doc } = await cdp.send('DOM.getDocument', { depth: 0 });
   const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: doc.nodeId, selector });
@@ -155,11 +158,21 @@ async function run() {
       ['Ian-Wood/community.html',1280,800],
       ['Ian-Wood/community.html',390,844],
       ['Ian-Wood/community.html',320,640],
+      ['Ian-Wood/about.html',1440,900],
+      ['Ian-Wood/about.html',768,1024],
+      ['Ian-Wood/about.html',390,844],
+      ['Ian-Wood/about.html',320,640],
       ['Ian-Wood/design.html',1440,900],
       ['Ian-Wood/design.html',1280,800],
+      ['Ian-Wood/design.html',768,1024],
       ['Ian-Wood/design.html',390,844],
       ['Ian-Wood/design.html',320,640],
+      ['Ian-Wood/research.html',1440,900],
+      ['Ian-Wood/research.html',768,1024],
+      ['Ian-Wood/research.html',390,844],
+      ['Ian-Wood/research.html',320,640],
       ['Ian-Wood/editorial.html',390,844],
+      ['Ian-Wood/cookies.html',1440,900],
       ['Ian-Wood/cookies.html',390,844],
       ['Ian-Wood/technology.html',1280,800],
       ['Ian-Wood/technology.html',390,844],
@@ -215,6 +228,42 @@ async function run() {
         failures.push(label+': initial local transfer '+result.bytes+' exceeds 950 KB');
       if(file.includes('greeting-cards')&&width===1440&&result.bytes>950000)
         failures.push(label+': initial local transfer '+result.bytes+' exceeds 950 KB');
+      // Wave 5: Display heading typography — hyphens: none and zero mid-word line breaks
+      const headingCheck=await page.evaluate(checkBreaks=>{
+        const badHyphens=[];
+        const midWordBreaks=[];
+        for(const el of [...document.querySelectorAll('h1, h2, h3')]){
+          const r=el.getBoundingClientRect();
+          const s=getComputedStyle(el);
+          if(r.width<=0||r.height<=0||s.visibility==='hidden'||s.display==='none')continue;
+          const text=(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
+          if(s.hyphens!=='none')badHyphens.push({tag:el.tagName,hyphens:s.hyphens,text});
+          if(!checkBreaks)continue;
+          const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+          let node;
+          while((node=walker.nextNode())){
+            const str=node.nodeValue||'';
+            const re=/[A-Za-z0-9]{2,}/g;
+            let m;
+            while((m=re.exec(str))){
+              const range=document.createRange();
+              range.setStart(node,m.index);
+              range.setEnd(node,m.index+m[0].length);
+              const rects=[...range.getClientRects()].filter(cr=>cr.width>0.5&&cr.height>0.5);
+              const lineTops=[];
+              for(const cr of rects){
+                if(!lineTops.some(t=>Math.abs(t-cr.top)<=2))lineTops.push(cr.top);
+              }
+              if(lineTops.length>1)midWordBreaks.push({tag:el.tagName,word:m[0],lines:lineTops.length,text});
+            }
+          }
+        }
+        return {badHyphens,midWordBreaks};
+      },(file==='Ian-Wood/about.html'||file==='Ian-Wood/design.html'||file==='Ian-Wood/research.html')&&width>=390);
+      if(headingCheck.badHyphens.length)
+        failures.push(label+': visible heading computed hyphens !== none '+JSON.stringify(headingCheck.badHyphens[0]));
+      if(headingCheck.midWordBreaks.length)
+        failures.push(label+': visible heading mid-word line break '+JSON.stringify(headingCheck.midWordBreaks[0]));
       if(file==='404.html'){
         const check404Layout=async modeLabel=>{
           const info=await page.evaluate(()=>{
@@ -650,6 +699,70 @@ async function run() {
           await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
         }
       }
+      if(file==='Ian-Wood/cookies.html'){
+        const snapPrefs=()=>page.evaluate(()=>{
+          const snap=el=>{
+            if(!el)return null;
+            const s=getComputedStyle(el);
+            const r=el.getBoundingClientRect();
+            return {
+              choice:el.dataset.choice||'',
+              pressed:el.getAttribute('aria-pressed'),
+              backgroundColor:s.backgroundColor,color:s.color,
+              borderTopColor:s.borderTopColor,borderTopWidth:s.borderTopWidth,
+              borderBottomColor:s.borderBottomColor,borderBottomWidth:s.borderBottomWidth,
+              outlineStyle:s.outlineStyle,outlineColor:s.outlineColor,
+              textDecorationLine:s.textDecorationLine,
+              height:r.height
+            };
+          };
+          const btns=[...document.querySelectorAll('#iw-preferences button[data-choice]')].map(snap);
+          const status=(document.querySelector('#iw-preferences [role="status"]')?.textContent||'').trim();
+          return {btns,status};
+        });
+        const initPrefs=await snapPrefs();
+        const activeInit=initPrefs.btns.find(b=>b.pressed==='true');
+        const inactiveInit=initPrefs.btns.find(b=>b.pressed==='false');
+        if(initPrefs.btns.length!==4||!activeInit||!inactiveInit){
+          failures.push(label+': expected 4 #iw-preferences buttons with 1 active and 3 inactive');
+        } else {
+          if(!stylesDiffer(activeInit,inactiveInit))
+            failures.push(label+': active #iw-preferences button matches inactive sibling');
+          for(const b of initPrefs.btns){
+            if(b.height<44)
+              failures.push(label+': #iw-preferences button[data-choice="'+b.choice+'"] height '+Math.round(b.height)+'px < 44px');
+            const bg=parseRgba(b.backgroundColor),fg=parseRgba(b.color);
+            if(!bg||!fg){
+              failures.push(label+': unparseable color on #iw-preferences button '+b.choice);
+            } else {
+              const effBg=compositeOver(bg,[36,30,24,1]);
+              const ratio=contrastRatio(compositeOver(fg,effBg),effBg);
+              if(ratio<4.5)
+                failures.push(label+': #iw-preferences button '+b.choice+' contrast '+ratio.toFixed(2)+':1 (< 4.5:1)');
+            }
+          }
+          await page.click('#iw-preferences button[data-choice="on"]');
+          const afterClick=await snapPrefs();
+          const activeAfter=afterClick.btns.find(b=>b.choice==='on'&&b.pressed==='true');
+          const inactiveAfter=afterClick.btns.find(b=>b.choice==='default'&&b.pressed==='false');
+          if(!activeAfter||!inactiveAfter||!stylesDiffer(activeAfter,inactiveAfter))
+            failures.push(label+': clicking #iw-preferences[data-choice="on"] did not transfer active styles');
+          if(!afterClick.status||afterClick.status===initPrefs.status)
+            failures.push(label+': clicking #iw-preferences[data-choice="on"] did not update status text');
+          await page.click('#iw-preferences button[data-choice="default"]');
+          await page.evaluate(()=>{try{localStorage.removeItem('iw-analytics-choice');}catch{}});
+        }
+        await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+        try{
+          const fcPrefs=await snapPrefs();
+          const fcActive=fcPrefs.btns.find(b=>b.pressed==='true');
+          const fcInactive=fcPrefs.btns.find(b=>b.pressed==='false');
+          if(!stylesDiffer(fcActive,fcInactive))
+            failures.push(label+': forced-colors active #iw-preferences button matches inactive sibling');
+        } finally {
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+        }
+      }
       if(file==='Ian-Wood/contact.html'){
         const controls=await page.evaluate(()=>{
           return ['#sender-name','#sender-email','#sender-org','#sender-purpose','#sender-message'].map(sel=>{
@@ -668,6 +781,79 @@ async function run() {
           const rFill=contrastRatio(compositeOver(border,fill),fill);
           if(rPanel<3.0||rFill<3.0)
             failures.push(label+': '+c.sel+' border contrast '+rPanel.toFixed(2)+':1 (panel) / '+rFill.toFixed(2)+':1 (fill) < 3.0:1');
+        }
+        // Wave 5: Inline copy-email feedback and compact top-aligned "Get in touch" panel
+        const panelGap=await page.evaluate(()=>{
+          const panel=document.querySelector('.launch-grid .panel');
+          if(!panel)return null;
+          const pr=panel.getBoundingClientRect();
+          const padBottom=parseFloat(getComputedStyle(panel).paddingBottom)||0;
+          const visibleChildren=[...panel.children].filter(el=>el.getBoundingClientRect().height>0);
+          const lastBottom=visibleChildren.length?visibleChildren[visibleChildren.length-1].getBoundingClientRect().bottom:pr.top;
+          return Math.max(0,(pr.bottom-padBottom)-lastBottom);
+        });
+        if(width===1440&&(panelGap===null||panelGap>=60))
+          failures.push(label+': "Get in touch" panel trailing blank space '+Math.round(panelGap??-1)+'px (>= 60px)');
+        await page.evaluate(()=>{
+          window.__iwOrigClipboard=navigator.clipboard;
+          Object.defineProperty(navigator,'clipboard',{
+            configurable:true,
+            value:{writeText:async()=>{}}
+          });
+        });
+        try{
+          await page.evaluate(()=>document.getElementById('copy-email')?.scrollIntoView({block:'center'}));
+          await settleFrames(page);
+          await page.click('#copy-email');
+          await settleFrames(page);
+          const copyOk=await page.evaluate(()=>{
+            const btn=document.getElementById('copy-email');
+            const st=document.getElementById('copy-email-status');
+            const res=document.getElementById('contact-result');
+            const sr=st?.getBoundingClientRect();
+            return {
+              btnText:(btn?.textContent||'').trim(),
+              hasClass:Boolean(btn?.classList.contains('is-copied')),
+              statusText:(st?.textContent||'').trim(),
+              inViewport:Boolean(sr&&sr.height>0&&sr.top>=0&&sr.bottom<=window.innerHeight&&sr.left>=0&&sr.right<=window.innerWidth),
+              contactResult:(res?.textContent||'').trim(),
+            };
+          });
+          if(copyOk.btnText!=='Copied'||!copyOk.hasClass)
+            failures.push(label+': #copy-email did not update to Copied state '+JSON.stringify(copyOk));
+          if(!copyOk.statusText||!copyOk.inViewport)
+            failures.push(label+': #copy-email-status not visible in viewport '+JSON.stringify(copyOk));
+          if(copyOk.contactResult!=='')
+            failures.push(label+': #contact-result was unexpectedly populated on #copy-email click');
+          await page.evaluate(()=>{
+            Object.defineProperty(navigator,'clipboard',{
+              configurable:true,
+              value:{writeText:async()=>{throw new Error('denied');}}
+            });
+          });
+          await page.click('#copy-email');
+          await settleFrames(page);
+          const copyFallback=await page.evaluate(()=>{
+            const st=document.getElementById('copy-email-status');
+            const res=document.getElementById('contact-result');
+            const sr=st?.getBoundingClientRect();
+            return {
+              statusText:(st?.textContent||'').trim(),
+              inViewport:Boolean(sr&&sr.height>0&&sr.top>=0&&sr.bottom<=window.innerHeight),
+              contactResult:(res?.textContent||'').trim(),
+            };
+          });
+          if(!copyFallback.statusText.includes('manually')||!copyFallback.inViewport)
+            failures.push(label+': #copy-email fallback not visible in viewport '+JSON.stringify(copyFallback));
+          if(copyFallback.contactResult!=='')
+            failures.push(label+': #contact-result was unexpectedly populated on #copy-email fallback');
+        } finally {
+          await page.evaluate(()=>{
+            if('__iwOrigClipboard' in window){
+              Object.defineProperty(navigator,'clipboard',{configurable:true,value:window.__iwOrigClipboard});
+              delete window.__iwOrigClipboard;
+            }
+          });
         }
       }
       if(file==='Ian-Wood/broadcast.html'){
@@ -805,9 +991,10 @@ async function run() {
           const dock=document.querySelector('.iw-audio-dock');
           if(!dock){issues.push('missing .iw-audio-dock');return issues;}
           const wasHidden=dock.hidden;
+          const waitFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
           dock.hidden=false;
           if(window.iwA11y?.syncChromeClearance)window.iwA11y.syncChromeClearance();
-          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          await waitFrames();
           const dRect=dock.getBoundingClientRect();
           const minClear=dRect.height+Math.max(0,window.innerHeight-dRect.bottom);
           const padBottom=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
@@ -829,6 +1016,7 @@ async function run() {
           }
           dock.hidden=wasHidden;
           if(window.iwA11y?.syncChromeClearance)window.iwA11y.syncChromeClearance();
+          await waitFrames();
           return issues;
         },file==='Ian-Wood/classic.html');
         for(const issue of chromeCheck)failures.push(label+': '+issue);
@@ -891,10 +1079,15 @@ async function run() {
           const d=document.querySelector('details.iw-transcript');
           if(d&&!d.open)d.querySelector('summary')?.click();
         });
+        await settleFrames(page);
+        await page.evaluate(()=>{
+          const body=document.querySelector('details.iw-transcript .iw-transcript-body');
+          if(body){body.scrollIntoView({block:'nearest'});body.focus();}
+        });
+        await settleFrames(page);
         const tInfo=await page.evaluate(()=>{
           const body=document.querySelector('details.iw-transcript .iw-transcript-body');
           if(!body)return {missing:true};
-          body.focus();
           return {
             tabIndex:body.tabIndex,
             role:body.getAttribute('role'),
@@ -909,7 +1102,12 @@ async function run() {
         } else if(tInfo.overflows){
           await page.keyboard.press('ArrowDown');
           await page.keyboard.press('PageDown');
-          await new Promise(resolve=>setTimeout(resolve,150));
+          await page.waitForFunction(
+            before=>(document.querySelector('details.iw-transcript .iw-transcript-body')?.scrollTop||0)>before,
+            {timeout:2000},
+            tInfo.beforeTop
+          ).catch(()=>{});
+          await settleFrames(page);
           const afterTop=await page.evaluate(()=>document.querySelector('details.iw-transcript .iw-transcript-body')?.scrollTop||0);
           if(afterTop<=tInfo.beforeTop)failures.push(label+': transcript region did not scroll on ArrowDown/PageDown');
         }
@@ -922,11 +1120,16 @@ async function run() {
         await page.click('.tile.film');
         await page.waitForSelector('dialog[open] #extras .film-transcript summary',{timeout:5000});
         await page.click('dialog[open] #extras .film-transcript summary');
+        await settleFrames(page);
+        await page.evaluate(()=>{
+          const body=document.querySelector('dialog[open] #extras .transcript-body');
+          if(body){body.scrollIntoView({block:'nearest'});body.focus();}
+        });
+        await settleFrames(page);
         const cInfo=await page.evaluate(()=>{
           const body=document.querySelector('dialog[open] #extras .transcript-body');
           const title=document.querySelector('#pieceTitle')?.textContent||'';
           if(!body)return {missing:true};
-          body.focus();
           return {
             tabIndex:body.tabIndex,
             role:body.getAttribute('role'),
@@ -945,6 +1148,12 @@ async function run() {
           if(titleAfterArrow!==cInfo.title)failures.push(label+': ArrowRight inside .transcript-body switched film');
           if(cInfo.overflows){
             await page.keyboard.press('PageDown');
+            await page.waitForFunction(
+              before=>(document.querySelector('dialog[open] #extras .transcript-body')?.scrollTop||0)>before,
+              {timeout:2000},
+              cInfo.beforeTop
+            ).catch(()=>{});
+            await settleFrames(page);
             const afterTop=await page.evaluate(()=>document.querySelector('dialog[open] #extras .transcript-body')?.scrollTop||0);
             if(afterTop<=cInfo.beforeTop)failures.push(label+': collection .transcript-body did not scroll on PageDown');
           }
@@ -1041,8 +1250,9 @@ async function run() {
       const reflowFiles=new Set([
         'Ian-Wood/savories-sweets-back.html','Ian-Wood/classic.html','Ian-Wood/community.html',
         'Ian-Wood/work.html','Ian-Wood/constellation.html','Ian-Wood/skills.html',
-        'galleries/iw-community/index.html','Ian-Wood/design.html','Ian-Wood/editorial.html',
-        'Ian-Wood/cookies.html','Ian-Wood/technology.html','Ian-Wood/contact.html'
+        'galleries/iw-community/index.html','Ian-Wood/about.html','Ian-Wood/design.html',
+        'Ian-Wood/research.html','Ian-Wood/editorial.html','Ian-Wood/cookies.html',
+        'Ian-Wood/technology.html','Ian-Wood/contact.html'
       ]);
       const resizeScaleTargets={
         'Ian-Wood/savories-sweets-back.html':['h1','p','nav a'],

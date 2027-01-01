@@ -2,7 +2,8 @@
 :root{--iw-type-2xs:.625rem;--iw-type-xs:.6875rem;--iw-type-sm:.75rem;--iw-type-caption:.8125rem;--iw-type-ui:.875rem;--iw-type-control:.9375rem;--iw-type-base:1rem;--iw-type-md:1.0625rem;--iw-type-lead:1.125rem;--iw-type-lg:1.1875rem;--iw-type-xl:1.25rem;--iw-type-2xl:1.5rem;--iw-type-3xl:1.875rem;--iw-type-4xl:2.25rem;--iw-placeholder:#c8baa6;--iw-control-border:#8e775d;--iw-slider-track:#8e775d;--iw-scroll-pad-top:0px;--iw-scroll-pad-bottom:0px;--iw-audio-dock-clearance:0px}
 html{scroll-padding-top:var(--iw-scroll-pad-top,0px);scroll-padding-bottom:var(--iw-scroll-pad-bottom,0px)}
 body.iw-audio-dock-active{padding-bottom:var(--iw-audio-dock-clearance,0px)}
-:where(h1,h2,h3,h4,h5,h6,p,article,figure,figcaption){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+:where(h1,h2,h3,h4,h5,h6){max-width:100%;overflow-wrap:anywhere;hyphens:none;text-wrap:balance}
+:where(p,article,figure,figcaption){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 :where(input,textarea)::placeholder{color:var(--iw-placeholder,#c8baa6);opacity:1}
 :where(main p:not([style*="display:flex"]):not([style*="display: flex"]),.voice-note) a:where(:not([class])){text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-skip-ink:auto}
 :where(main p:not([style*="display:flex"]):not([style*="display: flex"]),.voice-note) a:where(:not([class])):is(:hover,:focus-visible){text-decoration-thickness:2px}

@@ -107,6 +107,8 @@ STYLE_TAG_RE = re.compile(r"<style([^>]*)>(.*?)</style>", re.S | re.I)
 LINK_CSS_RE = re.compile(r"""<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["']|<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']stylesheet["']""", re.I)
 CSS_COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 SELECTOR_TOKEN_RE = re.compile(r"([.#][A-Za-z_][A-Za-z0-9_-]*)")
+HEADING_SELECTOR_RE = re.compile(r"(?<![.#A-Za-z0-9_-])h[1-6](?![A-Za-z0-9_-])", re.I)
+HYPHENS_AUTO_RE = re.compile(r"(?:^|[;\s])(?:-webkit-)?hyphens\s*:\s*auto\b", re.I)
 
 
 class HtmlAttrCollector(HTMLParser):
@@ -175,6 +177,54 @@ def extract_css_selector_tokens(css_text: str) -> set[str]:
                 buf.append(ch)
         i += 1
     return tokens
+
+
+def extract_css_rules(css_text: str) -> list[tuple[str, str]]:
+    """Extract (selector, declaration_body) pairs from CSS, recursing into @media/@supports."""
+    cleaned = CSS_COMMENT_RE.sub("", css_text)
+    rules: list[tuple[str, str]] = []
+    i = 0
+    n = len(cleaned)
+    while i < n:
+        while i < n and cleaned[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        start = i
+        while i < n and cleaned[i] not in "{;}":
+            i += 1
+        if i >= n:
+            break
+        if cleaned[i] in ";}":
+            i += 1
+            continue
+        header = cleaned[start:i].strip()
+        # Find matching closing brace
+        depth = 1
+        body_start = i + 1
+        i += 1
+        while i < n and depth > 0:
+            if cleaned[i] == "{":
+                depth += 1
+            elif cleaned[i] == "}":
+                depth -= 1
+            i += 1
+        body = cleaned[body_start : i - 1]
+        if header.startswith("@"):
+            if header.startswith(("@media", "@supports", "@layer", "@container")):
+                rules.extend(extract_css_rules(body))
+        else:
+            rules.append((header, body))
+    return rules
+
+
+def find_heading_hyphens_auto(css_text: str) -> list[str]:
+    """Return selectors that declare hyphens: auto on any heading element (h1-h6)."""
+    bad: list[str] = []
+    for selector, body in extract_css_rules(css_text):
+        if HYPHENS_AUTO_RE.search(body) and HEADING_SELECTOR_RE.search(selector):
+            bad.append(selector)
+    return bad
 
 
 def main() -> int:
@@ -250,6 +300,9 @@ def main() -> int:
         if "var(--h)" in css_text:
             failures.append(f"{css_rel}: references undefined custom property var(--h)")
 
+        for bad_sel in find_heading_hyphens_auto(css_text):
+            failures.append(f"{css_rel}: heading selector {bad_sel!r} declares hyphens: auto (use hyphens: none)")
+
         for forbidden in FORBIDDEN_SELECTORS.get(css_rel, ()):
             if forbidden in tokens:
                 failures.append(f"{css_rel}: pruned dead selector {forbidden!r} reappeared")
@@ -272,6 +325,14 @@ def main() -> int:
                 used = name in all_ids or bool(re.search(rf"['\"`#]{re.escape(name)}['\"`]", js_corpus))
             if not used:
                 failures.append(f"{css_rel}: orphaned selector {tok!r} not found in linked HTML or JS")
+
+    # 3. Ensure shared accessibility.css does not declare hyphens: auto on heading selectors
+    a11y_css = ROOT / "Ian-Wood/accessibility.css"
+    if a11y_css.exists():
+        for bad_sel in find_heading_hyphens_auto(a11y_css.read_text(encoding="utf-8")):
+            failures.append(
+                f"Ian-Wood/accessibility.css: heading selector {bad_sel!r} declares hyphens: auto (use hyphens: none)"
+            )
 
     if failures:
         for f in failures:
