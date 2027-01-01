@@ -33,6 +33,10 @@ SECTIONING_CONTENT_TAGS = {"article", "aside", "nav", "section"}
 FOOTER_ANCESTOR_TAGS = {"main"} | SECTIONING_CONTENT_TAGS
 GENERIC_CONTAINERS = {"div", "span"}
 INVALID_LABELLED_ROLES = {"", "generic", "none", "presentation"}
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img",
+    "input", "link", "meta", "param", "source", "track", "wbr",
+}
 TRANSCRIPT_PREFIX = "Ian-Wood/transcripts/"
 TRANSCRIPT_REQUIRED_LANDMARKS = ("header", "nav", "main", "footer")
 TRANSCRIPT_LOOP_PATTERNS = (
@@ -140,6 +144,18 @@ class Page(HTMLParser):
         self.scripts = []
         self.has_refresh = False
         self.audios = []
+        self.audio_ids = set()
+        self.audio_controls = []
+        self.labels = []
+        self.id_text = {}
+        self.id_stack = []
+        self.broadcast_entries = []
+        self._bc_entry = None
+        self._bc_article_depth = 0
+        self._bc_in_h2 = False
+        self._bc_in_seek_label = False
+        self._bc_in_seek_sr = False
+        self._bc_seek_sr_depth = 0
         self.header_roles = []
         self.footers_in_main = []
         self.unroled_labelled_generics = []
@@ -168,6 +184,11 @@ class Page(HTMLParser):
             self.active.append((self.getpos()[0], "inline CSS", url))
         if a.get("id"):
             self.ids[a["id"]] += 1
+            if tag not in VOID_TAGS:
+                self.id_text.setdefault(a["id"], [])
+                self.id_stack.append((tag, a["id"]))
+        if tag == "label" and (a.get("for") or "").strip():
+            self.labels.append((self.getpos()[0], a["for"].strip()))
         if tag == "a" and a.get("name") and a.get("name") != a.get("id"):
             self.ids[a["name"]] += 1
         if tag in {"a", "area"} and a.get("href"):
@@ -204,6 +225,49 @@ class Page(HTMLParser):
                 (a.get("preload") or "").strip().lower(),
                 a.get("id") or a.get("src") or "<audio>",
             ))
+            audio_id = (a.get("id") or "").strip()
+            if audio_id:
+                self.audio_ids.add(audio_id)
+            if "controls" in a:
+                self.audio_controls.append((
+                    self.getpos()[0],
+                    audio_id or a.get("src") or "<audio>",
+                    (a.get("aria-label") or "").strip(),
+                    (a.get("aria-labelledby") or "").strip(),
+                    (a.get("title") or "").strip(),
+                ))
+        classes = set((a.get("class") or "").split())
+        if self._bc_entry is None:
+            if tag == "article" and "broadcast-entry" in classes:
+                self._bc_entry = {
+                    "line": self.getpos()[0],
+                    "key": (a.get("data-key") or "").strip(),
+                    "h2": [],
+                    "audio_label": None,
+                    "seek_sr": None,
+                    "seek_label": None,
+                    "play_label": None,
+                }
+                self._bc_article_depth = 1
+        else:
+            if tag == "article":
+                self._bc_article_depth += 1
+            if tag == "h2" and not self._bc_entry["h2"]:
+                self._bc_in_h2 = True
+            if tag == "audio" and self._bc_entry["audio_label"] is None:
+                self._bc_entry["audio_label"] = (a.get("aria-label") or "").strip()
+            if tag == "label" and "seek-label" in classes:
+                self._bc_in_seek_label = True
+            if self._bc_in_seek_label and "sr-only" in classes and tag not in VOID_TAGS:
+                self._bc_in_seek_sr = True
+                self._bc_seek_sr_depth = 1
+                self._bc_entry["seek_sr"] = []
+            elif self._bc_in_seek_sr and tag not in VOID_TAGS:
+                self._bc_seek_sr_depth += 1
+            if tag == "input" and "seek" in classes:
+                self._bc_entry["seek_label"] = (a.get("aria-label") or "").strip()
+            if tag == "button" and "play" in classes:
+                self._bc_entry["play_label"] = (a.get("aria-label") or "").strip()
         if tag in {"img", "source"} and a.get("srcset"):
             # Data-URI candidates contain commas and are not external HTTP loads.
             if not a["srcset"].lstrip().startswith("data:"):
@@ -217,6 +281,12 @@ class Page(HTMLParser):
         elif not self.in_script and data:
             line = self.getpos()[0]
             self.line_text.setdefault(line, []).append(data)
+            for _, elem_id in self.id_stack:
+                self.id_text[elem_id].append(data)
+            if self._bc_in_h2:
+                self._bc_entry["h2"].append(data)
+            if self._bc_in_seek_sr:
+                self._bc_entry["seek_sr"].append(data)
 
     def handle_endtag(self, tag):
         if tag == "style" and self.in_style:
@@ -228,6 +298,24 @@ class Page(HTMLParser):
         if tag in FOOTER_ANCESTOR_TAGS and tag in self.ancestor_stack:
             idx = len(self.ancestor_stack) - 1 - self.ancestor_stack[::-1].index(tag)
             del self.ancestor_stack[idx:]
+        for idx in range(len(self.id_stack) - 1, -1, -1):
+            if self.id_stack[idx][0] == tag:
+                del self.id_stack[idx]
+                break
+        if self._bc_entry is not None:
+            if tag == "h2":
+                self._bc_in_h2 = False
+            if self._bc_in_seek_sr:
+                self._bc_seek_sr_depth -= 1
+                if self._bc_seek_sr_depth <= 0:
+                    self._bc_in_seek_sr = False
+            if tag == "label":
+                self._bc_in_seek_label = False
+            if tag == "article":
+                self._bc_article_depth -= 1
+                if self._bc_article_depth <= 0:
+                    self.broadcast_entries.append(self._bc_entry)
+                    self._bc_entry = None
 
 
 def relative_html(source, href):
@@ -317,6 +405,51 @@ def audit(root):
             if preload != "none":
                 errors.append(
                     f"{src}:{line}: <audio> {ident!r} has preload={preload!r}; expected 'none' to prevent cold-load transfer"
+                )
+        for line, for_id in page.labels:
+            if for_id in page.audio_ids:
+                errors.append(
+                    f"{src}:{line}: <label for={for_id!r}> targets non-labelable <audio>; use aria-labelledby or aria-label instead"
+                )
+        for line, ident, aria_label, aria_labelledby, title_attr in page.audio_controls:
+            has_valid_name = bool(aria_label or title_attr)
+            if not has_valid_name and aria_labelledby:
+                ref_ids = aria_labelledby.split()
+                if ref_ids and all(rid in page.ids for rid in ref_ids):
+                    ref_text = " ".join(
+                        " ".join("".join(page.id_text.get(rid, [])).split())
+                        for rid in ref_ids
+                    ).strip()
+                    has_valid_name = bool(ref_text)
+            if not has_valid_name:
+                errors.append(
+                    f"{src}:{line}: <audio controls> {ident!r} lacks a valid accessible name (aria-label, aria-labelledby, or title)"
+                )
+        for entry in page.broadcast_entries:
+            entry_line = entry["line"]
+            key = entry["key"] or "<unknown>"
+            title = " ".join("".join(entry["h2"]).split())
+            if not title:
+                errors.append(f"{src}:{entry_line}: .broadcast-entry {key!r} is missing an <h2> title")
+                continue
+            expected_seek = f"Seek within {title}"
+            expected_play = f"Play {title}"
+            if entry["audio_label"] != title:
+                errors.append(
+                    f"{src}:{entry_line}: .broadcast-entry {key!r} <audio aria-label> {entry['audio_label']!r} != {title!r}"
+                )
+            seek_sr = " ".join("".join(entry["seek_sr"] or []).split())
+            if seek_sr != expected_seek:
+                errors.append(
+                    f"{src}:{entry_line}: .broadcast-entry {key!r} .seek-label .sr-only {seek_sr!r} != {expected_seek!r}"
+                )
+            if entry["seek_label"] != expected_seek:
+                errors.append(
+                    f"{src}:{entry_line}: .broadcast-entry {key!r} .seek aria-label {entry['seek_label']!r} != {expected_seek!r}"
+                )
+            if entry["play_label"] != expected_play:
+                errors.append(
+                    f"{src}:{entry_line}: .broadcast-entry {key!r} .play aria-label {entry['play_label']!r} != {expected_play!r}"
                 )
         for line, role in page.header_roles:
             errors.append(
