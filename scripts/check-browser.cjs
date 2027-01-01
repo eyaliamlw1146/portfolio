@@ -139,22 +139,31 @@ async function run() {
       ['Ian-Wood/constellation.html',390,844],
       ['Ian-Wood/constellation.html',320,640],
       ['Ian-Wood/confirmed-evidence.html',1280,800],
+      ['Ian-Wood/savories-sweets-back.html',1280,800],
+      ['Ian-Wood/savories-sweets-back.html',390,844],
+      ['Ian-Wood/savories-sweets-back.html',320,640],
       ['Ian-Wood/classic.html',1280,800],
       ['Ian-Wood/classic.html',390,844],
       ['Ian-Wood/classic.html',320,640],
       ['Ian-Wood/conversation.html',390,844],
       ['Ian-Wood/work.html',1280,800],
       ['Ian-Wood/work.html',390,844],
+      ['Ian-Wood/work.html',320,640],
       ['Ian-Wood/skills.html',390,844],
       ['Ian-Wood/experience.html',1280,800],
       ['Ian-Wood/experience.html',390,844],
       ['Ian-Wood/community.html',1280,800],
+      ['Ian-Wood/community.html',390,844],
+      ['Ian-Wood/community.html',320,640],
       ['Ian-Wood/design.html',1440,900],
       ['Ian-Wood/design.html',1280,800],
       ['Ian-Wood/design.html',390,844],
+      ['Ian-Wood/design.html',320,640],
       ['Ian-Wood/editorial.html',390,844],
       ['Ian-Wood/cookies.html',390,844],
+      ['Ian-Wood/technology.html',1280,800],
       ['Ian-Wood/technology.html',390,844],
+      ['Ian-Wood/technology.html',320,640],
       ['Ian-Wood/contact.html',1440,900],
       ['Ian-Wood/contact.html',390,844],
       ['Ian-Wood/broadcast.html',390,844],
@@ -942,14 +951,109 @@ async function run() {
         }
         await page.evaluate(()=>{const dlg=document.querySelector('dialog[open]');if(dlg)dlg.close();});
       }
-      // Wave 4 (SC 1.4.12 & 1.4.4): Text spacing and 200% text resize reflow checks
+      // Wave 5 (SC 2.5.3 & 1.4.11): Open gallery lightbox axe, button border contrast, overflow, and forced-colors checks
+      if(file.startsWith('galleries/')){
+        const hasCardLink=await page.evaluate(()=>Boolean(document.querySelector('.card-link')));
+        if(!hasCardLink){
+          failures.push(label+': missing .card-link to open #iw-lightbox');
+        } else {
+          await page.click('.card-link');
+          await page.waitForSelector('dialog#iw-lightbox[open]',{timeout:5000});
+          const lbAudit=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',
+            values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+          const lbViolations=lbAudit.violations.map(v=>v.id);
+          if(lbViolations.length)failures.push(label+' (#iw-lightbox open): axe '+lbViolations.join(', '));
+          const lbInfo=await page.evaluate(()=>{
+            const dlg=document.getElementById('iw-lightbox');
+            if(!dlg)return {missing:true};
+            const surfaceBg=getComputedStyle(dlg).backgroundColor;
+            const btns=[...dlg.querySelectorAll('.iw-lb-btn')].map(btn=>{
+              const s=getComputedStyle(btn);
+              const r=btn.getBoundingClientRect();
+              return {
+                id:btn.id,
+                text:(btn.textContent||'').trim(),
+                ariaLabel:btn.getAttribute('aria-label')||'',
+                border:s.borderTopColor,
+                fill:s.backgroundColor,
+                width:r.width,
+                height:r.height,
+              };
+            });
+            return {
+              surfaceBg,
+              btns,
+              scrollWidth:document.documentElement.scrollWidth,
+              viewport:window.innerWidth,
+            };
+          });
+          if(lbInfo.missing){
+            failures.push(label+': missing #iw-lightbox dialog');
+          } else {
+            if(lbInfo.scrollWidth>lbInfo.viewport+1)
+              failures.push(label+' (#iw-lightbox open): horizontal overflow '+lbInfo.scrollWidth+' > '+lbInfo.viewport);
+            if(lbInfo.btns.length<3)
+              failures.push(label+' (#iw-lightbox open): expected 3 .iw-lb-btn controls, found '+lbInfo.btns.length);
+            const surface=parseRgba(lbInfo.surfaceBg);
+            for(const b of lbInfo.btns){
+              if(b.width<44||b.height<44)
+                failures.push(label+' (#iw-lightbox open): #'+b.id+' below 44x44px ('+Math.round(b.width)+'x'+Math.round(b.height)+')');
+              const border=parseRgba(b.border),fill=parseRgba(b.fill);
+              if(!border||!fill||!surface){
+                failures.push(label+' (#iw-lightbox open): unparseable color on #'+b.id);
+              } else {
+                const rSurface=contrastRatio(compositeOver(border,surface),surface);
+                const rFill=contrastRatio(compositeOver(border,fill),fill);
+                if(rSurface<3.0||rFill<3.0)
+                  failures.push(label+' (#iw-lightbox open): #'+b.id+' border contrast '+rSurface.toFixed(2)+':1 (surface) / '+rFill.toFixed(2)+':1 (fill) < 3.0:1');
+              }
+            }
+          }
+          await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'},{name:'forced-colors',value:'active'}]);
+          try{
+            const fcLb=await page.evaluate(()=>{
+              const dlg=document.getElementById('iw-lightbox');
+              const ds=dlg?getComputedStyle(dlg):null;
+              const btns=[...document.querySelectorAll('#iw-lightbox .iw-lb-btn')].map(btn=>{
+                const s=getComputedStyle(btn);
+                return {id:btn.id,borderTopWidth:s.borderTopWidth,borderTopStyle:s.borderTopStyle};
+              });
+              return {
+                dlgWidth:ds?.borderTopWidth||'',
+                dlgStyle:ds?.borderTopStyle||'',
+                btns,
+              };
+            });
+            if(!(parseFloat(fcLb.dlgWidth)>0)||fcLb.dlgStyle==='none')
+              failures.push(label+' (#iw-lightbox forced-colors): dialog missing visible border');
+            const badBtn=fcLb.btns.find(b=>!(parseFloat(b.borderTopWidth)>0)||b.borderTopStyle==='none');
+            if(badBtn)
+              failures.push(label+' (#iw-lightbox forced-colors): #'+badBtn.id+' missing visible border');
+          } finally {
+            await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+          }
+          await page.click('#iw-lb-close');
+          const stillOpen=await page.evaluate(()=>Boolean(document.getElementById('iw-lightbox')?.open));
+          if(stillOpen)failures.push(label+': #iw-lightbox did not close on #iw-lb-close click');
+        }
+      }
+      // Wave 4 & 5 (SC 1.4.12 & 1.4.4): Text spacing and 200% text resize reflow and scaling checks
       const reflowFiles=new Set([
+        'Ian-Wood/savories-sweets-back.html','Ian-Wood/classic.html','Ian-Wood/community.html',
         'Ian-Wood/work.html','Ian-Wood/constellation.html','Ian-Wood/skills.html',
         'galleries/iw-community/index.html','Ian-Wood/design.html','Ian-Wood/editorial.html',
         'Ian-Wood/cookies.html','Ian-Wood/technology.html','Ian-Wood/contact.html'
       ]);
+      const resizeScaleTargets={
+        'Ian-Wood/savories-sweets-back.html':['h1','p','nav a'],
+        'Ian-Wood/classic.html':['.lead','.button','.work-link small','.footer'],
+        'Ian-Wood/community.html':['.casehero h1','.casehero p','.work-row p'],
+        'Ian-Wood/design.html':['.casehero h1','.casehero p','.work-head p'],
+        'Ian-Wood/technology.html':['.casehero h1','.casehero p','.work-row p'],
+        'Ian-Wood/work.html':['.selected-intro h1','.selected-intro p','.work-card-copy h2','.work-card-copy p'],
+      };
       if(reflowFiles.has(file)){
-        const reflowIssues=await page.evaluate(pageFile=>{
+        const reflowIssues=await page.evaluate((pageFile,scaleSelectors)=>{
           const issues=[];
           const style=document.createElement('style');
           style.id='iw-wcag-1412-test';
@@ -959,19 +1063,43 @@ async function run() {
             issues.push('WCAG 1.4.12 text spacing horizontal overflow '+document.documentElement.scrollWidth+' > '+window.innerWidth);
           }
           if(pageFile==='Ian-Wood/work.html'){
-            const sv=document.querySelector('.work-visual.systems-visual');
-            if(!sv)issues.push('missing .work-visual.systems-visual');
-            else if(sv.scrollHeight>sv.clientHeight+1)issues.push('.systems-visual clips vertically under 1.4.12 ('+sv.scrollHeight+' > '+sv.clientHeight+')');
+            for(const sel of ['.work-visual.systems-visual','.work-visual.research-visual']){
+              const box=document.querySelector(sel);
+              if(!box)issues.push('missing '+sel);
+              else if(box.scrollHeight>box.clientHeight+1)issues.push(sel+' clips vertically under 1.4.12 ('+box.scrollHeight+' > '+box.clientHeight+')');
+            }
           }
           if(pageFile==='Ian-Wood/constellation.html'){
             const clippedCard=[...document.querySelectorAll('.projects article')].find(a=>a.scrollWidth>a.clientWidth+1);
             if(clippedCard)issues.push('.projects article clips horizontally under 1.4.12: '+(clippedCard.textContent||'').trim());
           }
           style.remove();
+          const beforeSizes={};
+          for(const sel of scaleSelectors){
+            const el=document.querySelector(sel);
+            beforeSizes[sel]=el?parseFloat(getComputedStyle(el).fontSize):null;
+          }
           const prevFontSize=document.documentElement.style.fontSize;
           document.documentElement.style.fontSize='200%';
+          for(const sel of scaleSelectors){
+            const before=beforeSizes[sel];
+            const el=document.querySelector(sel);
+            const after=el?parseFloat(getComputedStyle(el).fontSize):null;
+            if(!before||!after){
+              issues.push('200% text resize missing selector '+sel);
+            } else if(after/before<1.35){
+              issues.push('200% text resize failed to scale '+sel+' ('+before.toFixed(1)+'px -> '+after.toFixed(1)+'px)');
+            }
+          }
           if(document.documentElement.scrollWidth>window.innerWidth+1){
             issues.push('200% text resize horizontal overflow '+document.documentElement.scrollWidth+' > '+window.innerWidth);
+          }
+          if(pageFile==='Ian-Wood/work.html'){
+            for(const sel of ['.work-visual.systems-visual','.work-visual.research-visual']){
+              const box=document.querySelector(sel);
+              if(box&&box.scrollHeight>box.clientHeight+1)
+                issues.push(sel+' clips vertically at 200% resize ('+box.scrollHeight+' > '+box.clientHeight+')');
+            }
           }
           if(pageFile==='Ian-Wood/constellation.html'){
             const clippedCard=[...document.querySelectorAll('.projects article')].find(a=>a.scrollWidth>a.clientWidth+1);
@@ -979,7 +1107,7 @@ async function run() {
           }
           document.documentElement.style.fontSize=prevFontSize;
           return issues;
-        },file);
+        },file,resizeScaleTargets[file]||[]);
         for(const issue of reflowIssues)failures.push(label+': '+issue);
       }
       console.log(JSON.stringify({label,...result,audioBytes,axeViolations:violations.length,externalRequestsBlocked:blocked}));

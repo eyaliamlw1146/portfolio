@@ -382,7 +382,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "    .iw-lb-title{margin:0;font:400 clamp(1.05rem,2vw,1.35rem)/1.25 Georgia,Cambria,'Times New Roman',serif;color:var(--text);flex:1 1 220px}\n"
         "    .iw-lb-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}\n"
         "    .iw-lb-counter{font-size:.85rem;color:var(--muted);padding:0 .35rem;font-variant-numeric:tabular-nums}\n"
-        "    .iw-lb-btn{appearance:none;border:1px solid var(--gold);background:var(--surface-alt);color:var(--text);border-radius:6px;padding:.45rem .85rem;min-height:44px;min-width:44px;font:600 .875rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease,background-color .15s ease}\n"
+        "    .iw-lb-btn{appearance:none;border:1px solid var(--iw-control-border,#8e775d);background:var(--surface-alt);color:var(--text);border-radius:6px;padding:.45rem .85rem;min-height:44px;min-width:44px;font:600 .875rem/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease,background-color .15s ease}\n"
         "    .iw-lb-btn:hover{border-color:var(--gold);color:var(--gold)}\n"
         "    .iw-lb-stage{display:grid;place-items:center;min-height:220px;padding:clamp(.5rem,1.5vw,1rem);background:#100d0b;border:1px solid var(--line);border-radius:8px}\n"
         "    .iw-lb-stage[data-backdrop='light']{background:var(--parchment)}\n"
@@ -392,6 +392,7 @@ def render_gallery_html(gallery: dict, repo_root: Path) -> str:
         "    .iw-lb-raw{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.9rem;text-decoration:none}\n"
         "    .iw-lb-raw:hover{color:var(--text);text-decoration:underline}\n"
         "    @media(max-width:420px){header.iw-return{padding:8px 3%;gap:4px 10px;font-size:10px;letter-spacing:.04em}header.iw-return a:first-child{font-size:21px}}\n"
+        "    @media(forced-colors:active){dialog.iw-lightbox,.iw-lb-btn{border-color:ButtonBorder}.iw-lb-btn:hover{background-color:Highlight;color:HighlightText;border-color:Highlight;forced-color-adjust:none}}\n"
         "    @media(prefers-reduced-motion:reduce){figure,.doc-card,.iw-lb-btn{transition:none}}\n"
         "  </style>\n"
         '  <link rel="stylesheet" href="../../Ian-Wood/accessibility.css">\n'
