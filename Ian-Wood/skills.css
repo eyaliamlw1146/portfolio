@@ -13,7 +13,7 @@ header.iw-return a:hover{text-decoration:underline}
 main{width:min(1120px,90%);margin:auto;padding:clamp(36px,7vw,90px) 0 72px}
 .intro{margin-bottom:36px}
 .eyebrow,label,#result-count,.status{font:600 var(--iw-type-xs,.6875rem)/1.6 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
-h1{font-weight:400;font-size:clamp(2rem,1.5rem + 5vw,7.625rem);line-height:.93;letter-spacing:-.055em;margin:16px 0 24px;overflow-wrap:anywhere;hyphens:auto}
+h1{font-weight:400;font-size:clamp(2rem,1.5rem + 5vw,7.625rem);line-height:.93;letter-spacing:-.055em;margin:16px 0 24px;overflow-wrap:anywhere}
 em{color:var(--gold);font-weight:400}
 .lede{font-size:clamp(1.1875rem,.9375rem + 1.25vw,1.625rem);max-width:66ch;margin:0 0 20px}
 .qualification{font:var(--iw-type-ui,.875rem)/1.6 Arial,sans-serif;color:var(--muted);max-width:78ch}
